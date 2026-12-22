@@ -875,8 +875,7 @@ body.is-art #art{display:block}
 .cmeta{display:flex;align-items:center;gap:10px;font-size:12px;line-height:16px;font-weight:300;letter-spacing:-.3px;color:var(--tx2)}
 .cmeta i{width:1px;height:12px;background:var(--line)}
 .cmeta span{display:flex;align-items:center;gap:2px}
-.cth{flex:none;width:94px;height:94px;border-radius:18px;background:var(--g);overflow:hidden;transition:transform .3s ease}
-.citem:hover .cth{transform:scale(1.03)}
+.cth{flex:none;width:94px;height:94px;border-radius:18px;background:var(--g);overflow:hidden;isolation:isolate}
 .cth.s{width:44px;height:44px;border-radius:10px}
 .cempty{padding:60px 0;text-align:center;font-size:14px;color:var(--tx2)}
 .cpop ol{margin:24px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}
@@ -917,7 +916,7 @@ body.is-art .nav .shade{display:none}
 .asrc{margin:0;font-size:12px;line-height:16px;font-weight:300;color:var(--tx3)}
 .asec figure{margin:0 0 20px}.asec figure img,.acov img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--line2)}
 .acov{margin:0 0 32px}
-.cth img{width:100%;height:100%;object-fit:cover;display:block}
+.cth img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
 .atx mark,.abox mark{background:rgba(0,184,104,.1);color:inherit;font-weight:400;border-radius:2px;padding:0 1px}
 :root[data-mode=dark] :is(.atx,.abox) mark{background:rgba(0,184,104,.3)}
 .atx p strong,.atx li strong{font-weight:500}
@@ -970,20 +969,20 @@ html{word-break:keep-all;overflow-wrap:break-word}
 .ahero.img{--ska:#d7dce4;--skb:#e6e9ef}
 :root[data-mode=dark] .ahero.img{--ska:#3b4453;--skb:#495363}
 .cth.ld,.ahero.img.ld{animation:none;background:var(--ska)}.cth.er{animation:none;background:var(--g)}
-:root.imgsk .cth img,:root.imgsk .ahero.img .acv{opacity:0;transition:opacity .3s ease}:root.imgsk .cth.ld img,:root.imgsk .ahero.img.ld .acv{opacity:1}
+:root.imgsk .cth img,:root.imgsk .ahero.img .acv{opacity:0;transition:opacity .3s ease,transform .3s ease}:root.imgsk .cth.ld img,:root.imgsk .ahero.img.ld .acv{opacity:1}
 @keyframes imgsk{from{background-position:100% 0}to{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){.cth,.ahero.img{animation:none}:root.imgsk .cth img,:root.imgsk .ahero.img .acv{transition:none}}
 .citem{position:relative}.cl{color:inherit;text-decoration:none}.cpop .pt{display:block}
 /* 제목 링크가 항목 전체를 덮고, 태그 링크만 그 위에 따로 눌림 */
-.cl::after{content:'';position:absolute;inset:var(--hi,-16px);z-index:1;border-radius:var(--hr)}.cl:focus-visible{outline:none}.cl:focus-visible::after{outline:2px solid var(--blue)}
-/* 호버: 바깥으로 패딩(--hp)만큼 배경. 자리는 그대로라 글자가 움직이지 않음.
-   인기 콘텐츠는 간격이 20이라 누르는 영역(--hi)은 위아래 10씩 나눔 */
-.citem,.cpop .pi{--hp:-16px;--hr:16px;isolation:isolate}.cpop .pi{--hp:-12px;--hr:12px;--hi:-10px -12px}
+.cl::after{content:'';position:absolute;inset:var(--hp);z-index:1;border-radius:var(--hr)}.cl:focus-visible{outline:none}.cl:focus-visible::after{outline:2px solid var(--blue)}
+/* 호버: 바깥으로 패딩(--hp)만큼 배경. 자리는 그대로라 글자가 움직이지 않음 */
+.citem,.cpop .pi{--hp:-14px;--hr:18px;isolation:isolate}.cpop .pi{--hp:-10px;--hr:12px}
 :is(.citem,.cpop .pi)::before{content:'';position:absolute;inset:var(--hp);z-index:-1;border-radius:var(--hr);background:var(--card-3);opacity:0;transition:opacity .3s ease}
-@media (hover:hover){:is(.citem,.cpop .pi):hover::before{opacity:1}}
+/* 섬네일 틀은 그대로, 안쪽 사진만 확대 */
+@media (hover:hover){:is(.citem,.cpop .pi):hover::before{opacity:1}:is(.citem,.cpop .pi):hover:not(:has(.ctag:hover)) .cth img{transform:scale(1.08)}}
 .ctag{position:relative;z-index:2;color:inherit;text-decoration:none;text-underline-offset:3px;transition:color .3s ease}.ctag::before{content:'';position:absolute;inset:-4px -6px}
 .ctag:hover,.ctag:focus-visible{text-decoration:underline}.cmeta .ctag:hover{color:var(--blue)}
-.citem:has(.ctag:hover) h2,.cpop .pi:has(.ctag:hover) .pt{color:var(--tx1)}.citem:has(.ctag:hover) .cth{transform:none}
+.citem:has(.ctag:hover) h2,.cpop .pi:has(.ctag:hover) .pt{color:var(--tx1)}
 .cth.s{width:46px;height:46px;border-radius:8px}
 .cpop ol{gap:20px}
 .chip{font-weight:400}
