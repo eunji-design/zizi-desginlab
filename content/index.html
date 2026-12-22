@@ -876,7 +876,7 @@ body.is-art #art{display:block}
 .cpop ol{margin:24px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}
 .cpop a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--tx1)}
 .cpop .rk{flex:none;width:22px;font-size:18px;line-height:26px;font-weight:700;letter-spacing:-.3px}
-.cpop .pt{flex:1;margin-left:-6px;font-size:15px;line-height:22px;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s ease}
+.cpop .pt{flex:1;margin-left:-6px;font-size:15px;line-height:22px;font-weight:500;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s ease}
 .cpop a:hover .pt{color:var(--blue)}
 /* ===== 콘텐츠 상세 (225:3292, 스크롤 231:4119) ===== */
 body.is-art .nav:not(.scrolled) .bar{backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -904,8 +904,9 @@ body.is-art .nav .shade{display:none}
 .abox div{font-weight:300}
 .abody .hr{height:0;border-top:1px solid var(--line);margin:40px 0}
 .abody>.abox:first-of-type{margin-bottom:48px}
-.asec h2{margin:0 0 20px;font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.3px}
+.asec h2{margin:0 0 24px;font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.3px}
 .atx p{margin:0 0 12px}.atx ul,.atx ol{margin:0 0 12px;padding-left:20px}.atx li{margin:0 0 6px}
+.atx>:last-child{margin-bottom:18px}
 .atx strong{font-weight:600}
 .asrc{margin:0;font-size:12px;line-height:16px;font-weight:300;color:var(--tx2)}
 .asec figure{margin:0 0 20px}.asec figure img,.acov img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--line2)}
@@ -934,9 +935,9 @@ body.is-art .nav.scrolled~.aprog{display:block}
 body.is-art .nav:not(.scrolled) .logo .wm-d{display:none}
 body.is-art .nav:not(.scrolled) .logo .wm-l{display:block}
 .ahero .acv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-/* 배너 (250:9198): 사진 위에 흐린 사진 40% + 아래로 옅은 어둠, 맨 위 헤더 띠(네비+전체 보기)는 유리 */
+/* 배너 (250:9198): 사진 위에 흐린 사진 40% + 아래로 갈수록 어둡게(80%의 40%), 맨 위 헤더 띠(네비+전체 보기)는 유리 */
 .ahero.img .wv{display:none}
-.ahero.img::after{inset:0;height:auto;opacity:.4;background:linear-gradient(rgba(59,68,83,0),rgba(59,68,83,.2));backdrop-filter:blur(50px);-webkit-backdrop-filter:blur(50px)}
+.ahero.img::after{inset:0;height:auto;opacity:.4;background:linear-gradient(rgba(59,68,83,0),rgba(59,68,83,.8));backdrop-filter:blur(50px);-webkit-backdrop-filter:blur(50px)}
 .ahero.img::before{inset:0 0 auto;width:auto;height:120px;border-radius:0;opacity:1;filter:none;z-index:1;background:linear-gradient(rgba(255,255,255,0) 112px,rgba(255,255,255,.08) 118px);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 .ahd{top:144px;gap:12px}
 .ahd h1{font-size:30px;line-height:40px;font-weight:700;letter-spacing:-.4px}
@@ -953,8 +954,9 @@ body.is-art .nav:not(.scrolled) .logo .wm-l{display:block}
 .anote a,.asrc a{color:inherit;text-decoration:underline;text-underline-position:from-font;text-decoration-skip-ink:none}.anote a:hover,.anote a:focus-visible{color:var(--tx2)}.asrc a:hover,.asrc a:focus-visible{color:var(--tx1)}
 html{word-break:keep-all;overflow-wrap:break-word}
 
+.citem h2{font-size:16px;line-height:24px}
 .citem p{line-height:20px;font-weight:300}
-.cth{border-radius:16px}
+.cth{width:96px;height:96px;border-radius:16px}
 /* 사진 스켈레톤: 다 불러오면 .ld 가 붙고 사진이 나타남 */
 .cth,.ahero.img{--ska:var(--line);--skb:var(--line2);background:linear-gradient(100deg,var(--ska) 35%,var(--skb) 50%,var(--ska) 65%) 100% 0/300% 100%;animation:imgsk 1.6s linear infinite}
 .ahero.img{--ska:#d7dce4;--skb:#e6e9ef}
