@@ -34,6 +34,7 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
  const i=src.indexOf('const ART=[')+10;
  let d=0,q=false,j=i;for(;;j++){const c=src[j];if(q){if(c=='\\')j++;else if(c=='"')q=false}else if(c=='"')q=true;else if(c=='[')d++;else if(c==']'&&!--d)break}
  const ART=JSON.parse(src.slice(i,j+1));
+ for(const a of ART)if(!fs.existsSync(path.join(DIR,a.img.replace('img/','img/t/'))))throw Error('목록용 작은 사진이 없음 (짧은 변 282px): '+a.img.replace('img/','img/t/'));
  fs.rmSync(path.join(DIR,'content'),{recursive:true,force:true});
  const org={'@type':'Organization',name:NAME,url:SITE,logo:{'@type':'ImageObject',url:SITE+'og-image.png'}};
  const crumb=(...x)=>({'@type':'BreadcrumbList',itemListElement:x.map(([name,item],n)=>({'@type':'ListItem',position:n+1,name,item}))});
