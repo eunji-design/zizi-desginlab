@@ -930,6 +930,16 @@ body.is-art .nav.scrolled~.aprog{display:block}
 @media (max-width:720px){.ahd{width:calc(100% - 40px)}}
 #caret{position:fixed;width:2px;border-radius:1px;background:var(--blue);pointer-events:none;z-index:999;display:none;animation:cblink 1.06s steps(1) infinite}
 @keyframes cblink{50%{opacity:0}}
+
+body.is-art .nav:not(.scrolled) .logo .wm-d{display:none}
+body.is-art .nav:not(.scrolled) .logo .wm-l{display:block}
+body.is-art .nav:not(.scrolled) .sep{background:rgba(255,255,255,.4)}
+.ahero.img{background:#0084FF var(--hi) center/cover no-repeat}
+.ahero.img::before,.ahero.img .wv{display:none}
+.ahero.img::after{inset:0;height:auto;background:linear-gradient(rgba(59,68,83,.32),rgba(59,68,83,.32) 42%,rgba(59,68,83,.5))}
+.ahd{top:150px}
+.ahd h1{font-size:28px;line-height:40px;font-weight:600;letter-spacing:-.4px}
+html{word-break:keep-all;overflow-wrap:break-word}
 </style>
 </head>
 <body>
@@ -1351,8 +1361,8 @@ const CNT=(()=>{const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
  const shr=()=>{if(!cur)return;const u=location.href.split('#')[0]+'#/content/'+cur.id;if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:cur.t+' · zizi Design Lab',url:u}).catch(()=>{});return}copyText(u,'링크 복사 완료');if(window.zzSend)zzSend('ziziWeb_content_share',{content_id:cur.id})};
  $('alk').addEventListener('click',like);$('alk2').addEventListener('click',like);$('ashr').addEventListener('click',shr);$('ashr2').addEventListener('click',shr);
  const art=a=>{cur=a;views[a.id]=(views[a.id]||0)+1;SV('zzArtV',views);
-  $('atags').innerHTML=a.tags.map(esc).join('<i></i>');$('atit').textContent=a.t;$('adate').textContent=dK(a);$('adate').setAttribute('datetime',a.d);
-  $('abody').innerHTML=(a.img?'<figure class="acov"><img src="'+a.img+'" alt="'+esc(a.alt||'')+'" width="640" height="358"></figure>':'')+'<div class="abox"><b>요약</b><div>'+md(a.sum).replace(/<\/?p>/g,'')+'</div></div>'+a.secs.map((x,i)=>(i?'<div class="hr"></div>':'')+'<section class="asec"><h2>'+esc(x.h)+'</h2><div class="atx">'+md(x.b)+'</div>'+(x.src.length?'<p class="asrc">출처 : '+x.src.map(esc).join(', ')+'</p>':'')+'</section>').join('')+(a.end?'<div class="abox end"><b>요약 하자면</b><div>'+md(a.end).replace(/<\/?p>/g,'')+'</div></div>':'');
+  {const h=document.querySelector('.ahero');h.classList.toggle('img',!!a.img);h.style.setProperty('--hi',a.img?'url("'+a.img+'")':'none')}$('atags').innerHTML=a.tags.map(esc).join('<i></i>');$('atit').textContent=a.t;$('adate').textContent=dK(a);$('adate').setAttribute('datetime',a.d);
+  $('abody').innerHTML='<div class="abox"><b>요약</b><div>'+md(a.sum).replace(/<\/?p>/g,'')+'</div></div>'+a.secs.map((x,i)=>(i?'<div class="hr"></div>':'')+'<section class="asec"><h2>'+esc(x.h)+'</h2><div class="atx">'+md(x.b)+'</div>'+(x.src.length?'<p class="asrc">출처 : '+x.src.map(esc).join(', ')+'</p>':'')+'</section>').join('')+(a.end?'<div class="abox end"><b>요약 하자면</b><div>'+md(a.end).replace(/<\/?p>/g,'')+'</div></div>':'');
   setLk();document.title=a.t+' · zizi Design Lab';scrollTo(0,0);onSc()};
  const onSc=()=>{if(!document.body.classList.contains('is-art'))return;const b=$('abody').getBoundingClientRect(),h=b.height-innerHeight+b.top+scrollY;prog.style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/Math.max(1,b.top+scrollY+b.height-innerHeight)))+')';aside.classList.toggle('on',scrollY>260)};
  addEventListener('scroll',onSc,{passive:true});addEventListener('resize',onSc);
