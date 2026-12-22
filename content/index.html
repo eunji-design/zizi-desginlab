@@ -843,10 +843,14 @@ body.is-solo .card.on .thumb:has(.alt,.mdl){clip-path:inset(0 round 40px)}
 .nav::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:background-color .3s ease,backdrop-filter .3s ease,-webkit-backdrop-filter .3s ease}
 .nav.scrolled::before{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
 .nav.scrolled .bar{border-bottom:0}
-.tabs .wrap{display:flex;gap:28px;padding-top:6px}
+.tabs .wrap{position:relative;display:flex;gap:28px;padding-top:6px}
 .tab{position:relative;display:block;padding:4px 0 8px;font-size:15px;line-height:22px;font-weight:500;letter-spacing:-.3px;color:var(--tx1);text-decoration:none}
-.tab::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--tx1);opacity:0;transition:opacity .3s ease}
-.tab.on{font-weight:600}.tab.on::after{opacity:1}
+/* 밑줄은 하나(.tul)가 옮겨 감: Tab 인터랙션과 같은 움직임(가는 쪽 끝 .24s, 뒤쪽 끝 .44s). 위치는 tabUl()이 넣음 */
+.tab.on{font-weight:600}
+.tulw{position:absolute;left:0;bottom:0;width:320px;height:2px;pointer-events:none}
+.tul{position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--tx1);--e:cubic-bezier(.3,0,.2,1)}
+.tul.r{transition:left .44s var(--e),right .24s var(--e)}.tul.l{transition:left .24s var(--e),right .44s var(--e)}
+@media (prefers-reduced-motion:reduce){.tul.r,.tul.l{transition:none}}
 body.is-solo .tabs,body.is-art .tabs{display:none}
 body.is-art .nav .bar{border-bottom:0}
 /* ===== 콘텐츠 목록 (234:7302 / 225:2809) ===== */
@@ -999,7 +1003,7 @@ html{word-break:keep-all;overflow-wrap:break-word}
     <button class="mode" id="mode" aria-label="라이트·다크 모드 전환"></button>
   </div></div>
   <div class="shade"></div>
-  <nav class="tabs" aria-label="메뉴"><div class="wrap"><a class="tab" id="tabI" href="/zizi-desginlab/">인터랙션</a><a class="tab" id="tabC" href="/zizi-desginlab/content/">콘텐츠</a></div></nav>
+  <nav class="tabs" aria-label="메뉴"><div class="wrap"><a class="tab" id="tabI" href="/zizi-desginlab/">인터랙션</a><a class="tab" id="tabC" href="/zizi-desginlab/content/">콘텐츠</a><i class="tulw" aria-hidden="true"><i class="tul" id="tul"></i></i></div></nav>
 </header>
 <div class="aprog" aria-hidden="true"><i id="aprog"></i></div>
 
@@ -1396,6 +1400,12 @@ if(REAL){let last=location.href;const fire=()=>dispatchEvent(new Event('hashchan
 else{$('tabI').href='#';$('tabC').href=$('aback').href='#/content'}
 /* 이벤트에 같이 보내는 콘텐츠 정보: 이름과 타입(대표 태그) */
 const cntP=a=>({content_id:a.id,content_title:a.t,content_type:a.tags[0],content_tags:a.tags});
+/* 상단 탭 밑줄: 탭이 바뀌면 미끄러지고, 첫 진입·글꼴 로딩·탭이 숨었다 나올 때는 바로 제자리 */
+const tabUl=(()=>{const u=$('tul'),W=320;let el=null,k='';
+ const f=()=>{const t=document.querySelector('.tab.on'),w=t?t.offsetWidth:0;if(!w){el=null;k='';return}
+  const x=t.offsetLeft,n=x+'/'+w;if(n==k&&t==el)return;
+  u.className='tul'+(el&&el!=t?(x>el.offsetLeft?' r':' l'):'');u.style.left=x+'px';u.style.right=(W-x-w)+'px';el=t;k=n};
+ if(window.ResizeObserver){const o=new ResizeObserver(f);o.observe($('tabI'));o.observe($('tabC'))}else addEventListener('resize',f);return f})();
 const CNT=(()=>{const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
  const views=LS('zzArtV'),likes=LS('zzArtL');
@@ -1466,7 +1476,7 @@ const CNT=(()=>{const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
  addEventListener('scroll',onSc,{passive:true});addEventListener('resize',onSc);
  let listY=0;
  const route=()=>{const m=cloc(),B=document.body.classList;
-  $('tabI').classList.toggle('on',!m);$('tabC').classList.toggle('on',!!m);
+  $('tabI').classList.toggle('on',!m);$('tabC').classList.toggle('on',!!m);tabUl();
   if(!m){const was=B.contains('is-cnt')||B.contains('is-art');B.remove('is-cnt','is-art');aside.classList.remove('on');if(was)scrollTo(0,0);return false}
   B.remove('is-solo');$('solo').hidden=true;
   const a=artOf(m.id);
