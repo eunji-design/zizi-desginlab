@@ -850,10 +850,10 @@ body.is-cnt #imain,body.is-art #imain{display:none}
 body.is-cnt #cmain{display:block}
 body.is-art #art{display:block}
 .ctools{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 20px;flex-wrap:wrap}
-.cbody{display:flex;gap:80px;align-items:flex-start;padding-top:16px}
+.cbody{display:flex;gap:60px;align-items:flex-start;padding-top:16px}
 .clist{flex:1 1 656px}
-.cpop{flex:0 0 380px;position:sticky;top:130px;background:var(--card-p);border:1px solid var(--line);border-radius:26px;padding:23px 32px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
-:root[data-mode=dark] .cpop{box-shadow:none}
+.cdiv{flex:none;align-self:stretch;width:1px;background:var(--line);margin:0 -.5px}
+.cpop{flex:0 0 340px;position:sticky;top:130px}
 .ch2{margin:0;font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.3px;color:var(--tx1)}
 .cbar{display:flex;align-items:center;justify-content:space-between;margin:24px 0 22px;font-size:14px;line-height:20px;letter-spacing:-.3px;color:var(--tx1)}
 .csort{position:relative}
@@ -863,7 +863,7 @@ body.is-art #art{display:block}
 .csort.open ul{display:block}
 .csort li{padding:7px 10px;border-radius:8px;white-space:nowrap;transition:background-color .3s ease}
 .csort li:hover{background:var(--line2)}.csort li[aria-selected=true]{font-weight:600}
-.citems{display:flex;flex-direction:column;gap:26px;margin:0;padding:0;list-style:none}
+.citems{display:flex;flex-direction:column;gap:28px;margin:0;padding:0;list-style:none}
 .citem{display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit}
 .citem .tx{flex:1;display:flex;flex-direction:column;gap:10px}
 .citem h2{margin:0;font-size:15px;line-height:22px;font-weight:500;letter-spacing:-.3px;color:var(--tx1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s ease}
@@ -880,7 +880,7 @@ body.is-art #art{display:block}
 .cpop ol{margin:24px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}
 .cpop a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--tx1)}
 .cpop .rk{flex:none;width:22px;font-size:18px;line-height:26px;font-weight:700;letter-spacing:-.3px}
-.cpop .pt{flex:1;margin-left:-6px;font-size:15px;line-height:22px;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s ease}
+.cpop .pt{flex:1;margin-left:-6px;font-size:15px;line-height:22px;font-weight:500;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s ease}
 .cpop a:hover .pt{color:var(--blue)}
 /* ===== 콘텐츠 상세 (225:3292, 스크롤 231:4119) ===== */
 body.is-art .nav:not(.scrolled) .bar{backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -908,8 +908,9 @@ body.is-art .nav .shade{display:none}
 .abox div{font-weight:300}
 .abody .hr{height:0;border-top:1px solid var(--line);margin:40px 0}
 .abody>.abox:first-of-type{margin-bottom:48px}
-.asec h2{margin:0 0 20px;font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.3px}
+.asec h2{margin:0 0 24px;font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.3px}
 .atx p{margin:0 0 12px}.atx ul,.atx ol{margin:0 0 12px;padding-left:20px}.atx li{margin:0 0 6px}
+.atx>:last-child{margin-bottom:18px}
 .atx strong{font-weight:600}
 .asrc{margin:0;font-size:12px;line-height:16px;font-weight:300;color:var(--tx2)}
 .asec figure{margin:0 0 20px}.asec figure img,.acov img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--line2)}
@@ -930,16 +931,18 @@ body.is-art .nav.scrolled~.aprog{display:block}
 .lk .hf{opacity:0;fill:#FBFCFD;transition:opacity .3s ease}.aside .lk .hf{fill:#FF3B3B}.lk.on .hf{opacity:1}.lk.on .ho{opacity:0}
 .lk svg{transform-origin:50% 55%}.lk.lkp svg{animation:lkPop .5s cubic-bezier(.3,1.4,.5,1)}
 @keyframes lkPop{0%{transform:scale(.8)}45%{transform:scale(1.08)}75%{transform:scale(.97)}100%{transform:scale(1)}}
-@media (max-width:1100px){.cpop{display:none}.aside{display:none}}
+@media (max-width:1100px){.cpop,.cdiv{display:none}.aside{display:none}}
 @media (max-width:720px){.ahd{width:calc(100% - 40px)}}
 #caret{position:fixed;width:2px;border-radius:1px;background:var(--blue);pointer-events:none;z-index:999;display:none;animation:cblink 1.06s steps(1) infinite}
 @keyframes cblink{50%{opacity:0}}
 
 body.is-art .nav:not(.scrolled) .logo .wm-d{display:none}
 body.is-art .nav:not(.scrolled) .logo .wm-l{display:block}
-.ahero.img{background:#d7dce4}.ahero .acv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ahero.img::before,.ahero.img .wv{display:none}
-.ahero.img::after{background:linear-gradient(rgba(59,68,83,0),rgba(59,68,83,.4))}
+.ahero .acv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* 배너 (250:9198): 사진 위에 흐린 사진 40% + 아래로 갈수록 어둡게(80%의 40%), 맨 위 헤더 띠(네비+전체 보기)는 유리 */
+.ahero.img .wv{display:none}
+.ahero.img::after{inset:0;height:auto;opacity:.4;background:linear-gradient(rgba(59,68,83,0),rgba(59,68,83,.8));backdrop-filter:blur(50px);-webkit-backdrop-filter:blur(50px)}
+.ahero.img::before{inset:0 0 auto;width:auto;height:120px;border-radius:0;opacity:1;filter:none;z-index:1;background:linear-gradient(rgba(255,255,255,0) 112px,rgba(255,255,255,.08) 118px);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 .ahd{top:144px;gap:12px}
 .ahd h1{font-size:30px;line-height:40px;font-weight:700;letter-spacing:-.4px}
 .atags{gap:8px}.atags i{opacity:.4}
@@ -955,12 +958,19 @@ body.is-art .nav:not(.scrolled) .logo .wm-l{display:block}
 .anote a,.asrc a{color:inherit;text-decoration:underline;text-underline-position:from-font;text-decoration-skip-ink:none}.anote a:hover,.anote a:focus-visible{color:var(--tx2)}.asrc a:hover,.asrc a:focus-visible{color:var(--tx1)}
 html{word-break:keep-all;overflow-wrap:break-word}
 
+.citem h2{font-size:16px;line-height:24px}
 .citem p{line-height:20px;font-weight:300}
-.cth{border-radius:16px}
+.cth{width:96px;height:96px;border-radius:16px}
+/* 사진 스켈레톤: 다 불러오면 .ld 가 붙고 사진이 나타남 */
+.cth,.ahero.img{--ska:var(--line);--skb:var(--line2);background:linear-gradient(100deg,var(--ska) 35%,var(--skb) 50%,var(--ska) 65%) 100% 0/300% 100%;animation:imgsk 1.6s linear infinite}
+.ahero.img{--ska:#d7dce4;--skb:#e6e9ef}
+:root[data-mode=dark] .ahero.img{--ska:#3b4453;--skb:#495363}
+.cth.ld,.ahero.img.ld{animation:none;background:var(--ska)}.cth.er{animation:none;background:var(--g)}
+:root.imgsk .cth img,:root.imgsk .ahero.img .acv{opacity:0;transition:opacity .3s ease}:root.imgsk .cth.ld img,:root.imgsk .ahero.img.ld .acv{opacity:1}
+@keyframes imgsk{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.cth,.ahero.img{animation:none}:root.imgsk .cth img,:root.imgsk .ahero.img .acv{transition:none}}
 .cth.s{border-radius:8px}
-.cpop{box-shadow:0 4px 16px rgba(0,0,0,.08)}
-:root[data-mode=dark] .cpop{box-shadow:none}
-.cpop ol{gap:12px}
+.cpop ol{gap:10px}
 .chip{font-weight:400}
 .chip[aria-pressed=true]{font-weight:500}
 </style>
@@ -1006,6 +1016,7 @@ html{word-break:keep-all;overflow-wrap:break-word}
     <section class="clist"><h1 class="ch2" id="ctit"></h1>
       <div class="cbar"><span id="ccnt"></span><div class="csort" id="csort"><button type="button" aria-haspopup="listbox" aria-expanded="false"><span>최신 순</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.56809 6.12821C3.16049 5.67826 3.47976 4.95825 4.08687 4.95825H9.91295C10.5201 4.95825 10.8393 5.67826 10.4317 6.12821L7.5187 9.3439C7.24084 9.65062 6.75898 9.65062 6.48112 9.3439L3.56809 6.12821Z" fill="currentColor"/></svg></button><ul role="listbox"><li role="option" data-v="new" aria-selected="true">최신 순</li><li role="option" data-v="pop" aria-selected="false">인기 순</li></ul></div></div>
       <ul class="citems" id="citems"></ul></section>
+    <span class="cdiv" aria-hidden="true"></span>
     <aside class="cpop" aria-labelledby="cpopT"><h2 class="ch2" id="cpopT"></h2><ol id="cpopL"></ol></aside>
   </div>
 </main>
@@ -1383,11 +1394,19 @@ const CNT=(()=>{const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
  const cchips=$('cchips');cchips.innerHTML=['전체'].concat(CTAG_ON).map(t=>'<button class="chip'+(t=='전체'?' on':'')+'" data-t="'+esc(t)+'" aria-pressed="'+(t=='전체')+'">'+esc(t)+'</button>').join('');
  $('cqbtn').innerHTML=$('qbtn').innerHTML;
  const match=a=>{if(tag!='전체'&&!a.tags.includes(tag))return false;if(!q)return true;const hay=(a.t+' '+a.sum+' '+a.tags.join(' ')+' '+a.tags.map(syn).join(' ')+' '+plain(a)).toLowerCase();return q.toLowerCase().split(/\s+/).every(w=>hay.includes(w))};
- const thumb=(a,sm)=>'<span class="cth'+(sm?' s':'')+'" style="--g:'+G[(+a.id.slice(1)-1)%3]+'">'+(a.img?'<img src="'+ROOT+a.img+'" alt="'+esc(a.alt||'')+'" loading="lazy" decoding="async">':'')+'</span>';
+ /* 목록 사진은 가벼운 img/t/ 를 쓰고, 불러온 사진은 LD 에 적어 두어 다시 그릴 때 스켈레톤이 깜빡이지 않게 함 */
+ document.documentElement.classList.add('imgsk');
+ const LD=new Set(),tn=a=>ROOT+a.img.replace('img/','img/t/');
+ const imgEv=e=>{const m=e.target;if(m.tagName!='IMG')return;const b=m.closest('.cth,.ahero');if(!b)return;const u=m.getAttribute('src');
+  if(e.type=='load'){LD.add(u);b.classList.add('ld')}
+  else if(u.includes('img/t/'))m.src=u.replace('img/t/','img/');
+  else{m.style.display='none';b.classList.add(b.matches('.cth')?'er':'ld')}};
+ document.addEventListener('load',imgEv,true);document.addEventListener('error',imgEv,true);
+ const thumb=(a,sm)=>'<span class="cth'+(sm?' s':'')+(a.img?LD.has(tn(a))?' ld':'':' er')+'" style="--g:'+G[(+a.id.slice(1)-1)%3]+'">'+(a.img?'<img src="'+tn(a)+'" alt="'+esc(a.alt||'')+'" loading="lazy" decoding="async">':'')+'</span>';
  const list=()=>{let L=ART.filter(match);L.sort(sort=='pop'?(x,y)=>score(y)-score(x)||y.d.localeCompare(x.d):(x,y)=>y.d.localeCompare(x.d));
   $('ctit').textContent=(tag=='전체'?'':tag+' ')+'디자인 ∙ IT 콘텐츠';$('ccnt').textContent='총 '+numK(L.length)+'건';
   $('citems').innerHTML=L.length?L.map(a=>'<li><a class="citem" data-id="'+a.id+'" href="'+curl(a)+'"><div class="tx"><div><h2>'+esc(a.t)+'</h2><p>'+esc(a.sum)+'</p></div><div class="cmeta"><span>#'+esc(a.tags[0])+'</span><i></i><span>'+d8(a)+'</span><i></i><span>'+clockI+mins(a)+'분</span></div></div>'+thumb(a)+'</a></li>').join(''):'<li class="cempty">'+(q?'\u2018'+esc(q)+'\u2019에 맞는 콘텐츠가 없어요':'아직 이 태그의 콘텐츠가 없어요')+'</li>';
-  const P=ART.filter(a=>tag=='전체'||a.tags.includes(tag)).sort((x,y)=>score(y)-score(x)||y.d.localeCompare(x.d)).slice(0,10);
+  const P=ART.filter(a=>tag=='전체'||a.tags.includes(tag)).sort((x,y)=>score(y)-score(x)||y.d.localeCompare(x.d)).slice(0,13);
   $('cpopT').textContent=(tag=='전체'?'':tag+' ')+'인기 콘텐츠';
   $('cpopL').innerHTML=P.map((a,i)=>'<li><a data-id="'+a.id+'" href="'+curl(a)+'"><span class="rk">'+(i+1)+'</span><span class="pt">'+esc(a.t)+'</span>'+thumb(a,1)+'</a></li>').join('')};
  const clockI='<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.16699C10.2217 1.16699 12.833 3.77834 12.833 7C12.833 10.2217 10.2217 12.833 7 12.833C3.77834 12.833 1.16699 10.2217 1.16699 7C1.16699 3.77834 3.77834 1.16699 7 1.16699ZM7 2.33301C4.42267 2.33301 2.33301 4.42267 2.33301 7C2.33301 9.57733 4.42267 11.667 7 11.667C9.57733 11.667 11.667 9.57733 11.667 7C11.667 4.42267 9.57733 2.33301 7 2.33301ZM7 3.35449C7.32217 3.35449 7.58301 3.61533 7.58301 3.9375V6.63965L9.30273 7.49902C9.59066 7.64308 9.70723 7.99321 9.56348 8.28125C9.41949 8.56923 9.06931 8.68665 8.78125 8.54297L6.73926 7.52148C6.54163 7.42267 6.41699 7.22095 6.41699 7V3.9375C6.41699 3.61533 6.67783 3.35449 7 3.35449Z" fill="currentColor"/></svg>';
@@ -1403,7 +1422,7 @@ const CNT=(()=>{const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
  const shr=()=>{if(!cur)return;const u=REAL?location.origin+curl(cur):location.href.split('#')[0]+curl(cur);if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:cur.t+' · zizi Design Lab',url:u}).catch(()=>{});}else copyText(u,'링크 복사 완료');if(window.zzSend)zzSend('ziziWeb_content_share',cntP(cur))};
  $('alk').addEventListener('click',like);$('alk2').addEventListener('click',like);$('ashr').addEventListener('click',shr);$('ashr2').addEventListener('click',shr);
  const art=a=>{cur=a;views[a.id]=(views[a.id]||0)+1;SV('zzArtV',views);
-  {const h=document.querySelector('.ahero');h.classList.toggle('img',!!a.img);const v=$('acv');v.hidden=!a.img;if(a.img){v.alt=a.alt||'';v.style.objectPosition='50% '+(a.y||'50%');const u=ROOT+a.img;if(v.getAttribute('src')!=u)v.src=u}}$('atags').innerHTML=a.tags.map(esc).join('<i></i>');$('atit').textContent=a.t;$('adate').textContent=dK(a);$('adate').setAttribute('datetime',a.d);
+  {const h=document.querySelector('.ahero');h.classList.toggle('img',!!a.img);const v=$('acv');v.hidden=!a.img;if(a.img){v.alt=a.alt||'';v.style.objectPosition='50% '+(a.y||'50%');const u=ROOT+a.img;v.style.display='';if(v.getAttribute('src')!=u)v.src=u;h.classList.toggle('ld',LD.has(u)||(v.complete&&v.naturalWidth>0&&v.getAttribute('src')==u&&v.currentSrc.endsWith(a.img)))}}$('atags').innerHTML=a.tags.map(esc).join('<i></i>');$('atit').textContent=a.t;$('adate').textContent=dK(a);$('adate').setAttribute('datetime',a.d);
   $('abody').innerHTML='<div class="abox"><h2><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M19.2549 17.6347L19.3328 17.7214C19.7001 18.1714 19.6746 18.8355 19.2549 19.2551C18.8353 19.6747 18.1713 19.7003 17.7212 19.333L17.6345 19.2551L13.9676 15.5882C13.5201 15.1407 13.5201 14.4152 13.9676 13.9678C14.4151 13.5203 15.1406 13.5203 15.588 13.9678L19.2549 17.6347Z" fill="url(#smG)"/><path d="M2.52075 10.0833C2.52075 5.90907 5.90907 2.52075 10.0833 2.52075C10.449 2.52075 10.8098 2.54714 11.1628 2.59774L11.5102 2.65592C11.7402 2.69995 11.9665 2.75446 12.1887 2.81885L12.519 2.92269L12.6283 2.96566C13.1564 3.20739 13.4255 3.8148 13.2343 4.37646C13.043 4.93814 12.4592 5.25475 11.8933 5.12394L11.7805 5.09172L11.5514 5.0201C11.3969 4.97533 11.2396 4.93705 11.0796 4.90641L10.837 4.86613C10.5913 4.83094 10.3398 4.81242 10.0833 4.81242C7.17472 4.81242 4.81242 7.17472 4.81242 10.0833C4.81242 12.9918 7.17472 15.3541 10.0833 15.3541C12.2977 15.3541 14.1989 13.9841 14.9781 12.041C15.2136 11.4539 15.8805 11.1685 16.4677 11.4036C17.0551 11.6392 17.3406 12.3068 17.1051 12.8941C15.9897 15.6755 13.2667 17.6458 10.0833 17.6458C5.90907 17.6458 2.52075 14.2574 2.52075 10.0833Z" fill="url(#smG)"/><path d="M14.5548 3.23876C14.7507 2.70947 15.4993 2.70947 15.6952 3.23876L16.4511 5.28155C16.5126 5.44796 16.6438 5.57916 16.8102 5.64073L18.853 6.39663C19.3823 6.59249 19.3823 7.34111 18.853 7.53696L16.8102 8.29286C16.6438 8.35444 16.5126 8.48564 16.4511 8.65204L15.6952 10.6948C15.4993 11.2241 14.7507 11.2241 14.5548 10.6948L13.7989 8.65204C13.7374 8.48564 13.6062 8.35444 13.4398 8.29286L11.397 7.53696C10.8677 7.34111 10.8677 6.59249 11.397 6.39663L13.4398 5.64073C13.6062 5.57916 13.7374 5.44796 13.7989 5.28155L14.5548 3.23876Z" fill="#0084FF"/><defs><linearGradient id="smG" x1="11.0555" y1="2.52075" x2="11.0555" y2="19.5904" gradientUnits="userSpaceOnUse"><stop offset=".303" stop-color="#359EFF"/><stop offset="1" stop-color="#B8DDFF"/></linearGradient></defs></svg>콘텐츠 요약</h2><div>'+md(a.sum).replace(/<\/?p>/g,'')+'</div></div>'+a.secs.map((x,i)=>(i?'<div class="hr"></div>':'')+'<section class="asec"><h2>'+esc(x.h)+'</h2><div class="atx">'+md(x.b)+'</div>'+(x.src.length?'<p class="asrc">출처 : '+x.src.map(srcL).join(', ')+'</p>':'')+'</section>').join('')+(a.end?'<div class="hr"></div><section class="asec"><h2>요약하자면</h2><div class="atx">'+md(a.end)+'</div></section>':'')+'<div class="anote"><p>이 콘텐츠는 원문을 바탕으로 AI가 요약·재구성한 글로, 원문과 다르거나 일부 내용이 빠졌을 수 있어요. 정확한 내용은 원문을 확인해 주세요.</p>'+(a.by?'<p><a href="'+esc(a.by[1])+'" target="_blank" rel="noopener">커버 사진: Pixabay의 '+esc(a.by[0])+', Pixabay 콘텐츠 라이선스</a>에 따라 사용했어요.</p>':'')+'</div>';
   setLk();document.title=a.t+' · zizi Design Lab';scrollTo(0,0);onSc()};
  const onSc=()=>{if(!document.body.classList.contains('is-art'))return;const b=$('abody').getBoundingClientRect(),h=b.height-innerHeight+b.top+scrollY;prog.style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/Math.max(1,b.top+scrollY+b.height-innerHeight)))+')';aside.classList.toggle('on',scrollY>260)};
