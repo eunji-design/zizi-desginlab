@@ -975,10 +975,11 @@ html{word-break:keep-all;overflow-wrap:break-word}
 @media (prefers-reduced-motion:reduce){.cth,.ahero.img{animation:none}:root.imgsk .cth img,:root.imgsk .ahero.img .acv{transition:none}}
 .citem{position:relative}.cl{color:inherit;text-decoration:none}.cpop .pt{display:block}
 /* 제목 링크가 항목 전체를 덮고, 태그 링크만 그 위에 따로 눌림 */
-.cl::after{content:'';position:absolute;inset:-8px;z-index:1;border-radius:var(--hr)}.cl:focus-visible{outline:none}.cl:focus-visible::after{outline:2px solid var(--blue)}
-/* 호버: 바깥으로 패딩 8만큼 배경. 자리는 그대로라 글자가 움직이지 않음 */
-.citem,.cpop .pi{--hr:24px;isolation:isolate}.cpop .pi{--hr:16px}
-:is(.citem,.cpop .pi)::before{content:'';position:absolute;inset:-8px;z-index:-1;border-radius:var(--hr);background:var(--card-p);opacity:0;transition:opacity .3s ease}
+.cl::after{content:'';position:absolute;inset:var(--hi,-16px);z-index:1;border-radius:var(--hr)}.cl:focus-visible{outline:none}.cl:focus-visible::after{outline:2px solid var(--blue)}
+/* 호버: 바깥으로 패딩 16만큼 배경. 자리는 그대로라 글자가 움직이지 않음.
+   인기 콘텐츠는 간격이 20이라 누르는 영역(--hi)은 위아래 10씩 나눔 */
+.citem,.cpop .pi{--hr:32px;isolation:isolate}.cpop .pi{--hr:24px;--hi:-10px -16px}
+:is(.citem,.cpop .pi)::before{content:'';position:absolute;inset:-16px;z-index:-1;border-radius:var(--hr);background:var(--card-t);opacity:0;transition:opacity .3s ease}
 @media (hover:hover){:is(.citem,.cpop .pi):hover::before{opacity:1}}
 .ctag{position:relative;z-index:2;color:inherit;text-decoration:none;text-underline-offset:3px;transition:color .3s ease}.ctag::before{content:'';position:absolute;inset:-4px -6px}
 .ctag:hover,.ctag:focus-visible{text-decoration:underline}.cmeta .ctag:hover{color:var(--blue)}
