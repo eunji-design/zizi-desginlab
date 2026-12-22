@@ -856,7 +856,7 @@ body.is-art #art{display:block}
 .cbody{display:flex;gap:60px;align-items:flex-start;padding-top:16px}
 .clist{flex:1 1 656px}
 .cdiv{flex:none;align-self:stretch;width:1px;background:var(--line);margin:0 -.5px}
-.cpop{flex:0 0 340px;position:sticky;top:130px}
+.cpop{flex:0 0 340px;position:sticky;top:min(130px,calc(100vh - var(--ph,0px) - 24px))}
 .ch2{margin:0;font-size:18px;line-height:26px;font-weight:600;letter-spacing:-.3px;color:var(--tx1)}
 .cbar{display:flex;align-items:center;justify-content:space-between;margin:24px 0 22px;font-size:14px;line-height:20px;letter-spacing:-.3px;color:var(--tx1)}
 .csort{position:relative}
@@ -882,8 +882,7 @@ body.is-art #art{display:block}
 .cempty{padding:60px 0;text-align:center;font-size:14px;color:var(--tx2)}
 .cpop ol{margin:24px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}
 .cpop a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--tx1)}
-.cpop .rk{flex:none;width:22px;font-size:18px;line-height:26px;font-weight:700;letter-spacing:-.3px}
-.cpop .pt{flex:1;margin-left:-6px;font-size:15px;line-height:22px;font-weight:500;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s ease}
+.cpop .pt{flex:1;min-width:0;font-size:15px;line-height:22px;font-weight:500;letter-spacing:-.3px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;transition:color .3s ease}
 .cpop a:hover .pt{color:var(--blue)}
 /* ===== 콘텐츠 상세 (225:3292, 스크롤 231:4119) ===== */
 body.is-art .nav:not(.scrolled)::before{backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -972,8 +971,8 @@ html{word-break:keep-all;overflow-wrap:break-word}
 :root.imgsk .cth img,:root.imgsk .ahero.img .acv{opacity:0;transition:opacity .3s ease}:root.imgsk .cth.ld img,:root.imgsk .ahero.img.ld .acv{opacity:1}
 @keyframes imgsk{from{background-position:100% 0}to{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){.cth,.ahero.img{animation:none}:root.imgsk .cth img,:root.imgsk .ahero.img .acv{transition:none}}
-.cth.s{border-radius:8px}
-.cpop ol{gap:10px}
+.cth.s{width:48px;height:48px;border-radius:8px}
+.cpop ol{gap:20px}
 .chip{font-weight:400}
 .chip[aria-pressed=true]{font-weight:500}
 </style>
@@ -1409,9 +1408,10 @@ const CNT=(()=>{const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
  const list=()=>{let L=ART.filter(match);L.sort(sort=='pop'?(x,y)=>score(y)-score(x)||y.d.localeCompare(x.d):(x,y)=>y.d.localeCompare(x.d));
   $('ctit').textContent=(tag=='전체'?'':tag+' ')+'디자인 ∙ IT 콘텐츠';$('ccnt').textContent='총 '+numK(L.length)+'건';
   $('citems').innerHTML=L.length?L.map(a=>'<li><a class="citem" data-id="'+a.id+'" href="'+curl(a)+'"><div class="tx"><div><h2>'+esc(a.t)+'</h2><p>'+esc(a.sum)+'</p></div><div class="cmeta"><span>#'+esc(a.tags[0])+'</span><i></i><span>'+d8(a)+'</span><i></i><span>'+clockI+mins(a)+'분</span></div></div>'+thumb(a)+'</a></li>').join(''):'<li class="cempty">'+(q?'\u2018'+esc(q)+'\u2019에 맞는 콘텐츠가 없어요':'아직 이 태그의 콘텐츠가 없어요')+'</li>';
-  const P=ART.filter(a=>tag=='전체'||a.tags.includes(tag)).sort((x,y)=>score(y)-score(x)||y.d.localeCompare(x.d)).slice(0,13);
+  const P=ART.filter(a=>tag=='전체'||a.tags.includes(tag)).sort((x,y)=>score(y)-score(x)||y.d.localeCompare(x.d)).slice(0,10);
   $('cpopT').textContent=(tag=='전체'?'':tag+' ')+'인기 콘텐츠';
-  $('cpopL').innerHTML=P.map((a,i)=>'<li><a data-id="'+a.id+'" href="'+curl(a)+'"><span class="rk">'+(i+1)+'</span><span class="pt">'+esc(a.t)+'</span>'+thumb(a,1)+'</a></li>').join('')};
+  $('cpopL').innerHTML=P.map(a=>'<li><a data-id="'+a.id+'" href="'+curl(a)+'"><span class="pt">'+esc(a.t)+'</span>'+thumb(a,1)+'</a></li>').join('');
+  const po=document.querySelector('.cpop');po.style.setProperty('--ph',po.offsetHeight+'px')};
  const clockI='<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1.16699C10.2217 1.16699 12.833 3.77834 12.833 7C12.833 10.2217 10.2217 12.833 7 12.833C3.77834 12.833 1.16699 10.2217 1.16699 7C1.16699 3.77834 3.77834 1.16699 7 1.16699ZM7 2.33301C4.42267 2.33301 2.33301 4.42267 2.33301 7C2.33301 9.57733 4.42267 11.667 7 11.667C9.57733 11.667 11.667 9.57733 11.667 7C11.667 4.42267 9.57733 2.33301 7 2.33301ZM7 3.35449C7.32217 3.35449 7.58301 3.61533 7.58301 3.9375V6.63965L9.30273 7.49902C9.59066 7.64308 9.70723 7.99321 9.56348 8.28125C9.41949 8.56923 9.06931 8.68665 8.78125 8.54297L6.73926 7.52148C6.54163 7.42267 6.41699 7.22095 6.41699 7V3.9375C6.41699 3.61533 6.67783 3.35449 7 3.35449Z" fill="currentColor"/></svg>';
  cchips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;tag=b.dataset.t;cchips.querySelectorAll('.chip').forEach(c=>{c.classList.toggle('on',c==b);c.setAttribute('aria-pressed',c==b)});list()});
  const cq=$('cq');const runQ=()=>{q=cq.value.trim();list()};cq.addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.isComposing)runQ()});$('cqbtn').addEventListener('click',runQ);cq.addEventListener('input',()=>{if(!cq.value){q='';list()}});
