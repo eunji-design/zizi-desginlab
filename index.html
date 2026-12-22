@@ -1760,6 +1760,8 @@ grid.querySelectorAll('.tg').forEach(tg=>{let man=false;const flip=()=>tg.setAtt
   const r=t.closest&&t.closest('.ctl .rst');if(r){const w=r.closest('.ctl');send('ziziWeb_control_change',{control:'reset',animation_name:nm(w.dataset.i),location:loc()})}
   /* 이메일 복사 */
   if(t.closest&&t.closest('#mail'))send('ziziWeb_email_copy',{});
+  /* 콘텐츠 태그 클릭 */
+  const tc=t.closest&&t.closest('#cchips .chip');if(tc)send('ziziWeb_content_tag_click',{tag:tc.dataset.t});
   /* 콘텐츠 클릭: source 로 목록(list)과 인기 콘텐츠(popular) 구분 */
   const cl=t.closest&&t.closest('.citem,.cpop a');
   if(cl){const a=ART.find(x=>x.id==cl.getAttribute('href').split('/').pop());if(a)send('ziziWeb_content_click',{...cntP(a),source:cl.matches('.citem')?'list':'popular',position:[...cl.closest('ul,ol').children].indexOf(cl.closest('li'))+1,...CNT.ctx()})}},true);
