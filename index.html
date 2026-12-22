@@ -933,13 +933,27 @@ body.is-art .nav.scrolled~.aprog{display:block}
 
 body.is-art .nav:not(.scrolled) .logo .wm-d{display:none}
 body.is-art .nav:not(.scrolled) .logo .wm-l{display:block}
-body.is-art .nav:not(.scrolled) .sep{background:rgba(255,255,255,.4)}
-.ahero.img{background:#0084FF var(--hi) center/cover no-repeat}
+.ahero.img{background:#d7dce4 var(--hi) center/cover no-repeat}
 .ahero.img::before,.ahero.img .wv{display:none}
-.ahero.img::after{inset:0;height:auto;background:linear-gradient(rgba(59,68,83,.32),rgba(59,68,83,.32) 42%,rgba(59,68,83,.5))}
-.ahd{top:150px}
-.ahd h1{font-size:28px;line-height:40px;font-weight:600;letter-spacing:-.4px}
+.ahero.img::after{background:linear-gradient(rgba(59,68,83,0),rgba(59,68,83,.4))}
+.ahd{top:144px;gap:12px}
+.ahd h1{font-size:30px;line-height:40px;font-weight:700;letter-spacing:-.4px}
+.atags{gap:8px}.atags i{opacity:.4}
+.abody{line-height:26px}
+.abody .abox{background:rgba(189,227,255,.2);border:0;border-radius:16px;padding:20px}
+:root[data-mode=dark] .abody .abox{background:rgba(86,173,255,.1)}
+.abody .abox b{display:flex;align-items:center;gap:4px;font-size:15px;line-height:22px;font-weight:400;color:var(--tx2)}
+.abody .abox b svg{flex:none}
 html{word-break:keep-all;overflow-wrap:break-word}
+
+.citem p{line-height:20px;font-weight:300}
+.cth{border-radius:16px}
+.cth.s{border-radius:8px}
+.cpop{box-shadow:0 4px 16px rgba(0,0,0,.08)}
+:root[data-mode=dark] .cpop{box-shadow:none}
+.cpop ol{gap:12px}
+.chip{font-weight:400}
+.chip[aria-pressed=true]{font-weight:500}
 </style>
 </head>
 <body>
@@ -1362,7 +1376,7 @@ const CNT=(()=>{const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
  $('alk').addEventListener('click',like);$('alk2').addEventListener('click',like);$('ashr').addEventListener('click',shr);$('ashr2').addEventListener('click',shr);
  const art=a=>{cur=a;views[a.id]=(views[a.id]||0)+1;SV('zzArtV',views);
   {const h=document.querySelector('.ahero');h.classList.toggle('img',!!a.img);h.style.setProperty('--hi',a.img?'url("'+a.img+'")':'none')}$('atags').innerHTML=a.tags.map(esc).join('<i></i>');$('atit').textContent=a.t;$('adate').textContent=dK(a);$('adate').setAttribute('datetime',a.d);
-  $('abody').innerHTML='<div class="abox"><b>요약</b><div>'+md(a.sum).replace(/<\/?p>/g,'')+'</div></div>'+a.secs.map((x,i)=>(i?'<div class="hr"></div>':'')+'<section class="asec"><h2>'+esc(x.h)+'</h2><div class="atx">'+md(x.b)+'</div>'+(x.src.length?'<p class="asrc">출처 : '+x.src.map(esc).join(', ')+'</p>':'')+'</section>').join('')+(a.end?'<div class="abox end"><b>요약 하자면</b><div>'+md(a.end).replace(/<\/?p>/g,'')+'</div></div>':'');
+  $('abody').innerHTML='<div class="abox"><b><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M19.2549 17.6347L19.3328 17.7214C19.7001 18.1714 19.6746 18.8355 19.2549 19.2551C18.8353 19.6747 18.1713 19.7003 17.7212 19.333L17.6345 19.2551L13.9676 15.5882C13.5201 15.1407 13.5201 14.4152 13.9676 13.9678C14.4151 13.5203 15.1406 13.5203 15.588 13.9678L19.2549 17.6347Z" fill="url(#smG)"/><path d="M2.52075 10.0833C2.52075 5.90907 5.90907 2.52075 10.0833 2.52075C10.449 2.52075 10.8098 2.54714 11.1628 2.59774L11.5102 2.65592C11.7402 2.69995 11.9665 2.75446 12.1887 2.81885L12.519 2.92269L12.6283 2.96566C13.1564 3.20739 13.4255 3.8148 13.2343 4.37646C13.043 4.93814 12.4592 5.25475 11.8933 5.12394L11.7805 5.09172L11.5514 5.0201C11.3969 4.97533 11.2396 4.93705 11.0796 4.90641L10.837 4.86613C10.5913 4.83094 10.3398 4.81242 10.0833 4.81242C7.17472 4.81242 4.81242 7.17472 4.81242 10.0833C4.81242 12.9918 7.17472 15.3541 10.0833 15.3541C12.2977 15.3541 14.1989 13.9841 14.9781 12.041C15.2136 11.4539 15.8805 11.1685 16.4677 11.4036C17.0551 11.6392 17.3406 12.3068 17.1051 12.8941C15.9897 15.6755 13.2667 17.6458 10.0833 17.6458C5.90907 17.6458 2.52075 14.2574 2.52075 10.0833Z" fill="url(#smG)"/><path d="M14.5548 3.23876C14.7507 2.70947 15.4993 2.70947 15.6952 3.23876L16.4511 5.28155C16.5126 5.44796 16.6438 5.57916 16.8102 5.64073L18.853 6.39663C19.3823 6.59249 19.3823 7.34111 18.853 7.53696L16.8102 8.29286C16.6438 8.35444 16.5126 8.48564 16.4511 8.65204L15.6952 10.6948C15.4993 11.2241 14.7507 11.2241 14.5548 10.6948L13.7989 8.65204C13.7374 8.48564 13.6062 8.35444 13.4398 8.29286L11.397 7.53696C10.8677 7.34111 10.8677 6.59249 11.397 6.39663L13.4398 5.64073C13.6062 5.57916 13.7374 5.44796 13.7989 5.28155L14.5548 3.23876Z" fill="#0084FF"/><defs><linearGradient id="smG" x1="11.0555" y1="2.52075" x2="11.0555" y2="19.5904" gradientUnits="userSpaceOnUse"><stop offset=".303" stop-color="#359EFF"/><stop offset="1" stop-color="#B8DDFF"/></linearGradient></defs></svg>콘텐츠 요약</b><div>'+md(a.sum).replace(/<\/?p>/g,'')+'</div></div>'+a.secs.map((x,i)=>(i?'<div class="hr"></div>':'')+'<section class="asec"><h2>'+esc(x.h)+'</h2><div class="atx">'+md(x.b)+'</div>'+(x.src.length?'<p class="asrc">출처 : '+x.src.map(esc).join(', ')+'</p>':'')+'</section>').join('')+(a.end?'<div class="hr"></div><section class="asec"><h2>요약하자면</h2><div class="atx">'+md(a.end)+'</div></section>':'');
   setLk();document.title=a.t+' · zizi Design Lab';scrollTo(0,0);onSc()};
  const onSc=()=>{if(!document.body.classList.contains('is-art'))return;const b=$('abody').getBoundingClientRect(),h=b.height-innerHeight+b.top+scrollY;prog.style.transform='scaleX('+Math.min(1,Math.max(0,scrollY/Math.max(1,b.top+scrollY+b.height-innerHeight)))+')';aside.classList.toggle('on',scrollY>260)};
  addEventListener('scroll',onSc,{passive:true});addEventListener('resize',onSc);
