@@ -882,7 +882,7 @@ body.is-art #art{display:block}
 .cempty{padding:60px 0;text-align:center;font-size:14px;color:var(--tx2)}
 .cpop ol{margin:24px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}
 .cpop a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--tx1)}
-.cpop .pt{flex:1;min-width:0;font-size:15px;line-height:22px;font-weight:500;letter-spacing:-.3px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;transition:color .3s ease}
+.cpop .pt{flex:1;min-width:0;font-size:15px;line-height:22px;font-weight:500;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s ease}
 .cpop a:hover .pt{color:var(--blue)}
 /* ===== 콘텐츠 상세 (225:3292, 스크롤 231:4119) ===== */
 body.is-art .nav:not(.scrolled)::before{backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -961,7 +961,7 @@ html{word-break:keep-all;overflow-wrap:break-word}
 
 .citem h2{font-size:16px;line-height:24px}
 .citem .tx{gap:12px}.cmeta svg{color:var(--tx3)}
-.citem p{margin-top:8px;font-size:14px;line-height:24px;font-weight:300}
+.citem p{margin-top:6px;font-size:14px;line-height:24px;font-weight:300}
 .citems{gap:32px}
 .cth{width:108px;height:108px;border-radius:16px}
 /* 사진 스켈레톤: 다 불러오면 .ld 가 붙고 사진이 나타남 */
@@ -972,7 +972,7 @@ html{word-break:keep-all;overflow-wrap:break-word}
 :root.imgsk .cth img,:root.imgsk .ahero.img .acv{opacity:0;transition:opacity .3s ease}:root.imgsk .cth.ld img,:root.imgsk .ahero.img.ld .acv{opacity:1}
 @keyframes imgsk{from{background-position:100% 0}to{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){.cth,.ahero.img{animation:none}:root.imgsk .cth img,:root.imgsk .ahero.img .acv{transition:none}}
-.cth.s{width:48px;height:48px;border-radius:8px}
+.cth.s{width:46px;height:46px;border-radius:8px}
 .cpop ol{gap:20px}
 .chip{font-weight:400}
 .chip[aria-pressed=true]{font-weight:500}
