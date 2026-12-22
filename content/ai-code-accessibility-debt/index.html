@@ -975,7 +975,11 @@ html{word-break:keep-all;overflow-wrap:break-word}
 @media (prefers-reduced-motion:reduce){.cth,.ahero.img{animation:none}:root.imgsk .cth img,:root.imgsk .ahero.img .acv{transition:none}}
 .citem{position:relative}.cl{color:inherit;text-decoration:none}.cpop .pt{display:block}
 /* 제목 링크가 항목 전체를 덮고, 태그 링크만 그 위에 따로 눌림 */
-.cl::after{content:'';position:absolute;inset:0;z-index:1;border-radius:8px}.cl:focus-visible{outline:none}.cl:focus-visible::after{outline:2px solid var(--blue);outline-offset:4px}
+.cl::after{content:'';position:absolute;inset:-8px;z-index:1;border-radius:var(--hr)}.cl:focus-visible{outline:none}.cl:focus-visible::after{outline:2px solid var(--blue)}
+/* 호버: 바깥으로 패딩 8만큼 배경. 자리는 그대로라 글자가 움직이지 않음 */
+.citem,.cpop .pi{--hr:24px;isolation:isolate}.cpop .pi{--hr:16px}
+:is(.citem,.cpop .pi)::before{content:'';position:absolute;inset:-8px;z-index:-1;border-radius:var(--hr);background:var(--card-p);opacity:0;transition:opacity .3s ease}
+@media (hover:hover){:is(.citem,.cpop .pi):hover::before{opacity:1}}
 .ctag{position:relative;z-index:2;color:inherit;text-decoration:none;text-underline-offset:3px;transition:color .3s ease}.ctag::before{content:'';position:absolute;inset:-4px -6px}
 .ctag:hover,.ctag:focus-visible{text-decoration:underline}.cmeta .ctag:hover{color:var(--blue)}
 .citem:has(.ctag:hover) h2,.cpop .pi:has(.ctag:hover) .pt{color:var(--tx1)}.citem:has(.ctag:hover) .cth{transform:none}
