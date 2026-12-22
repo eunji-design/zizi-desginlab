@@ -938,8 +938,10 @@ body.is-art .nav.scrolled~.aprog{display:block}
 body.is-art .nav:not(.scrolled) .logo .wm-d{display:none}
 body.is-art .nav:not(.scrolled) .logo .wm-l{display:block}
 .ahero .acv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ahero.img::before,.ahero.img .wv{display:none}
-.ahero.img::after{background:linear-gradient(rgba(59,68,83,0),rgba(59,68,83,.4))}
+/* 배너 (250:9198): 사진 위에 흐린 사진 40% + 아래로 옅은 어둠, 맨 위 헤더 띠(네비+전체 보기)는 유리 */
+.ahero.img .wv{display:none}
+.ahero.img::after{inset:0;height:auto;opacity:.4;background:linear-gradient(rgba(59,68,83,0),rgba(59,68,83,.2));backdrop-filter:blur(50px);-webkit-backdrop-filter:blur(50px)}
+.ahero.img::before{inset:0 0 auto;width:auto;height:120px;border-radius:0;opacity:1;filter:none;z-index:1;background:linear-gradient(rgba(255,255,255,0) 112px,rgba(255,255,255,.08) 118px);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 .ahd{top:144px;gap:12px}
 .ahd h1{font-size:30px;line-height:40px;font-weight:700;letter-spacing:-.4px}
 .atags{gap:8px}.atags i{opacity:.4}
