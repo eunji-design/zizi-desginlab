@@ -47,7 +47,7 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
   let s=page({title:a.t+' · '+NAME,og:a.t,desc:ds,url,keywords:a.tags.join(', '),img,
    head:'<meta property="article:published_time" content="'+a.d+'">\n'+a.tags.map(t=>'<meta property="article:tag" content="'+esc(t)+'">\n').join('')+'<link rel="preload" as="image" href="'+BASE+a.img+'" fetchpriority="high">\n',
    ld:{'@context':'https://schema.org','@graph':[{'@type':'BlogPosting',headline:a.t,description:ds,url,mainEntityOfPage:url,inLanguage:'ko-KR',datePublished:a.d,keywords:a.tags,articleSection:a.tags[0],author:org,publisher:org,
-    image:{'@type':'ImageObject',url:img.url,width:w,height:h,caption:a.alt,...(a.by?{creditText:a.by[0]+' / Pixabay',license:'https://pixabay.com/service/license-summary/',acquireLicensePage:a.by[1]}:{})}},
+    image:{'@type':'ImageObject',url:img.url,width:w,height:h,caption:a.alt,...(a.by?{creditText:a.by[0]+' / Pixabay',license:'https://pixabay.com/service/license-summary/',acquireLicensePage:a.by[1]}:a.ai?{creditText:a.ai+' (AI 생성 이미지)'}:{})}},
     crumb([NAME,SITE],['콘텐츠',SITE+'content/'],[a.t,url])]}});
   s=sub(s,'<body>','<body class="is-art">');s=sub(s,'<header class="ahero">','<header class="ahero img">');
   s=sub(s,/<img class="acv"[^>]*>/,'<img class="acv" id="acv" src="'+BASE+a.img+'" alt="'+esc(a.alt)+'" width="'+w+'" height="'+h+'" style="object-position:50% '+(a.y||'50%')+'">');
