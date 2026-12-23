@@ -50,7 +50,7 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
     image:{'@type':'ImageObject',url:img.url,width:w,height:h,caption:a.alt,...(a.by?{creditText:a.by[0]+' / Pixabay',license:'https://pixabay.com/service/license-summary/',acquireLicensePage:a.by[1]}:a.ai?{creditText:a.ai+' (AI 생성 이미지)'}:{})}},
     crumb([NAME,SITE],['콘텐츠',SITE+'content/'],[a.t,url])]}});
   s=sub(s,'<body>','<body class="is-art">');s=sub(s,'<header class="ahero">','<header class="ahero img">');
-  s=sub(s,/<img class="acv"[^>]*>/,'<img class="acv" id="acv" src="'+BASE+a.img+'" alt="'+esc(a.alt)+'" width="'+w+'" height="'+h+'" style="object-position:50% '+(a.y||'50%')+'">');
+  s=sub(s,/<img class="acv"[^>]*>/,'<img class="acv" id="acv" src="'+BASE+a.img+'" alt="'+esc(a.alt)+'" width="'+w+'" height="'+h+'" style="object-position:50% 50%">');
   s=fill(s,'<div class="atags" id="atags"></div>',tags);s=fill(s,'<h1 id="atit"></h1>',esc(a.t));
   s=sub(s,'<time id="adate"></time>','<time id="adate" datetime="'+a.d+'">'+date+'</time>');s=fill(s,'<span id="amin"></span>',min);
   s=fill(s,'<article class="abody" id="abody"></article>',body);
