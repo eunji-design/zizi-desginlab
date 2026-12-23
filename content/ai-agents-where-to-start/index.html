@@ -856,9 +856,9 @@ body.is-solo .card.on .thumb:has(.alt,.mdl){clip-path:inset(0 round 40px)}
 .tools{padding-top:8px}
 .tabs{pointer-events:auto;height:48px;border-bottom:1px solid var(--line2);background:transparent}
 /* 스크롤 시 헤더+탭 하나의 글라스 (은지 2026-12-22) */
-/* 글래스는 로고 줄과 탭을 합친 한 장(.nav::before). 줄마다 따로 넣으면 경계가 보임 */
+/* 스크롤 전에는 글래스 없음(은지 요청). 글래스는 로고 줄과 탭을 합친 한 장(.nav::before). 줄마다 따로 넣으면 경계가 보임 */
 .nav{display:flex;flex-direction:column}.nav .shade{order:3}
-.nav::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:background-color .3s ease,backdrop-filter .3s ease,-webkit-backdrop-filter .3s ease}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;transition:background-color .3s ease,backdrop-filter .3s ease,-webkit-backdrop-filter .3s ease}
 .nav.scrolled::before{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
 .nav.scrolled .bar{border-bottom:0}
 .tabs .wrap{position:relative;display:flex;gap:28px;padding-top:6px}
@@ -909,7 +909,6 @@ body.is-art #art{display:block}
 .cpop .pt{font-size:15px;line-height:22px;font-weight:500;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s ease}
 .cpop .pi:hover .pt{color:var(--blue)}
 /* ===== 콘텐츠 상세 (225:3292, 스크롤 231:4119) ===== */
-body.is-art .nav:not(.scrolled)::before{backdrop-filter:none;-webkit-backdrop-filter:none}
 body.is-art .nav:not(.scrolled) .lab{color:#FBFCFD}body.is-art .nav:not(.scrolled) .sep{background:#FBFCFD}body.is-art .nav:not(.scrolled) .mode{background:rgba(255,255,255,.4)}
 
 body.is-art .nav .shade{display:none}
@@ -968,7 +967,7 @@ body.is-art .nav:not(.scrolled) .logo .wm-l{display:block}
 /* 배너 (250:9198): 사진 위에 흐린 사진 40% + 아래로 갈수록 어둡게(80%의 40%), 맨 위 헤더 띠(네비+전체 보기)는 유리 */
 .ahero.img .wv{display:none}
 .ahero.img::after{inset:0;height:auto;opacity:.4;background:linear-gradient(rgba(59,68,83,0),#3B4453);backdrop-filter:blur(50px);-webkit-backdrop-filter:blur(50px)}
-.ahero.img::before{inset:0 0 auto;width:auto;height:120px;border-radius:0;opacity:1;filter:none;z-index:1;background:linear-gradient(rgba(255,255,255,0) 112px,rgba(255,255,255,.08) 118px);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.ahero.img::before{display:none}
 .ahd{top:144px;gap:12px}
 .ahd h1{font-size:30px;line-height:40px;font-weight:700;letter-spacing:-.4px}
 .atags{gap:8px}.atags i{opacity:.4}
