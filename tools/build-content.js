@@ -41,7 +41,7 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
  const crumb=(...x)=>({'@type':'BreadcrumbList',itemListElement:x.map(([name,item],n)=>({'@type':'ListItem',position:n+1,name,item}))});
  for(const a of ART){const url=SITE+'content/'+a.s+'/';
   await p.goto(at+'content/'+a.s+'/',{waitUntil:'load'});
-  const[tags,date,body,rel]=await html('atags','adate','abody','arelL');
+  const[tags,date,min,body,rel]=await html('atags','adate','amin','abody','arelL');
   const[w,h]=await p.evaluate(async()=>{const v=document.getElementById('acv');await v.decode();return[v.naturalWidth,v.naturalHeight]});
   const img={url:SITE+a.img,w,h,alt:a.alt},ds=desc(a.sum);
   let s=page({title:a.t+' · '+NAME,og:a.t,desc:ds,url,keywords:a.tags.join(', '),img,
@@ -52,7 +52,7 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
   s=sub(s,'<body>','<body class="is-art">');s=sub(s,'<header class="ahero">','<header class="ahero img">');
   s=sub(s,/<img class="acv"[^>]*>/,'<img class="acv" id="acv" src="'+BASE+a.img+'" alt="'+esc(a.alt)+'" width="'+w+'" height="'+h+'" style="object-position:50% '+(a.y||'50%')+'">');
   s=fill(s,'<div class="atags" id="atags"></div>',tags);s=fill(s,'<h1 id="atit"></h1>',esc(a.t));
-  s=sub(s,'<time id="adate"></time>','<time id="adate" datetime="'+a.d+'">'+date+'</time>');
+  s=sub(s,'<time id="adate"></time>','<time id="adate" datetime="'+a.d+'">'+date+'</time>');s=fill(s,'<span id="amin"></span>',min);
   s=fill(s,'<article class="abody" id="abody"></article>',body);
   if(rel){s=sub(s,'aria-labelledby="arelT" hidden>','aria-labelledby="arelT">');s=fill(s,'<ul class="citems" id="arelL"></ul>',rel)}
   write('content/'+a.s+'/index.html',s)}
