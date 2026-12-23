@@ -46,7 +46,7 @@
 input,.meta h3{cursor:text}
 /* 읽는 글자 위에서는 드래그해서 복사할 수 있는 I자 커서. :where 라서 안에 있는 링크·버튼은 손 모양 그대로 */
 :where(.ahd h1,.ahd time,.abox h2,.abox h2+div,.abox h2+div *,.asec h2,.atx,.atx *,.asrc,.anote p,.arel>h2,.ch2,#ccnt,.solo-t,.solo-c,.solo h2,.solo .sg,.solo pre,.solo pre *,.foot .t){cursor:text}
-:where(.ahd h1,.ahd time,.abox h2,.asec h2,.asrc,.arel>h2,.ch2,.solo-t,.solo-c,.solo h2){width:fit-content}
+:where(.ahd h1,.ahd time,.abox h2,.asec h2,.asrc,.ch2,.solo-t,.solo-c,.solo h2){width:fit-content}
 .meta h3{user-select:text;-webkit-user-select:text}
 button,a,label,[role=option],.ac li,#footLogo,#footLogo *{cursor:pointer}
 button *,label *{cursor:pointer}
@@ -977,9 +977,14 @@ body.is-art .nav:not(.scrolled) .logo .wm-l{display:block}
 .ahero.img .wrap{text-shadow:0 0 10px rgba(59,68,83,.6),0 0 2px rgba(59,68,83,.45)}.ahero.img .wrap svg{filter:drop-shadow(0 0 3px rgba(59,68,83,.6))}
 @media (max-width:720px){.ahero{height:auto}.ahero .wrap{height:auto;min-height:320px;padding-top:144px;padding-bottom:40px}.ahd{position:relative;top:0}}
 /* 하단 안내 (250:9046) */
-/* 관련 콘텐츠 (298:2829, 298:2832): 목록과 같은 항목. 읽기 진행률에 들어가지 않게 본문 밖에 둠 */
-.arel{width:min(680px,100% - 40px);margin:40px auto 0;border-top:1px solid var(--line);padding-top:40px;letter-spacing:-.3px}
-.arel>h2{margin:0 0 32px;font-size:20px;line-height:30px;font-weight:600;color:var(--tx1)}
+/* 관련 콘텐츠 (298:3130): 목록과 같은 항목. 읽기 진행률에 들어가지 않게 본문 밖에 둠 */
+.arel{margin-top:70px;padding-top:80px;letter-spacing:-.3px}
+.arel>*{width:min(680px,100% - 40px);margin:0 auto}
+.arel>h2{margin-bottom:32px;font-size:24px;line-height:36px;font-weight:600;letter-spacing:-.4px;color:var(--tx1)}
+/* 관련 콘텐츠부터 페이지 끝까지 옅은 배경(298:3130): 페이지 배경을 옅게 두고, 본문 쪽만 화면 너비로 원래 배경을 덮음 */
+body.is-art:has(#arel:not([hidden])){background:var(--card-t)}
+:root[data-mode=dark] body.is-art:has(#arel:not([hidden])){background:#1a1f26}
+body.is-art:has(#arel:not([hidden])) .abody{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(-68px -100vmax -70px)}
 .anote{font-size:12px;line-height:18px;font-weight:300;letter-spacing:-.3px;color:var(--tx3)}.anote p{margin:0}
 .anote a,.asrc a{color:inherit;text-decoration:underline;text-underline-position:from-font;text-decoration-skip-ink:none}.anote a:hover,.anote a:focus-visible{color:var(--tx2)}.asrc a:hover,.asrc a:focus-visible{color:var(--tx2)}
 html{word-break:keep-all;overflow-wrap:break-word}
