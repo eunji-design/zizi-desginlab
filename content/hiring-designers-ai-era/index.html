@@ -972,6 +972,7 @@ body.is-solo .card.on .thumb:has(.alt,.mdl){clip-path:inset(0 round 40px)}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.dots i,.skl i{animation:none}}
 /* custom caret 2px */
+.ctl input,.tfx input{caret-color:var(--blue)}
 .fc{caret-color:transparent!important}
 
 /* ===== 탭 (피그마 225:2808) ===== */
@@ -2188,8 +2189,8 @@ f.addEventListener('pointerleave',()=>{f.style.setProperty('--px','0px');f.style
 /* 장식용 아이콘 SVG는 스크린리더에서 숨김 (의미는 버튼 aria-label이 전달) */
 document.querySelectorAll('svg:not([role])').forEach(v=>{v.setAttribute('aria-hidden','true');v.setAttribute('focusable','false')});
 
-/* custom 2px caret for text inputs */
-(()=>{const C=document.createElement('i');C.id='caret';C.setAttribute('aria-hidden','true');document.body.appendChild(C);
+/* custom 2px caret for text inputs. 마우스를 쓰는 기기에서만: 휴대폰은 키보드가 열린 채 스크롤하면 화면에 고정된 이 커서가 입력칸을 벗어나 위로 올라감(은지 2026-12-25) → 기본 커서 사용 */
+(()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const C=document.createElement('i');C.id='caret';C.setAttribute('aria-hidden','true');document.body.appendChild(C);
 const cv=document.createElement('canvas').getContext('2d');const sel='#q,#cq,.ctl input[type=text],.tfx input';
 const mark=()=>document.querySelectorAll(sel).forEach(x=>x.classList.add('fc'));mark();
 let cur=null;
