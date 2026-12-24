@@ -1155,8 +1155,7 @@ body{font-weight:calc(400 + var(--fw))}
 .chip{flex:none;white-space:nowrap}
 /* 모바일 시안(피그마 317:6739, 은지 2026-12-24 23:07). 굵기는 21:39 요청(+100)을 유지. 시안의 프롬포트·방명록 탭은 아직 없는 기능이라 넣지 않음 */
 .nav .bar{height:56px}
-.tabs{border-bottom-color:transparent;transition:border-color .3s ease}.nav.scrolled .tabs{border-bottom-color:var(--line2)}
-.tools,.ctools{padding:4px 0 28px;gap:14px}
+.tools,.ctools{padding:12px 0 28px;gap:14px}
 .tf{height:44px}.tf-row{height:42px}
 .tf-box{padding:0 12px 0 14px;border-radius:12px}.tf.open .tf-box{border-radius:12px}
 .ac li{margin-left:-14px;padding-left:14px}
@@ -1168,6 +1167,26 @@ body{font-weight:calc(400 + var(--fw))}
 .citem .tx{gap:8px}.citem p{display:none}
 .citem :is(h2,.ct){white-space:normal;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .citem .cth{width:72px;height:72px;border-radius:14px}
+/* 모션 상세 모바일 시안(피그마 317:6908, 은지 2026-12-24 23:39): 전체 보기 줄은 탭 자리(48, 아래 선), 카드 430 r22, 조절은 세로로 쌓고 새로고침은 글자까지. 데모는 버튼과 조절 사이(46~270) 가운데 */
+.nav .solo-back{pointer-events:auto}
+body.is-solo .nav .solo-back{display:flex;height:48px;margin:0;padding:12px 20px 11px;border-bottom:1px solid var(--line2);box-sizing:border-box}
+body.is-solo .solo-t{margin:28px 0 18px}
+body.is-solo .solo-c{margin-bottom:18px}
+body.is-solo .card.on .thumb{height:430px;padding:46px 0 160px;border-radius:22px}
+body.is-solo .card.on .thumb:has(.alt,.mdl){clip-path:inset(0 round 22px)}body.is-solo .card.on:has(.ctl.open) .thumb:has(.alt,.mdl){clip-path:none}
+body.is-solo .card.on .acts{top:19px;right:21px}
+body.is-solo .card.on .ctl{left:24px;right:24px;bottom:19px;transform:none;flex-direction:column;align-items:stretch;gap:8px}
+body.is-solo .card.on .ctl .bx{width:auto;height:44px;padding:12px 14px;border-radius:12px}
+body.is-solo .card.on .ctl .szb input{flex:1;width:0;font-size:14px}
+body.is-solo .card.on .ctl .rst{display:flex;align-items:center;gap:4px;align-self:center;width:auto;height:36px;margin:0;padding:8px;font-size:14px;line-height:20px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px}
+body.is-solo .card.on .ctl .rst::after{content:"새로고침"}
+body.is-solo .card.on .pop{left:0;right:0;top:auto;bottom:calc(100% + 8px);width:auto}
+body.is-solo .card.on :is(.aic,.nrm){--z:1.1}
+body.is-solo .card.on :is(.snp,.stn){top:46px}body.is-solo .card.on .mdl{inset:50px 24px 172px}body.is-solo .card.on .swv i{height:calc(240px*var(--s))}
+.solo{margin-top:36px;gap:18px}.solo .sh2{margin-top:18px}.solo .sg{margin-top:-14px}
+.solo .sj{border-radius:22px}.solo .scp{top:19px;right:21px}
+.solo pre{max-height:428px;box-sizing:border-box;padding:20px;overflow-y:auto;-webkit-overflow-scrolling:touch}.solo pre .ln{margin:0 -20px;padding:0 20px}
+.solo pre::before{content:"";float:right;width:72px;height:30px}/* 첫 줄이 복사 버튼에 가리지 않게 */
 }
 @media (max-width:349px){.citem .mbr{display:none}}
 /* 아이폰은 입력칸 글자가 16px보다 작으면 누를 때 화면을 확대함 → 터치 기기에서 검색 글자 16px (은지 2026-12-24) */
@@ -1203,7 +1222,7 @@ body{font-weight:calc(400 + var(--fw))}
   <a href="#" class="solo-back" id="soloBack"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.1728 3.99408C10.4982 4.31951 10.4982 4.84715 10.1728 5.17259L6.17867 9.16667L15.8335 9.16667C16.2937 9.16667 16.6668 9.53976 16.6668 10C16.6668 10.4602 16.2937 10.8333 15.8335 10.8333L6.17867 10.8333L10.1728 14.8274C10.4982 15.1528 10.4982 15.6805 10.1728 16.0059C9.84731 16.3314 9.31968 16.3314 8.99424 16.0059L3.57757 10.5893C3.42129 10.433 3.3335 10.221 3.3335 10C3.3335 9.77899 3.42129 9.56702 3.57757 9.41074L8.99424 3.99408C9.31968 3.66864 9.84732 3.66864 10.1728 3.99408Z" fill="currentColor"/></svg>전체 보기</a>
   <h2 class="solo-t" id="soloT"></h2><p class="solo-c" id="soloI" hidden></p>
   <div class="grid" id="grid"></div>
-  <section class="solo" id="solo" hidden aria-label="JSON 스펙"><h2>JSON</h2><p class="sg">파란 배경의 motion 값만 구현에 쓰고, 나머지는 참고용이에요. { } 안의 값은 서비스에 맞게 바꿔 주세요.</p><div class="sj"><button class="scp" id="soloCopy"></button><pre id="soloJ"></pre></div><h2 class="sh2">CSS</h2><p class="sg">움직임만 담긴 코드예요. 클래스 이름을 원하는 요소에 붙여서 쓰세요.</p><div class="sj"><button class="scp" id="soloCssCopy"></button><pre id="soloC"></pre></div></section>
+  <section class="solo" id="solo" hidden aria-label="JSON 스펙"><h2>JSON</h2><p class="sg">파란 배경의 motion 값만 구현에 쓰고, <br class="mbr">나머지는 참고용이에요. <br class="mbr">{ } 안의 값은 서비스에 맞게 바꿔 주세요.</p><div class="sj"><button class="scp" id="soloCopy"></button><pre id="soloJ"></pre></div><h2 class="sh2">CSS</h2><p class="sg">움직임만 담긴 코드예요. <br class="mbr">클래스 이름을 원하는 요소에 붙여서 쓰세요.</p><div class="sj"><button class="scp" id="soloCssCopy"></button><pre id="soloC"></pre></div></section>
 </main>
 
 <main class="wrap" id="cmain" aria-label="콘텐츠">
@@ -1757,6 +1776,8 @@ const route=()=>{if(CNT.route())return;const m=location.hash.match(/^#\/(\w+)/),
  $('soloT').textContent=d.label;const si=$('soloI');si.textContent=d.info||'';si.hidden=!d.info;$('soloJ').innerHTML=hlJson(jsonOf(i));$('soloC').innerHTML=hlCss(cssOf(i));solo.dataset.i=i;solo.hidden=false;scrollTo(0,0)};
 const BASE_T=document.title;
 $('soloCopy').innerHTML=A.copy+'JSON';$('soloCssCopy').innerHTML=A.copy+'CSS';$('soloCssCopy').addEventListener('click',()=>copyText(cssOf(solo.dataset.i)));$('soloCopy').addEventListener('click',()=>copyText(jsonOf(solo.dataset.i)));
+/* 모바일에서는 전체 보기 줄이 헤더 안(탭 자리)에 붙음 */
+{const m=matchMedia('(max-width:720px)'),b=$('soloBack'),f=()=>{m.matches?nav.append(b):$('soloT').before(b)};f();m.addEventListener('change',f)}
 $('soloBack').addEventListener('click',e=>{e.preventDefault();history.pushState('',document.title,location.pathname+location.search);route()});
 grid.addEventListener('click',e=>{if(document.body.classList.contains('is-solo')||e.target.closest('.acts,.ctl,.inf,.pop'))return;const c=e.target.closest('.card');if(!c)return;location.hash='#/'+D[+c.dataset.i].n},true);
 addEventListener('hashchange',route);route();
