@@ -44,6 +44,8 @@ if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&
 --bg:#13171c;--line:#2f3742;--card-t:#20272f;--card-3:#20272f;--card-p:#20272f;--tx1:#f1f3f7;--tx2:#b4bcc7;--tx-dis:#495363;
 --snack:#3b4453;--track:#2f3742;--line2:#242b34;--tx3:#697383;--blue:#56adff;--lkh:#2795fb;
 --chip-on:#f6f8fa;--btn:#3b4453;--btn-h:#495363;--chip-on-h:#d7dce4;--chip-on-tx:#3b4453;--chip:#2f3742;--chip-h:#3b4453;--chip-tx:#d7dce4}
+/* 호버는 마우스가 있을 때만(은지 2026-12-24 23:27). 새 :hover 스타일도 @media (hover:hover) and (pointer:fine) 안에 넣을 것. 터치 때 번쩍이는 회색 표시도 끔 */
+html{-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box;min-width:0;cursor:var(--cur)}
 input,.meta h3{cursor:text}
 /* 읽는 글자 위에서는 드래그해서 복사할 수 있는 I자 커서. :where 라서 안에 있는 링크·버튼은 손 모양 그대로 */
@@ -109,9 +111,9 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:0;border-radius:10px;padding:8px 10px;font-size:13px;line-height:18px;font-weight:calc(500 + var(--fw));background:var(--chip);color:var(--chip-tx)}
 .chip{transition:background-color .3s ease,color .3s ease}
-.chip:hover{background:var(--chip-h)}
+@media (hover:hover) and (pointer:fine){.chip:hover{background:var(--chip-h)}}
 .chip[aria-pressed=true]{background:var(--chip-on);color:var(--chip-on-tx);font-weight:calc(600 + var(--fw))}
-.chip[aria-pressed=true]:hover{background:var(--chip-on-h)}
+@media (hover:hover) and (pointer:fine){.chip[aria-pressed=true]:hover{background:var(--chip-on-h)}}
 
 .tf{position:relative;flex:0 1 360px;height:40px}
 .tf-row{cursor:text}
@@ -145,13 +147,13 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .thumb .dimL{position:absolute;left:0;right:0;bottom:0;height:85px;top:auto;background:linear-gradient(to top,var(--dim),transparent);opacity:0;pointer-events:none;z-index:2;transition:opacity .3s ease}
 .json{position:absolute;top:11px;right:11px;z-index:3;display:flex;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s,background-color .3s ease;align-items:center;gap:2px;padding:5px 8px 5px 6px;border-radius:6px;border:0;background:var(--btn);color:var(--btn-tx);font-size:10px;line-height:14px;font-weight:calc(400 + var(--fw))}
 .json svg{width:14px;height:14px;display:block}
-.json:hover,.json:focus-visible{background:var(--btn-h)}
-.card:hover .dimL,.card:focus-within .dimL{opacity:.2}
-.card:hover .json,.card:focus-within .json{opacity:1;visibility:visible}
+.json:focus-visible{background:var(--btn-h)}@media (hover:hover) and (pointer:fine){.json:hover{background:var(--btn-h)}}
+@media (hover:hover) and (pointer:fine){.card:hover .dimL,.card:focus-within .dimL{opacity:.2}}
+@media (hover:hover) and (pointer:fine){.card:hover .json,.card:focus-within .json{opacity:1;visibility:visible}}
 .meta{display:flex;align-items:center;gap:12px;padding:0 8px}
 /* 테스트: 호버 시 컴포넌트명 메인 컬러 */
 .meta h3{transition:color .3s ease}
-.card:hover .meta h3,.card:focus-within .meta h3{color:var(--blue)}
+@media (hover:hover) and (pointer:fine){.card:hover .meta h3,.card:focus-within .meta h3{color:var(--blue)}}
 .meta h3{flex:1;margin:0;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));color:var(--tx1)}
 .views{display:flex;align-items:center;gap:4px;font-size:14px;line-height:20px;font-weight:calc(400 + var(--fw));letter-spacing:-.3px;color:var(--tx3)}
 .views svg{width:20px;height:20px;display:block}
@@ -180,7 +182,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .foot p{margin:0}
 .foot .t{font-size:15px;line-height:22px;font-weight:calc(600 + var(--fw));color:#3b4453}
 .foot .m{font-size:13px;line-height:18px;color:#697383;border:0;background:none;padding:0;text-underline-offset:2px;text-decoration:underline;text-decoration-color:transparent;transition:text-decoration-color .3s ease}
-.foot .m:hover,.foot .m:focus-visible{text-decoration-color:currentColor}
+.foot .m:focus-visible{text-decoration-color:currentColor}@media (hover:hover) and (pointer:fine){.foot .m:hover{text-decoration-color:currentColor}}
 
 /* ===== TopSnackbar ===== */
 .snack{position:fixed;left:50%;top:140px;z-index:50;display:flex;align-items:center;gap:10px;padding:12px 16px 12px 14px;border-radius:32px;background:var(--snack);color:#fff;font-size:15px;line-height:22px;font-weight:calc(500 + var(--fw));box-shadow:0 4px 12.5px rgba(0,0,0,.25);transform:translate(-50%,-8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
@@ -199,8 +201,8 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 @keyframes rip{from{transform:scale(0);opacity:1}to{transform:scale(18);opacity:0}}
 .fill{background:transparent;color:var(--tx1);box-shadow:inset 0 0 0 2px var(--tx1);transition:color calc(.3s*var(--k));isolation:isolate}
 .fill::before{content:"";position:absolute;inset:0;background:var(--tx1);transform:translateX(-101%);transition:transform calc(.4s*var(--k)) cubic-bezier(.7,0,.2,1);z-index:-1}
-.fill:hover,.fill:focus-visible{color:var(--bg)}
-.fill:hover::before,.fill:focus-visible::before{transform:none}
+.fill:focus-visible{color:var(--bg)}@media (hover:hover) and (pointer:fine){.fill:hover{color:var(--bg)}}
+.fill:focus-visible::before{transform:none}@media (hover:hover) and (pointer:fine){.fill:hover::before{transform:none}}
 .spring{background:var(--sky);color:#13171c;transition:transform calc(.45s*var(--k)) cubic-bezier(.34,1.8,.5,1),box-shadow calc(.2s*var(--k));box-shadow:0 6px 0 #2f8fd6}
 .spring:active{transform:translateY(4px) scale(.94);box-shadow:0 2px 0 #2f8fd6;transition-duration:calc(.08s*var(--k))}
 .acc{width:min(260px,88%);display:grid;gap:6px}
@@ -243,7 +245,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .hbtn{position:relative;width:100%;height:100%;border:0;border-radius:calc(14px*var(--s));background:linear-gradient(90deg,var(--a),var(--b));color:var(--on,#fff);font-family:inherit;font-weight:calc(600 + var(--fw));font-size:calc(16px*var(--s));line-height:calc(24px*var(--s));letter-spacing:-.3px;overflow:hidden;transition:transform .2s ease,background .3s ease}
 .hbtn::after{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--on,#fff);opacity:0;transition:opacity .3s ease;pointer-events:none}
 .hbtn span{position:relative;z-index:1}
-.hbtn.hv::after,.hbtn.man:hover::after{opacity:.15}
+.hbtn.hv::after{opacity:.15}@media (hover:hover) and (pointer:fine){.hbtn.man:hover::after{opacity:.15}}
 .hbtn.pr,.prs .hbtn.man:active{transform:scale(.96)}
 .hbtn.pr::after,.prs .hbtn.man:active::after{opacity:.15}
 .hms{position:absolute;left:calc(173px*var(--s));top:calc(42px*var(--s));width:calc(31px*var(--s));height:calc(31px*var(--s));pointer-events:none;opacity:0;transform:translate(calc(28px*var(--s)),calc(22px*var(--s)));transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 2px 2px rgba(47,55,66,.4))}
@@ -359,7 +361,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .cpr .cl{display:flex;flex-direction:column}
 .cpr .ci{display:flex;align-items:center;gap:calc(8px*var(--s));height:calc(40px*var(--s));padding:0 calc(12px*var(--s));border:0;border-radius:calc(10px*var(--s));background:transparent;font-family:inherit;font-size:calc(14px*var(--s));line-height:calc(20px*var(--s));font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:var(--tx1);text-align:left;transition:background .3s ease,transform .2s ease}
 .cpr .ci svg{width:calc(20px*var(--s));height:calc(20px*var(--s));flex:none}
-.cpr .ci.hv,.cpr.man .ci:hover{background:linear-gradient(90deg,var(--a),var(--b))}
+.cpr .ci.hv{background:linear-gradient(90deg,var(--a),var(--b))}@media (hover:hover) and (pointer:fine){.cpr.man .ci:hover{background:linear-gradient(90deg,var(--a),var(--b))}}
 .cpr .ci.pr,.cpr.man .ci:active{background:linear-gradient(90deg,var(--a),var(--b));transform:scale(.96)}
 .cpr .cpm{left:calc(150px*var(--s));top:calc(var(--my,22px)*var(--s));transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),top .45s cubic-bezier(.2,.8,.2,1)}
 /* InnerGlow (옛 이름 EdgeGlow, 2026-12-24 은지가 바꿈. 피그마 258:10242, type=Motion, 맨 뒤): 화면 테두리를 따라 번지는 빛. 색 = 피그마 각도 그라데이션, 넓게 번지는 빛 한 겹(진한 테두리 선은 은지 요청으로 뺌).
@@ -421,7 +423,6 @@ body.is-solo .card.on .aic{--z:1.4}
 @media (prefers-reduced-motion:reduce){.swv,.swv i{animation:none}}
 /* AuroraRim·NeonRim (피그마 326:2432·326:2443, type=Motion, Sound Wave 다음. NeonRim은 원래 Neon Frame, 은지 22:49 이름 통일·블루 조합): 160×160 r28 카드 가장자리에 네온 같은 빛. 카드 면은 배경색(--card-p).
    빛(.lt 묶음)의 불투명도는 라이트 40%, 다크 100%(은지 2026-12-24 22:40, (i)에도 적음). 피그마 Layer blur N = CSS blur 0.43N. 색을 바꾸면(.cu) 네 가지 색으로 그라데이션을 다시 만듦 */
-@property --nra{syntax:"<angle>";inherits:true;initial-value:0deg}
 /* 켜질 때 불투명도: 왼쪽 위(--nrs) → 양옆(--nrm) → 반대편(--nre) 순서. 잘린 면(대각선)이 보이지 않게 이어진 그라데이션 마스크로(은지 22:48) */
 @property --nrs{syntax:"<number>";inherits:true;initial-value:1}
 @property --nrm{syntax:"<number>";inherits:true;initial-value:1}
@@ -431,26 +432,28 @@ body.is-solo .card.on .aic{--z:1.4}
 body.is-solo .card.on .nrm{--z:1.4}
 .nrm i,.nrm b{position:absolute;inset:0;border-radius:28px}
 .nrm .lt{opacity:var(--lo)}
-.nrm .g{background:var(--gr)}
+/* 빛은 고정된 흐린 모양(마스크) 안에서 큰 그라데이션을 transform으로 돌림. filter:blur + 각도 애니메이션은 아이폰 사파리가 160 칸 안쪽만 다시 그려 모서리에 네모가 보임(은지 2026-12-24 23:29) */
+.nrm .gl{inset:-90px;border-radius:0}
+.nrm .gl,.nrm .ln{background:var(--gr);-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat}
+.nrm .sp{background:none;overflow:hidden}
+.nrm .sp::before{content:"";position:absolute;left:-25%;top:-25%;width:150%;height:150%;background:var(--gw,var(--gr));will-change:transform;animation:nrA var(--t) linear infinite}
 .nrm .fc{background:var(--card-p)}
-.nrm .ln{padding:var(--w,1.6px);background:var(--gr);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
-.nr1{--gr:conic-gradient(from var(--nra),#ff7a3c,#ff6fd0 9%,#9b3dff 20%,#2b5cff 34%,#0b63c9 44%,#8fe6ff 56%,#fff1a0 64%,#2b46ff 76%,#7a2bff 88%,#ff7a3c);animation:nrA calc(9s*var(--k)) linear infinite}
-.nr1.cu{--gr:conic-gradient(from var(--nra),var(--a),var(--b) 20%,var(--c) 40%,var(--d) 60%,var(--b) 80%,var(--a))}
+.nr1{--gr:conic-gradient(#ff7a3c,#ff6fd0 9%,#9b3dff 20%,#2b5cff 34%,#0b63c9 44%,#8fe6ff 56%,#fff1a0 64%,#2b46ff 76%,#7a2bff 88%,#ff7a3c);--t:calc(9s*var(--k))}
+.nr1.cu{--gr:conic-gradient(var(--a),var(--b) 20%,var(--c) 40%,var(--d) 60%,var(--b) 80%,var(--a))}
 .nr1 .rv{inset:-90px;border-radius:0;-webkit-mask:conic-gradient(from 285deg,rgb(0 0 0/var(--nrs)),rgb(0 0 0/var(--nrm)) 90deg,rgb(0 0 0/var(--nre)) 180deg,rgb(0 0 0/var(--nrm)) 270deg,rgb(0 0 0/var(--nrs)));mask:conic-gradient(from 285deg,rgb(0 0 0/var(--nrs)),rgb(0 0 0/var(--nrm)) 90deg,rgb(0 0 0/var(--nre)) 180deg,rgb(0 0 0/var(--nrm)) 270deg,rgb(0 0 0/var(--nrs)));animation:nrV calc(9s*var(--k)) ease-in-out infinite}
-.nr1 .rv i{inset:90px}
-.nr1 .w1{filter:blur(28px);opacity:.75}
-.nr1 .w2{filter:blur(9px);opacity:.9}
-.nr1 .ln{--w:1.5px}
+.nr1 .rv .ln{inset:90px}
+.nr1 .rv .gl{inset:0}
+.nr1 .gl{--m:url("data:image/webp;base64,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")}
+.nr1 .ln{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect x='0.75' y='0.75' width='158.5' height='158.5' rx='27.25' fill='none' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E")}
 /* NeonRim(은지 22:57): 블루 테두리는 제자리, 그 위로 흰 빛 두 줄기(.b)가 돎 */
-.nr3{--k1:#0084ff;--k2:#63beff;--k3:#45a5ff;--k4:#fff;--gr:conic-gradient(var(--k1),var(--k2) 32%,var(--k3) 64%,var(--k1));--gw:conic-gradient(from var(--nra),transparent 4%,var(--k4) 24%,var(--k4) 28%,transparent 32%,transparent 54%,var(--k4) 74%,var(--k4) 78%,transparent 82%);animation:nrA calc(7s*var(--k)) linear infinite}
+.nr3{--k1:#0084ff;--k2:#63beff;--k3:#45a5ff;--k4:#fff;--gr:conic-gradient(var(--k1),var(--k2) 32%,var(--k3) 64%,var(--k1));--gw:conic-gradient(transparent 4%,var(--k4) 24%,var(--k4) 28%,transparent 32%,transparent 54%,var(--k4) 74%,var(--k4) 78%,transparent 82%);--t:calc(7s*var(--k))}
 .nr3.cu{--k1:var(--a);--k2:var(--b);--k3:var(--c);--k4:var(--d)}
-.nr3 .w1{filter:blur(20px);opacity:.8}
-.nr3 .w2{filter:blur(6px)}
-.nr3 .b{background:var(--gw)}
-.nr3 .w3{inset:-1px;border-radius:29px;filter:blur(5px)}
-@keyframes nrA{to{--nra:360deg}}
+.nr3 .gl{--m:url("data:image/webp;base64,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")}
+.nr3 .gl.sp{--m:url("data:image/webp;base64,UklGRmQDAABXRUJQVlA4WAoAAAAQAAAAqQAAqQAAQUxQSNsCAAAdZ6CobRuo5Y+4r2sDEREJPtm2QUcAYLdRNUMa0808F4TKkggtKxl+7US/6QYcYH4cuTOVJPixWsn83ol+0w042dPsATai/xMA97fknvRuMCMgYCwCAtM7wCgcECkWkpVK5o4xSUPCEF9XVtdkzpiTNCuCAMYitbZpalNfKPlsngVhivWzWr3bdyWRJ+Z0/n6cCQLGIrCqWx++lOoJk5PTsyKwIsXCZ6rt9c11TeSIs/cfFwKfgSA6jkg3h/+/LsEvy/Gns+Ev1WCgHEkZHqRSXv+4MXOUzBdvsFzWBhqJgZMwfFB9P3xxhPn8PHzetSVBj5JPM7s6rAfkRqbz12HdNWY9sCRF8Vt92JdueJSfFVW3LqFPZMnH2X/X61q9QDIbP7jY1dQLgKTTAtt9Q144mRa4bUromUfZ7MHFrjY3UmTadNC7vMuGq27pBt+lYXVR9gchT7RugZzAg0xWNTmQJNXq6QCcsghS6YHlAZqZFxBBIxcoaEZe+JnozwYeWZ6p/ewFEJCAPCAgAbkBBCBwiQAE98InAPRBAOiHgBDQAwEhoBf92fiZgEe1n1meeQEzEhQHSkYi6EXNCIMLG5CIeIFBY6NUsD+rak4ePvBC/9bl6Cg86K9sK05z8KrWNZwVjH3Zv81yVAzRTbXtaJpl3JOumt3gaJa6gWq3HhzN0oD9WL3tKJ9nbnTV3nRJMQ4CGI/U2nXz0+k4Bbe23X8tx0UmAvHVqq57mS7mwQ+1+9vy7SwP2ANYu23kZDF+4Eer/eFPCsNUgCMpaFUuB8nHxSt0ZJc/bpbPkwcPWCOxwqC2cPrpTMCxNt++HwzeAkJ0WiFPFh9eB09UXV3fdKUyYSz6mTk/PTtN0ZNqvf+2boyAYiFIUowXrwK4Jmt3+6Y0xVjPWNLZvAjoS7Wqm640oFjIkmdZiuBcqarLSiE+jyRNEdwrmZZEGItQAiPcQVUCAoqFgHBXFe4BCQBWUDggYgAAALAJAJ0BKqoAqgA+tVqqUKclI6KgSADgFolpbuF2ARtAE9r0VcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVSa7bRcIMghqqTXbaLhBkENVR+AAP7/cl9FAAAAAAAA")}
+.nr3 .ln{--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect x='0.8' y='0.8' width='158.4' height='158.4' rx='27.2' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E")}
+@keyframes nrA{to{transform:rotate(360deg)}}
 @keyframes nrV{0%{--nrs:0;--nrm:0;--nre:0;opacity:1}3%{--nrm:0}7%{--nre:0}13%{--nrs:1}18%{--nrm:1}24%,100%{--nrs:1;--nrm:1;--nre:1}92%{opacity:1}99%,100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.nrm,.nrm *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.nrm,.nrm *,.nrm ::before{animation:none!important}}
 /* Tab (피그마 258:10141, type=Click, ComponentPressed 뒤): 탭 2개(58×20, gap 12, 14/20 Medium) + 밑줄 58×2. 누르면 밑줄의 앞쪽 끝이 먼저 가고 뒤쪽 끝이 따라와 살짝 늘어났다 줄어듦 */
 .tbn{--s:1;--a:#3B4453;--b:var(--a);--f:calc(.24s*var(--k)) cubic-bezier(.3,0,.2,1);--l:calc(.44s*var(--k)) cubic-bezier(.3,0,.2,1);position:relative;display:flex;gap:calc(12px*var(--s));padding-bottom:calc(6px*var(--s))}
 :root[data-mode=dark] .tbn:not(.cu){--a:#F1F3F7}
@@ -495,7 +498,7 @@ body.is-solo .card.on .nrm{--z:1.4}
 .snk svg{width:calc(22px*var(--s));height:calc(22px*var(--s));display:block;flex:none}
 .snb .snk>span{flex:1}
 .snk .snx{display:grid;place-items:center;flex:none;width:calc(14px*var(--s));height:calc(14px*var(--s));padding:0;border:0;background:none;color:inherit;cursor:pointer;opacity:.9;transition:opacity .3s ease}
-.snk .snx:hover{opacity:1}
+@media (hover:hover) and (pointer:fine){.snk .snx:hover{opacity:1}}
 .snk .snx svg{width:100%;height:100%}
 /* StickyNavigation (Figma 131:1301, 스크롤 상태 131:1489, type=Motion): 휴대폰 목업 256×256 r34 테두리 12 line. 상태바 42 + 내비 38(뒤로 아이콘 18, 가운데 제목 12/16 Regular) 고정, 아래 콘텐츠(그라디언트 cardPrimary→#359DFF)가 72px 위로 스크롤되면 제목이 나타나고 내비 아래 1px 라인이 생김. 오른쪽 스크롤바(5×58 r20 gray80 #A4ADBB, 테두리 line)는 스크롤에 맞춰 10px 내려감 */
 .stn{--s:1;--a:var(--line);--b:var(--a);position:absolute;inset:0;overflow:hidden;border-radius:inherit}
@@ -564,7 +567,7 @@ body.is-solo .card.on .nrm{--z:1.4}
 :root[data-mode=dark] .mq:not(.cu){--a:#2F3742}
 .mq .rw{display:flex;width:max-content;animation:mqR calc(8.4s*var(--k,1)) linear infinite}
 .mq .rw.l{animation-name:mqL;animation-delay:calc(-3.1s*var(--k,1))}
-.mq:hover .rw{animation-play-state:paused}
+@media (hover:hover) and (pointer:fine){.mq:hover .rw{animation-play-state:paused}}
 @keyframes mqR{from{transform:translateX(-25%)}to{transform:none}}
 @keyframes mqL{from{transform:none}to{transform:translateX(-25%)}}
 .mq .q{position:relative;flex:none;display:block;width:calc(42px*var(--s));height:calc(42px*var(--s))}
@@ -643,7 +646,7 @@ body.is-solo .card.on .nrm{--z:1.4}
 .nrl .sb{display:grid;place-items:center;width:calc(24px*var(--s));height:calc(24px*var(--s));padding:0;border:0;border-radius:calc(6px*var(--s));background:transparent;color:var(--tx1);transition:background .3s ease,transform .2s ease}
 .nrl .sb svg{width:calc(16px*var(--s));height:calc(16px*var(--s));transition:transform .2s ease}
 .nrl .sb.pr svg,.nrl.man .sb:active svg{transform:scale(.85)}
-.nrl .sb.hv,.nrl.man .sb:hover{background:linear-gradient(90deg,var(--a),var(--b))}
+.nrl .sb.hv{background:linear-gradient(90deg,var(--a),var(--b))}@media (hover:hover) and (pointer:fine){.nrl.man .sb:hover{background:linear-gradient(90deg,var(--a),var(--b))}}
 .nrl .sb.pr,.nrl.man .sb:active{background:linear-gradient(90deg,var(--a),var(--b));transform:scale(.96)}
 .nrl .icn{min-width:calc(29px*var(--s));text-align:center}
 .nrl .icn .nv+.nv{right:0}
@@ -857,9 +860,9 @@ body.is-solo .card.on .snp,body.is-solo .card.on .stn{inset:auto;left:calc(50% -
 @keyframes ckWhole{0%{transform:scale(.8)}52%{transform:scale(1.15)}78%{transform:scale(.97)}100%{transform:scale(1)}}@keyframes ckDraw{to{stroke-dashoffset:0}}
 /* 카드 호버 조절 (Figma card hover=true): 왼쪽 아래 Size·컬러 박스, 오른쪽 아래 초기화 */
 .inf{--cb:#fff;position:absolute;top:12px;left:8px;z-index:4;width:24px;height:24px;display:grid;place-items:center;color:var(--tx2);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
-.card:hover .inf,.card:focus-within .inf,body.is-solo .card.on .inf{opacity:1;visibility:visible}
+body.is-solo .card.on .inf{opacity:1;visibility:visible}@media (hover:hover) and (pointer:fine){.card:hover .inf,.card:focus-within .inf{opacity:1;visibility:visible}}
 .inf .tip{position:absolute;left:4px;top:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--cb);color:var(--tx1);font-size:12px;line-height:16px;font-weight:calc(400 + var(--fw));letter-spacing:-.3px;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.08);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .3s ease,transform .3s ease,visibility .3s;pointer-events:none}
-.inf:hover .tip,.inf:focus .tip{opacity:1;visibility:visible;transform:none}
+.inf:focus .tip{opacity:1;visibility:visible;transform:none}@media (hover:hover) and (pointer:fine){.inf:hover .tip{opacity:1;visibility:visible;transform:none}}
 .acts{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:6px}
 .acts .json{position:static}
 /* 상세 화면(#/이름, 피그마 180:5261): 카드 클릭·공유 링크로 들어옴. SVG·JSON·공유·조절·i는 호버 없이 항상 보임 */
@@ -867,7 +870,7 @@ body.is-solo .card.on .snp,body.is-solo .card.on .stn{inset:auto;left:calc(50% -
 body.is-solo .tools,body.is-solo .card:not(.on),body.is-solo #empty{display:none!important}
 body.is-solo .solo-back{display:inline-flex;align-items:center;gap:4px;margin:18px 0 42px;font-size:16px;line-height:24px;letter-spacing:-.3px;color:#495363;text-decoration:none;transition:color .3s ease}
 :root[data-mode=dark] body.is-solo .solo-back{color:var(--tx2)}
-body.is-solo .solo-back:hover{color:var(--tx1)}
+@media (hover:hover) and (pointer:fine){body.is-solo .solo-back:hover{color:var(--tx1)}}
 body.is-solo .solo-t{display:block;margin:0 0 14px;font-size:18px;line-height:26px;font-weight:calc(600 + var(--fw));letter-spacing:-.3px;color:var(--tx1)}
 body.is-solo .grid{display:block;margin:0}
 body.is-solo .card.on{cursor:auto}
@@ -900,7 +903,7 @@ body.is-solo .card.on .ctl .rst{margin:0 0 0 4px}
 .solo .sj{position:relative;border:1px solid var(--line);border-radius:32px;background:var(--card-p);overflow:hidden}
 .solo .scp{position:absolute;top:32px;right:32px;display:inline-flex;align-items:center;gap:2px;padding:5px 8px 5px 6px;border:0;border-radius:6px;background:var(--btn);color:var(--btn-tx);font:inherit;font-size:12px;line-height:16px;font-weight:calc(400 + var(--fw));cursor:pointer;transition:background-color .3s ease}
 .solo .scp svg{width:16px;height:16px;display:block}
-.solo .scp:hover{background:var(--btn-h)}
+@media (hover:hover) and (pointer:fine){.solo .scp:hover{background:var(--btn-h)}}
 .solo pre .ln{display:block;margin:0 -32px;padding:0 32px}
 .solo pre .ln.hl{background:rgba(0,132,255,.07);box-shadow:inset 2px 0 0 #0084FF}
 :root[data-mode=dark] .solo pre .ln.hl{background:rgba(86,173,255,.1);box-shadow:inset 2px 0 0 #56ADFF}
@@ -909,7 +912,7 @@ body.is-solo .card.on .ctl .rst{margin:0 0 0 4px}
 .solo pre{margin:0;padding:32px;font:300 12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:calc(300 + var(--fw));color:var(--tx1);white-space:pre-wrap;word-break:break-all}
 .ctl{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:6px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;--cb:#fff}
 :root[data-mode=dark] .ctl,:root[data-mode=dark] .inf{--cb:#2f3742}
-.card:hover .ctl,.card:focus-within .ctl{opacity:1;visibility:visible}
+@media (hover:hover) and (pointer:fine){.card:hover .ctl,.card:focus-within .ctl{opacity:1;visibility:visible}}
 .ctl .bx{display:flex;align-items:center;gap:8px;height:32px;padding:8px;border-radius:8px;background:var(--cb);border:0;font:inherit;font-size:12px;line-height:16px;font-weight:calc(500 + var(--fw));color:var(--tx1);letter-spacing:-.3px}
 .ctl .bx .k{color:var(--tx2);white-space:nowrap}
 .ctl .szb{width:80px}
@@ -1005,12 +1008,12 @@ body.is-art #art{display:block}
 .csort ul{position:absolute;right:0;top:28px;margin:0;padding:6px;list-style:none;min-width:96px;background:var(--card-p);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.08);z-index:5;display:none}
 .csort.open ul{display:block}
 .csort li{padding:7px 10px;border-radius:8px;white-space:nowrap;transition:background-color .3s ease}
-.csort li:hover{background:var(--line2)}.csort li[aria-selected=true]{font-weight:calc(600 + var(--fw))}
+@media (hover:hover) and (pointer:fine){.csort li:hover{background:var(--line2)}}.csort li[aria-selected=true]{font-weight:calc(600 + var(--fw))}
 .citems{display:flex;flex-direction:column;gap:28px;margin:0;padding:0;list-style:none}
 .citem{display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit}
 .citem .tx{flex:1;display:flex;flex-direction:column;gap:10px}
 .citem :is(h2,.ct){margin:0;font-size:15px;line-height:22px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:var(--tx1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s ease}
-.citem:hover :is(h2,.ct){color:var(--blue)}
+@media (hover:hover) and (pointer:fine){.citem:hover :is(h2,.ct){color:var(--blue)}}
 .citem,.citem *,.cpop .pi,.cpop .pi *,.ctag,.tab,.lk *,#ashr *,#ashr2 *,.aback *,.csort *{cursor:pointer}
 .citem p{margin:6px 0 0;font-size:13px;line-height:18px;letter-spacing:-.3px;color:var(--tx2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cmeta{display:flex;align-items:center;gap:10px;font-size:12px;line-height:16px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px;color:var(--tx2)}
@@ -1023,7 +1026,7 @@ body.is-art #art{display:block}
 .cpop .pi{position:relative;display:flex;gap:12px;align-items:center;color:var(--tx1)}
 .cpop .px{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .cpop .pt{font-size:15px;line-height:22px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s ease}
-.cpop .pi:hover .pt{color:var(--blue)}
+@media (hover:hover) and (pointer:fine){.cpop .pi:hover .pt{color:var(--blue)}}
 /* ===== 콘텐츠 상세 (225:3292, 스크롤 231:4119) ===== */
 body.is-art .nav:not(.scrolled) .lab{color:#FBFCFD}body.is-art .nav:not(.scrolled) .sep{background:#FBFCFD}body.is-art .nav:not(.scrolled) .mode{background:rgba(255,255,255,.4)}
 
@@ -1106,7 +1109,7 @@ body.is-art:has(#arel:not([hidden])){background:var(--card-t)}
 :root[data-mode=dark] body.is-art:has(#arel:not([hidden])){background:#070708}
 body.is-art:has(#arel:not([hidden])) .abody{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(-68px -100vmax -70px)}
 .anote{font-size:12px;line-height:18px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px;color:var(--tx3)}.anote p{margin:0}
-.anote a,.asrc a{color:inherit;text-decoration:underline;text-underline-position:from-font;text-decoration-skip-ink:none}.anote a:hover,.anote a:focus-visible,.asrc a:hover,.asrc a:focus-visible{color:var(--lkh)}
+.anote a,.asrc a{color:inherit;text-decoration:underline;text-underline-position:from-font;text-decoration-skip-ink:none}.anote a:focus-visible,.asrc a:focus-visible{color:var(--lkh)}@media (hover:hover) and (pointer:fine){.anote a:hover,.asrc a:hover{color:var(--lkh)}}
 html{word-break:keep-all;overflow-wrap:break-word}
 
 .citem :is(h2,.ct){font-size:16px;line-height:24px}
@@ -1129,10 +1132,10 @@ html{word-break:keep-all;overflow-wrap:break-word}
 .citem,.cpop .pi{--hp:-14px;--hr:18px;isolation:isolate}.cpop .pi{--hp:-10px;--hr:12px}
 :is(.citem,.cpop .pi)::before{content:'';position:absolute;inset:var(--hp);z-index:-1;border-radius:var(--hr);background:var(--card-3);opacity:0;transition:opacity .3s ease}
 /* 섬네일 틀은 그대로, 안쪽 사진만 확대 */
-@media (hover:hover){:is(.citem,.cpop .pi):hover::before{opacity:1}:is(.citem,.cpop .pi):hover:not(:has(.ctag:hover)) .cth img{transform:scale(1.08)}}
+@media (hover:hover) and (pointer:fine){:is(.citem,.cpop .pi):hover::before{opacity:1}:is(.citem,.cpop .pi):hover:not(:has(.ctag:hover)) .cth img{transform:scale(1.08)}}
 .ctag{position:relative;z-index:2;color:inherit;text-decoration:none;text-underline-offset:3px;transition:color .3s ease}.ctag::before{content:'';position:absolute;inset:-4px -6px}
-.ctag:hover,.ctag:focus-visible{text-decoration:underline}.cmeta .ctag:hover{color:var(--lkh)}
-.citem:has(.ctag:hover) :is(h2,.ct),.cpop .pi:has(.ctag:hover) .pt{color:var(--tx1)}
+.ctag:focus-visible{text-decoration:underline}@media (hover:hover) and (pointer:fine){.ctag:hover{text-decoration:underline}}@media (hover:hover) and (pointer:fine){.cmeta .ctag:hover{color:var(--lkh)}}
+@media (hover:hover) and (pointer:fine){.citem:has(.ctag:hover) :is(h2,.ct),.cpop .pi:has(.ctag:hover) .pt{color:var(--tx1)}}
 .cth.s{width:46px;height:46px;border-radius:8px}
 .cpop ol{gap:22px}
 .chip{font-weight:calc(400 + var(--fw))}
@@ -1152,8 +1155,7 @@ body{font-weight:calc(400 + var(--fw))}
 .chip{flex:none;white-space:nowrap}
 /* 모바일 시안(피그마 317:6739, 은지 2026-12-24 23:07). 굵기는 21:39 요청(+100)을 유지. 시안의 프롬포트·방명록 탭은 아직 없는 기능이라 넣지 않음 */
 .nav .bar{height:56px}
-.tabs{border-bottom-color:transparent;transition:border-color .3s ease}.nav.scrolled .tabs{border-bottom-color:var(--line2)}
-.tools,.ctools{padding:4px 0 28px;gap:14px}
+.tools,.ctools{padding:12px 0 28px;gap:14px}
 .tf{height:44px}.tf-row{height:42px}
 .tf-box{padding:0 12px 0 14px;border-radius:12px}.tf.open .tf-box{border-radius:12px}
 .ac li{margin-left:-14px;padding-left:14px}
@@ -1165,6 +1167,26 @@ body{font-weight:calc(400 + var(--fw))}
 .citem .tx{gap:8px}.citem p{display:none}
 .citem :is(h2,.ct){white-space:normal;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .citem .cth{width:72px;height:72px;border-radius:14px}
+/* 모션 상세 모바일 시안(피그마 317:6908, 은지 2026-12-24 23:39): 전체 보기 줄은 탭 자리(48, 아래 선), 카드 430 r22, 조절은 세로로 쌓고 새로고침은 글자까지. 데모는 버튼과 조절 사이(46~270) 가운데 */
+.nav .solo-back{pointer-events:auto}
+body.is-solo .nav .solo-back{display:flex;height:48px;margin:0;padding:12px 20px 11px;border-bottom:1px solid var(--line2);box-sizing:border-box}
+body.is-solo .solo-t{margin:28px 0 18px}
+body.is-solo .solo-c{margin-bottom:18px}
+body.is-solo .card.on .thumb{height:430px;padding:46px 0 160px;border-radius:22px}
+body.is-solo .card.on .thumb:has(.alt,.mdl){clip-path:inset(0 round 22px)}body.is-solo .card.on:has(.ctl.open) .thumb:has(.alt,.mdl){clip-path:none}
+body.is-solo .card.on .acts{top:19px;right:21px}
+body.is-solo .card.on .ctl{left:24px;right:24px;bottom:19px;transform:none;flex-direction:column;align-items:stretch;gap:8px}
+body.is-solo .card.on .ctl .bx{width:auto;height:44px;padding:12px 14px;border-radius:12px}
+body.is-solo .card.on .ctl .szb input{flex:1;width:0;font-size:14px}
+body.is-solo .card.on .ctl .rst{display:flex;align-items:center;gap:4px;align-self:center;width:auto;height:36px;margin:0;padding:8px;font-size:14px;line-height:20px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px}
+body.is-solo .card.on .ctl .rst::after{content:"새로고침"}
+body.is-solo .card.on .pop{left:0;right:0;top:auto;bottom:calc(100% + 8px);width:auto}
+body.is-solo .card.on :is(.aic,.nrm){--z:1.1}
+body.is-solo .card.on :is(.snp,.stn){top:46px}body.is-solo .card.on .mdl{inset:50px 24px 172px}body.is-solo .card.on .swv i{height:calc(240px*var(--s))}
+.solo{margin-top:36px;gap:18px}.solo .sh2{margin-top:18px}.solo .sg{margin-top:-14px}
+.solo .sj{border-radius:22px}.solo .scp{top:19px;right:21px}
+.solo pre{max-height:428px;box-sizing:border-box;padding:20px;overflow-y:auto;-webkit-overflow-scrolling:touch}.solo pre .ln{margin:0 -20px;padding:0 20px}
+.solo pre::before{content:"";float:right;width:72px;height:30px}/* 첫 줄이 복사 버튼에 가리지 않게 */
 }
 @media (max-width:349px){.citem .mbr{display:none}}
 /* 아이폰은 입력칸 글자가 16px보다 작으면 누를 때 화면을 확대함 → 터치 기기에서 검색 글자 16px (은지 2026-12-24) */
@@ -1200,7 +1222,7 @@ body{font-weight:calc(400 + var(--fw))}
   <a href="#" class="solo-back" id="soloBack"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.1728 3.99408C10.4982 4.31951 10.4982 4.84715 10.1728 5.17259L6.17867 9.16667L15.8335 9.16667C16.2937 9.16667 16.6668 9.53976 16.6668 10C16.6668 10.4602 16.2937 10.8333 15.8335 10.8333L6.17867 10.8333L10.1728 14.8274C10.4982 15.1528 10.4982 15.6805 10.1728 16.0059C9.84731 16.3314 9.31968 16.3314 8.99424 16.0059L3.57757 10.5893C3.42129 10.433 3.3335 10.221 3.3335 10C3.3335 9.77899 3.42129 9.56702 3.57757 9.41074L8.99424 3.99408C9.31968 3.66864 9.84732 3.66864 10.1728 3.99408Z" fill="currentColor"/></svg>전체 보기</a>
   <h2 class="solo-t" id="soloT"></h2><p class="solo-c" id="soloI" hidden></p>
   <div class="grid" id="grid"></div>
-  <section class="solo" id="solo" hidden aria-label="JSON 스펙"><h2>JSON</h2><p class="sg">파란 배경의 motion 값만 구현에 쓰고, 나머지는 참고용이에요. { } 안의 값은 서비스에 맞게 바꿔 주세요.</p><div class="sj"><button class="scp" id="soloCopy"></button><pre id="soloJ"></pre></div><h2 class="sh2">CSS</h2><p class="sg">움직임만 담긴 코드예요. 클래스 이름을 원하는 요소에 붙여서 쓰세요.</p><div class="sj"><button class="scp" id="soloCssCopy"></button><pre id="soloC"></pre></div></section>
+  <section class="solo" id="solo" hidden aria-label="JSON 스펙"><h2>JSON</h2><p class="sg">파란 배경의 motion 값만 구현에 쓰고, <br class="mbr">나머지는 참고용이에요. <br class="mbr">{ } 안의 값은 서비스에 맞게 바꿔 주세요.</p><div class="sj"><button class="scp" id="soloCopy"></button><pre id="soloJ"></pre></div><h2 class="sh2">CSS</h2><p class="sg">움직임만 담긴 코드예요. <br class="mbr">클래스 이름을 원하는 요소에 붙여서 쓰세요.</p><div class="sj"><button class="scp" id="soloCssCopy"></button><pre id="soloC"></pre></div></section>
 </main>
 
 <main class="wrap" id="cmain" aria-label="콘텐츠">
@@ -1393,8 +1415,8 @@ const D=[
  {c:'Motion',n:'AIGlowCard',t:'AI Glow Card',cfg:{size:160,base:160,mode:'gradient',n:3,a:'#6B45FF',b:'#5CE6F2',c:'#0084FF'},j:{card:{size:[160,160],radius:28,background:'#FFFFFF (dark #20272F)',border:'1px solid #E6E9EF (dark: divider color)',shadow:'0 20px 44px -6px rgba(47,155,255,0.32) (none in dark mode)',innerShadow:'0 6px 22px rgba(255,255,255,0.28)'},glows:{blur:22,pivot:'card center',items:[{size:94,opacity:0.95},{size:83,opacity:0.8},{size:83,opacity:0.75}]},character:{size:87,position:'center'},motion:{press:{scale:[1,0.97],duration:110},glows:{note:'each glow orbits the card center and always keeps turning clockwise',open:[{rotate:[-83,122],radius:[43,46]},{rotate:[130,450],radius:[53,48]},{rotate:[51,409],radius:[64,45]}],close:[{rotate:[122,277],radius:[46,43]},{rotate:[450,850],radius:[48,53]},{rotate:[409,771],radius:[45,64]}],delay:80,duration:800,easing:'cubic-bezier(.45,.05,.2,1)'},character:{scale:[1,0.38],translate:[[0,0],[-53,-53]],delay:80,duration:800,easing:'cubic-bezier(.45,.05,.2,1)'}},trigger:'auto loop (start 1.6s, small 3s) · click to switch'},html:'<button type="button" class="aic" aria-label="AI 글로우 카드 전환"><span class="bx"><span class="cd"><i class="g1"></i><i class="g2"></i><i class="g3"></i></span><svg class="zz" viewBox="0 0 150 150" fill="none" aria-hidden="true"><defs>'+ZL('aig').d+'</defs>'+ZL('aig',AIGT).b+ZL('aig',AIGT).l+'<g class="ey">'+ZL('aig',AIGT).e+'</g></svg></span></button>'},
  {c:'Motion',n:'InnerGlow',cfg:{size:30,base:30,mode:'gradient',n:4,a:'#45A5FF',b:'#B59AFF',c:'#E4ECFF',d:'#45A5FF'},j:{glow:{position:'inside the screen edge',thickness:30,offset:{x:-18,y:-11},blur:16,innerRadius:26,background:'conic-gradient(from 180deg, #45A5FF 0%, #B59AFF 38.5%, #E4ECFF 75%, #45A5FF 100%)'},duration:{total:7200,turn:2400,fadeIn:200,hold:6600,fadeOut:400},rotate:{from:180,to:540,turns:3,unit:'deg',direction:'clockwise',easing:'linear',note:'the colors make three full turns at a constant speed while the frame stays still'},trigger:'auto loop 8.2s (glow 7.2s, rest 1s)'},html:'<div class="egl"><i></i></div>'},
  {c:'Motion',n:'SoundWave',cfg:{size:100,base:100,mode:'gradient',a:'#45A5FF',b:'#B59AFF'},j:{glow:{position:'bottom of the screen, full width',height:100,offset:{bottom:-34},blur:26,fill:{type:'linear',angle:90,stops:[['#45A5FF','0%'],['#B59AFF','100%']],note:'one left to right gradient across the full width, shared by the three glows'},items:[{left:'-14%',width:'62%',opacity:0.7},{left:'24%',width:'56%',opacity:0.6},{left:'58%',width:'58%',opacity:0.7}],opacity:{light:1,dark:0.8}},motion:{enter:{opacity:[0,1],translateY:['24%',0],duration:540},level:{origin:'bottom',easing:'ease-in-out',iteration:'infinite',items:[{scaleY:[0.62,1.12,0.86,1.3,0.78,0.62],duration:4400},{scaleY:[0.7,1.18,0.8,1.04,0.58,0.7],duration:3800},{scaleY:[1,0.56,1.2,0.74,1.26,1],duration:5000}],note:'in a real product, drive scaleY with the live volume and smooth it over about 200ms'},exit:{opacity:[1,0],translateY:[0,'24%'],duration:630}},trigger:'loop 9s (rest 0.8s) · in a real product, show it while listening or speaking'},html:'<div class="swv"><i></i><i></i><i></i></div>'},
- {c:'Motion',n:'AuroraRim',info:'Opacity : 라이트 모드 40%, 다크 모드 100%',cfg:{size:160,base:160,mode:'gradient',n:4,a:'#FF7A3C',b:'#9B3DFF',c:'#2B5CFF',d:'#8FE6FF'},j:{card:{size:[160,160],radius:28,background:'{page background}'},light:{appliesTo:'every glow and line layer, not the card',opacity:{light:0.4,dark:1}},gradient:'conic-gradient(from 0deg, #FF7A3C 0%, #FF6FD0 9%, #9B3DFF 20%, #2B5CFF 34%, #0B63C9 44%, #8FE6FF 56%, #FFF1A0 64%, #2B46FF 76%, #7A2BFF 88%, #FF7A3C 100%)',glow:{position:'behind the card, same size',fill:'gradient',layers:[{blur:28,opacity:0.75},{blur:9,opacity:0.9}]},line:{position:'on the card edge, inside',width:1.5,fill:'gradient'},motion:{color:{rotate:[0,360],duration:9000,easing:'linear',iteration:'infinite',note:'rotate the gradient angle, not the box, so the card shape stays still'},reveal:{type:'soft opacity mask',from:285,easing:'ease-in-out',steps:[{part:'top left',opacity:[0,1],delay:0,duration:1170},{part:'both sides',opacity:[0,1],delay:270,duration:1350},{part:'bottom right',opacity:[0,1],delay:630,duration:1530}],note:'opacity spreads both ways from the top left and blends smoothly between the parts, so no cut edge shows'},exit:{opacity:[1,0],delay:8280,duration:630},unit:'deg'},trigger:'auto loop'},html:'<div class="nrm nr1"><b class="lt"><i class="rv"><i class="g w1"></i><i class="g w2"></i></i></b><i class="fc"></i><b class="lt"><i class="rv"><i class="ln"></i></i></b></div>'},
- {c:'Motion',n:'NeonRim',info:'Opacity : 라이트 모드 40%, 다크 모드 100%',cfg:{size:160,base:160,mode:'gradient',n:4,a:'#0084FF',b:'#63BEFF',c:'#45A5FF',d:'#FFFFFF'},j:{card:{size:[160,160],radius:28,background:'{page background}'},light:{appliesTo:'every glow and line layer, not the card',opacity:{light:0.4,dark:1}},gradient:'conic-gradient(from 0deg, #0084FF 0%, #63BEFF 32%, #45A5FF 64%, #0084FF 100%)',beam:{fill:'conic-gradient(from 0deg, transparent 4%, #FFFFFF 24%, #FFFFFF 28%, transparent 32%, transparent 54%, #FFFFFF 74%, #FFFFFF 78%, transparent 82%)',layers:[{position:'on top of the glow, behind the card',offset:-1,radius:29,blur:5},{position:'on top of the line',width:1.6}]},glow:{position:'behind the card, same size',fill:'gradient',layers:[{blur:20,opacity:0.8},{blur:6,opacity:1}]},line:{position:'on the card edge, inside',width:1.6,fill:'gradient'},motion:{beam:{rotate:[0,360],unit:'deg',duration:7000,easing:'linear',iteration:'infinite',direction:'clockwise',note:'only the white beam turns, by its gradient angle. The blue rim stays still'}},trigger:'auto loop'},html:'<div class="nrm nr3"><b class="lt"><i class="g w1"></i><i class="g w2"></i><i class="b w3"></i></b><i class="fc"></i><b class="lt"><i class="ln"></i><i class="ln b"></i></b></div>'},
+ {c:'Motion',n:'AuroraRim',info:'Opacity : 라이트 모드 40%, 다크 모드 100%',cfg:{size:160,base:160,mode:'gradient',n:4,a:'#FF7A3C',b:'#9B3DFF',c:'#2B5CFF',d:'#8FE6FF'},j:{card:{size:[160,160],radius:28,background:'{page background}'},light:{appliesTo:'every glow and line layer, not the card',opacity:{light:0.4,dark:1}},gradient:'conic-gradient(from 0deg, #FF7A3C 0%, #FF6FD0 9%, #9B3DFF 20%, #2B5CFF 34%, #0B63C9 44%, #8FE6FF 56%, #FFF1A0 64%, #2B46FF 76%, #7A2BFF 88%, #FF7A3C 100%)',glow:{position:'behind the card, same size',fill:'gradient',layers:[{blur:28,opacity:0.75},{blur:9,opacity:0.9}]},line:{position:'on the card edge, inside',width:1.5,fill:'gradient'},motion:{color:{rotate:[0,360],duration:9000,easing:'linear',iteration:'infinite',note:'rotate the gradient angle, not the box, so the card shape stays still. iOS Safari: rotate an oversized gradient with transform inside a fixed blurred mask instead of animating the angle under filter: blur'},reveal:{type:'soft opacity mask',from:285,easing:'ease-in-out',steps:[{part:'top left',opacity:[0,1],delay:0,duration:1170},{part:'both sides',opacity:[0,1],delay:270,duration:1350},{part:'bottom right',opacity:[0,1],delay:630,duration:1530}],note:'opacity spreads both ways from the top left and blends smoothly between the parts, so no cut edge shows'},exit:{opacity:[1,0],delay:8280,duration:630},unit:'deg'},trigger:'auto loop'},html:'<div class="nrm nr1"><b class="lt"><i class="rv"><i class="gl sp"></i></i></b><i class="fc"></i><b class="lt"><i class="rv"><i class="ln sp"></i></i></b></div>'},
+ {c:'Motion',n:'NeonRim',info:'Opacity : 라이트 모드 40%, 다크 모드 100%',cfg:{size:160,base:160,mode:'gradient',n:4,a:'#0084FF',b:'#63BEFF',c:'#45A5FF',d:'#FFFFFF'},j:{card:{size:[160,160],radius:28,background:'{page background}'},light:{appliesTo:'every glow and line layer, not the card',opacity:{light:0.4,dark:1}},gradient:'conic-gradient(from 0deg, #0084FF 0%, #63BEFF 32%, #45A5FF 64%, #0084FF 100%)',beam:{fill:'conic-gradient(from 0deg, transparent 4%, #FFFFFF 24%, #FFFFFF 28%, transparent 32%, transparent 54%, #FFFFFF 74%, #FFFFFF 78%, transparent 82%)',layers:[{position:'on top of the glow, behind the card',offset:-1,radius:29,blur:5},{position:'on top of the line',width:1.6}]},glow:{position:'behind the card, same size',fill:'gradient',layers:[{blur:20,opacity:0.8},{blur:6,opacity:1}]},line:{position:'on the card edge, inside',width:1.6,fill:'gradient'},motion:{beam:{rotate:[0,360],unit:'deg',duration:7000,easing:'linear',iteration:'infinite',direction:'clockwise',note:'only the white beam turns, by its gradient angle. The blue rim stays still'}},trigger:'auto loop'},html:'<div class="nrm nr3"><b class="lt"><i class="gl"></i><i class="gl sp"></i></b><i class="fc"></i><b class="lt"><i class="ln"></i><i class="ln sp"></i></b></div>'},
 ];
 
 /* 대체 텍스트: 애니메이션 동작 설명 (스크린리더·검색엔진용) */
@@ -1603,7 +1625,7 @@ const clean=t=>t.replace(/calc\(\s*([-\d.]+)(m?s|px|deg|%)\s*\*\s*var\(--(k|s)\)
 const BT_CSS='/* BottomTab — motion only (no size, color or text).\n   Position, stretch and lift are driven by a spring in JavaScript: use the "motion" values in the JSON above.\n   Below is the glass look of the moving lens. */\n\n.lens {\n  background: rgba(255, 255, 255, 0.06);\n  backdrop-filter: blur(0.4px) saturate(1.8) brightness(1.06);\n  box-shadow:\n    inset 1.5px 1.5px 1px rgba(255, 255, 255, 0.95),\n    inset -1px -1px 1px rgba(255, 255, 255, 0.55),\n    inset 0 0 8px rgba(255, 255, 255, 0.55),\n    0 6px 18px rgba(0, 0, 0, 0.12);\n}\n\n/* icons under the lens */\n.tab-icon {\n  transform: scale(var(--magnify, 1)); /* 1 → 1.28 by distance to the lens */\n}';
 const TAB_CSS='/* Tab — motion only (no color or text).\n   The leading edge moves in 0.24s and the trailing edge in 0.44s, so the line stretches while it slides.\n   Toggle .right on the tab list when the second tab is selected. For more tabs, set left/right to the selected tab in JS. */\n\n.tab-list {\n  position: relative;\n}\n\n.indicator {\n  position: absolute;\n  bottom: 0;\n  left: 0;\n  right: 70px; /* distance to the other tab */\n  transition: left 0.24s cubic-bezier(0.3, 0, 0.2, 1), right 0.44s cubic-bezier(0.3, 0, 0.2, 1);\n}\n\n.tab-list.right .indicator {\n  left: 70px;\n  right: 0;\n  transition: left 0.44s cubic-bezier(0.3, 0, 0.2, 1), right 0.24s cubic-bezier(0.3, 0, 0.2, 1);\n}';
 const EDGE_CSS='/* Inner Glow — put .inner-glow over the screen (the parent needs position: relative and overflow: hidden).\n   Add it when the AI starts listening. The glow turns on, the colors make three clockwise turns (2.4s each), and it fades out after 7.2s. */\n\n@property --angle {\n  syntax: "<angle>";\n  inherits: true;\n  initial-value: 180deg;\n}\n\n.inner-glow {\n  position: absolute;\n  inset: 0;\n  overflow: hidden;\n  border-radius: inherit;\n  pointer-events: none;\n  animation: glow-opacity 7.2s linear both, glow-angle 2.4s linear 3 both;\n}\n\n.inner-glow::before {\n  content: "";\n  position: absolute;\n  background: conic-gradient(from var(--angle), {color1}, {color2} 38.5%, {color3} 75%, {color4});\n  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);\n  inset: -11px -18px;\n  padding: 30px;\n  border-radius: 56px;\n  filter: blur(16px);\n}\n\n@keyframes glow-opacity {\n  0% { opacity: 0; }\n  3% { opacity: 1; }\n  94% { opacity: 1; }\n  100% { opacity: 0; }\n}\n\n@keyframes glow-angle {\n  from { --angle: 180deg; }\n  to { --angle: 540deg; }\n}';
-const NEON_CSS={"AuroraRim": "/* Aurora Rim — <div class=\"aurora-rim\"><i class=\"lights\"><i class=\"wide\"></i><i class=\"near\"></i></i><i class=\"card\"></i><i class=\"lights\"><i class=\"line\"></i></i></div>\n   Set --page-bg to your page color (change it in dark mode). The card uses the same color. */\n\n@property --turn {\n  syntax: \"<angle>\";\n  inherits: true;\n  initial-value: 0deg;\n}\n\n@property --start {\n  syntax: \"<number>\";\n  inherits: true;\n  initial-value: 1;\n}\n\n@property --sides {\n  syntax: \"<number>\";\n  inherits: true;\n  initial-value: 1;\n}\n\n@property --end {\n  syntax: \"<number>\";\n  inherits: true;\n  initial-value: 1;\n}\n\n/* the light is 40% in light mode and 100% in dark mode */\n.aurora-rim { --light-opacity: 0.4; }\n[data-mode=\"dark\"] .aurora-rim { --light-opacity: 1; }\n\n.aurora-rim {\n  position: relative;\n  width: 160px;\n  height: 160px;\n  --light: conic-gradient(from var(--turn),\n    #ff7a3c,\n    #ff6fd0 9%,\n    #9b3dff 20%,\n    #2b5cff 34%,\n    #0b63c9 44%,\n    #8fe6ff 56%,\n    #fff1a0 64%,\n    #2b46ff 76%,\n    #7a2bff 88%,\n    #ff7a3c\n  );\n  animation: turn 9s linear infinite;\n}\n\n.aurora-rim * {\n  position: absolute;\n  inset: 0;\n  border-radius: 28px;\n}\n\n.card { background: var(--page-bg); }\n\n/* the light fades in from the top left, then both sides, then the opposite corner */\n.aurora-rim .lights {\n  inset: -90px;\n  border-radius: 0;\n  opacity: var(--light-opacity);\n  mask: conic-gradient(from 285deg,\n    rgb(0 0 0 / var(--start)),\n    rgb(0 0 0 / var(--sides)) 90deg,\n    rgb(0 0 0 / var(--end)) 180deg,\n    rgb(0 0 0 / var(--sides)) 270deg,\n    rgb(0 0 0 / var(--start)));\n  animation: reveal 9s ease-in-out infinite;\n}\n\n.aurora-rim .lights i { inset: 90px; }\n\n.wide {\n  background: var(--light);\n  filter: blur(28px);\n  opacity: 0.75;\n}\n\n.near {\n  background: var(--light);\n  filter: blur(9px);\n  opacity: 0.9;\n}\n\n.line {\n  padding: 1.5px;\n  background: var(--light);\n  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);\n}\n\n@keyframes turn {\n  to { --turn: 360deg; }\n}\n\n@keyframes reveal {\n  0% { --start: 0; --sides: 0; --end: 0; opacity: var(--light-opacity); }\n  3% { --sides: 0; }\n  7% { --end: 0; }\n  13% { --start: 1; }\n  18% { --sides: 1; }\n  24%, 100% { --start: 1; --sides: 1; --end: 1; }\n  92% { opacity: var(--light-opacity); }\n  99%, 100% { opacity: 0; }\n}", "NeonRim": "/* Neon Rim — <div class=\"neon-rim\"><i class=\"glow\"><i></i><i></i><i class=\"beam\"></i></i><i class=\"card\"></i><i class=\"line\"></i></div>\n   The blue rim stays still and two white beams turn on top of it.\n   Set --page-bg to your page color (change it in dark mode). The card uses the same color. */\n\n@property --turn {\n  syntax: \"<angle>\";\n  inherits: true;\n  initial-value: 0deg;\n}\n\n/* the light is 40% in light mode and 100% in dark mode */\n.neon-rim { --light-opacity: 0.4; }\n[data-mode=\"dark\"] .neon-rim { --light-opacity: 1; }\n\n.neon-rim {\n  position: relative;\n  width: 160px;\n  height: 160px;\n  --light: conic-gradient({color1}, {color2} 32%, {color3} 64%, {color1});\n  --beam: conic-gradient(from var(--turn),\n    transparent 4%,\n    {color4} 24%,\n    {color4} 28%,\n    transparent 32%,\n    transparent 54%,\n    {color4} 74%,\n    {color4} 78%,\n    transparent 82%\n  );\n  animation: turn 7s linear infinite;\n}\n\n.neon-rim * {\n  position: absolute;\n  inset: 0;\n  border-radius: 28px;\n}\n\n.card { background: var(--page-bg); }\n\n.glow,\n.neon-rim .line {\n  opacity: var(--light-opacity);\n}\n\n.glow i {\n  background: var(--light);\n  filter: blur(20px);\n  opacity: 0.8;\n}\n\n.neon-rim .glow i + i {\n  filter: blur(6px);\n  opacity: 1;\n}\n\n.neon-rim .glow .beam {\n  inset: -1px;\n  border-radius: 29px;\n  background: var(--beam);\n  filter: blur(5px);\n}\n\n.neon-rim .line {\n  padding: 1.6px;\n  background: var(--beam), var(--light);\n  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);\n}\n\n@keyframes turn {\n  to { --turn: 360deg; }\n}"};
+const NEON_CSS={"AuroraRim": "/* Aurora Rim — <div class=\"aurora-rim\"><i class=\"lights\"><i class=\"wide\"></i><i class=\"near\"></i></i><i class=\"card\"></i><i class=\"lights\"><i class=\"line\"></i></i></div>\n   Set --page-bg to your page color (change it in dark mode). The card uses the same color. */\n\n@property --start {\n  syntax: \"<number>\";\n  inherits: true;\n  initial-value: 1;\n}\n\n@property --sides {\n  syntax: \"<number>\";\n  inherits: true;\n  initial-value: 1;\n}\n\n@property --end {\n  syntax: \"<number>\";\n  inherits: true;\n  initial-value: 1;\n}\n\n/* the light is 40% in light mode and 100% in dark mode */\n.aurora-rim { --light-opacity: 0.4; }\n[data-mode=\"dark\"] .aurora-rim { --light-opacity: 1; }\n\n.aurora-rim {\n  position: relative;\n  width: 160px;\n  height: 160px;\n  --light: conic-gradient(\n    #ff7a3c,\n    #ff6fd0 9%,\n    #9b3dff 20%,\n    #2b5cff 34%,\n    #0b63c9 44%,\n    #8fe6ff 56%,\n    #fff1a0 64%,\n    #2b46ff 76%,\n    #7a2bff 88%,\n    #ff7a3c\n  );\n}\n\n.aurora-rim * {\n  position: absolute;\n  inset: 0;\n  border-radius: 28px;\n}\n\n.card { background: var(--page-bg); }\n\n/* the light fades in from the top left, then both sides, then the opposite corner */\n.aurora-rim .lights {\n  inset: -90px;\n  border-radius: 0;\n  opacity: var(--light-opacity);\n  mask: conic-gradient(from 285deg,\n    rgb(0 0 0 / var(--start)),\n    rgb(0 0 0 / var(--sides)) 90deg,\n    rgb(0 0 0 / var(--end)) 180deg,\n    rgb(0 0 0 / var(--sides)) 270deg,\n    rgb(0 0 0 / var(--start)));\n  animation: reveal 9s ease-in-out infinite;\n}\n\n.aurora-rim .lights i { inset: 90px; }\n\n/* a bigger gradient turns inside the fixed shape.\n   Do not animate the gradient angle under a blur: iOS Safari then shows a square at the corners */\n.wide, .near, .line { overflow: hidden; }\n\n.wide::before,\n.near::before,\n.line::before {\n  content: \"\";\n  position: absolute;\n  inset: -25%;\n  background: var(--light);\n  animation: turn 9s linear infinite;\n}\n\n.wide {\n  filter: blur(28px);\n  opacity: 0.75;\n}\n\n.near {\n  filter: blur(9px);\n  opacity: 0.9;\n}\n\n.line {\n  padding: 1.5px;\n  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);\n}\n\n@keyframes turn {\n  to { transform: rotate(360deg); }\n}\n\n@keyframes reveal {\n  0% { --start: 0; --sides: 0; --end: 0; opacity: var(--light-opacity); }\n  3% { --sides: 0; }\n  7% { --end: 0; }\n  13% { --start: 1; }\n  18% { --sides: 1; }\n  24%, 100% { --start: 1; --sides: 1; --end: 1; }\n  92% { opacity: var(--light-opacity); }\n  99%, 100% { opacity: 0; }\n}", "NeonRim": "/* Neon Rim — <div class=\"neon-rim\"><i class=\"glow\"><i></i><i></i><i class=\"beam\"></i></i><i class=\"card\"></i><i class=\"line\"></i></div>\n   The blue rim stays still and two white beams turn on top of it.\n   Set --page-bg to your page color (change it in dark mode). The card uses the same color. */\n\n/* the light is 40% in light mode and 100% in dark mode */\n.neon-rim { --light-opacity: 0.4; }\n[data-mode=\"dark\"] .neon-rim { --light-opacity: 1; }\n\n.neon-rim {\n  position: relative;\n  width: 160px;\n  height: 160px;\n  --light: conic-gradient({color1}, {color2} 32%, {color3} 64%, {color1});\n  --beam: conic-gradient(\n    transparent 4%,\n    {color4} 24%,\n    {color4} 28%,\n    transparent 32%,\n    transparent 54%,\n    {color4} 74%,\n    {color4} 78%,\n    transparent 82%\n  );\n}\n\n.neon-rim * {\n  position: absolute;\n  inset: 0;\n  border-radius: 28px;\n}\n\n.card { background: var(--page-bg); }\n\n.glow,\n.neon-rim .line {\n  opacity: var(--light-opacity);\n}\n\n.glow i {\n  background: var(--light);\n  filter: blur(20px);\n  opacity: 0.8;\n}\n\n.neon-rim .glow i + i {\n  filter: blur(6px);\n  opacity: 1;\n}\n\n/* a bigger gradient turns inside the fixed shape.\n   Do not animate the gradient angle under a blur: iOS Safari then shows a square at the corners */\n.neon-rim .beam, .neon-rim .line { overflow: hidden; }\n\n.neon-rim .beam::before,\n.neon-rim .line::before {\n  content: \"\";\n  position: absolute;\n  inset: -25%;\n  background: var(--beam);\n  animation: turn 7s linear infinite;\n}\n\n.neon-rim .glow .beam {\n  inset: -1px;\n  border-radius: 29px;\n  background: none;\n  filter: blur(5px);\n}\n\n.neon-rim .line {\n  padding: 1.6px;\n  background: var(--light);\n  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);\n}\n\n@keyframes turn {\n  to { transform: rotate(360deg); }\n}"};
 const AIG_CSS="/* AIGlowCard — motion only (no color or size).\n   .card clips three blurred circles (.glow), with .character on top. Toggle .open on the card.\n   To keep the glows turning clockwise on the way back, set --r to the \"close\" angles from the JSON in JS. */\n\n.glow {\n  position: absolute;\n  left: 50%;\n  top: 50%;\n  filter: blur(22px); /* {color1}, {color2}, {color3} */\n  transform: rotate(var(--r)) translateX(var(--d));\n  transition: transform 0.8s cubic-bezier(0.45, 0.05, 0.2, 1) 0.08s;\n}\n\n.glow-1 { --r: -83deg; --d: 43px; }\n.glow-2 { --r: 130deg; --d: 53px; }\n.glow-3 { --r: 51deg; --d: 64px; }\n\n.open .glow-1 { --r: 122deg; --d: 46px; }\n.open .glow-2 { --r: 450deg; --d: 48px; }\n.open .glow-3 { --r: 409deg; --d: 45px; }\n\n.character {\n  transition: transform 0.8s cubic-bezier(0.45, 0.05, 0.2, 1) 0.08s;\n}\n\n.open .character {\n  transform: translate(-53px, -53px) scale(0.38);\n}";
 const cssOf=i=>{const d=D[i],el=demoEl(i);if(!el)return '';if(d.n=='BottomTab')return BT_CSS;if(d.n=='Tab')return TAB_CSS;if(d.n=='InnerGlow')return EDGE_CSS;if(d.n=='AIGlowCard')return AIG_CSS;if(NEON_CSS[d.n])return NEON_CSS[d.n];const roots=[...el.classList].filter(c=>!/^(cu|man|run|on|in|sc|drag)$/.test(c));
  const has=sel=>roots.some(c=>new RegExp('\\.'+c.replace(/[-]/g,'\\-')+'(?![\\w-])').test(sel));
@@ -1754,6 +1776,8 @@ const route=()=>{if(CNT.route())return;const m=location.hash.match(/^#\/(\w+)/),
  $('soloT').textContent=d.label;const si=$('soloI');si.textContent=d.info||'';si.hidden=!d.info;$('soloJ').innerHTML=hlJson(jsonOf(i));$('soloC').innerHTML=hlCss(cssOf(i));solo.dataset.i=i;solo.hidden=false;scrollTo(0,0)};
 const BASE_T=document.title;
 $('soloCopy').innerHTML=A.copy+'JSON';$('soloCssCopy').innerHTML=A.copy+'CSS';$('soloCssCopy').addEventListener('click',()=>copyText(cssOf(solo.dataset.i)));$('soloCopy').addEventListener('click',()=>copyText(jsonOf(solo.dataset.i)));
+/* 모바일에서는 전체 보기 줄이 헤더 안(탭 자리)에 붙음 */
+{const m=matchMedia('(max-width:720px)'),b=$('soloBack'),f=()=>{m.matches?nav.append(b):$('soloT').before(b)};f();m.addEventListener('change',f)}
 $('soloBack').addEventListener('click',e=>{e.preventDefault();history.pushState('',document.title,location.pathname+location.search);route()});
 grid.addEventListener('click',e=>{if(document.body.classList.contains('is-solo')||e.target.closest('.acts,.ctl,.inf,.pop'))return;const c=e.target.closest('.card');if(!c)return;location.hash='#/'+D[+c.dataset.i].n},true);
 addEventListener('hashchange',route);route();
@@ -1976,7 +2000,7 @@ const hvRun=q=>{grid.querySelectorAll(q).forEach(w=>{const b=w.querySelector('.h
  m.classList.add('in');T(()=>b.classList.add('hv'),P?200:250);
  if(P){T(()=>{m.classList.add('dn');b.classList.add('pr')},450);T(()=>{m.classList.remove('dn');b.classList.remove('pr')},1950)}
  T(()=>{b.classList.remove('hv');m.classList.remove('in')},P?2300:1450)})};
-grid.addEventListener('pointerover',e=>{const b=e.target.closest('.hbtn');if(!b)return;b.classList.add('man');b.classList.remove('hv','pr');const m=b.parentNode.querySelector('.hms');m.classList.remove('in','dn')});
+grid.addEventListener('pointerover',e=>{const b=e.target.closest('.hbtn');if(!b||(e.pointerType=='touch'&&!b.closest('.prs')))return;b.classList.add('man');b.classList.remove('hv','pr');const m=b.parentNode.querySelector('.hms');m.classList.remove('in','dn')});
 grid.addEventListener('pointerout',e=>{const b=e.target.closest('.hbtn');if(b&&!b.contains(e.relatedTarget))b.classList.remove('man')});
 hvRun('.hwrap:not(.prs)');setInterval(()=>hvRun('.hwrap:not(.prs)'),2000);hvRun('.hwrap.prs');setInterval(()=>hvRun('.hwrap.prs'),3000);
 const closePops=x=>grid.querySelectorAll('.ctl.open').forEach(w=>{if(w!==x){w.classList.remove('open');w.querySelector('.clb').setAttribute('aria-expanded','false')}});
