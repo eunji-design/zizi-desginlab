@@ -51,7 +51,7 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
     crumb([NAME,SITE],['콘텐츠',SITE+'content/'],[a.t,url])]}});
   s=sub(s,'<body>','<body class="is-art">');s=sub(s,'<header class="ahero">','<header class="ahero img">');
   s=sub(s,/<img class="acv"[^>]*>/,'<img class="acv" id="acv" src="'+BASE+a.img+'" alt="'+esc(a.alt)+'" width="'+w+'" height="'+h+'" style="object-position:50% 50%">');
-  s=fill(s,'<div class="atags" id="atags"></div>',tags);s=fill(s,'<h1 id="atit"></h1>',esc(a.t));
+  s=fill(s,'<div class="atags" id="atags"></div>',tags);s=fill(s,'<h1 id="atit"></h1>',esc(a.tb||a.t).replace('\n','<br> '));
   s=sub(s,'<time id="adate"></time>','<time id="adate" datetime="'+a.d+'">'+date+'</time>');s=fill(s,'<span id="amin"></span>',min);
   s=fill(s,'<article class="abody" id="abody"></article>',body);
   if(rel){s=sub(s,'aria-labelledby="arelT" hidden>','aria-labelledby="arelT">');s=fill(s,'<ul class="citems" id="arelL"></ul>',rel)}
@@ -59,7 +59,7 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
  await p.goto(at+'content/',{waitUntil:'load'});
  const[tit,cnt,items,popT,popL]=await html('ctit','ccnt','citems','cpopT','cpopL'),L=SITE+'content/';
  let s=page({title:'디자인·IT 콘텐츠 · '+NAME,desc:'UX/UI, AI, 디자인 시스템, 채용까지 디자이너와 기획자가 알아 두면 좋은 디자인·IT 소식을 쉽게 요약하고 실무에 적용하는 방법과 함께 정리했어요.',url:L,keywords:[...new Set(ART.flatMap(a=>a.tags))].join(', '),
-  ld:{'@context':'https://schema.org','@graph':[{'@type':'CollectionPage',name:'디자인·IT 콘텐츠',url:L,inLanguage:'ko-KR',mainEntity:{'@type':'ItemList',numberOfItems:ART.length,itemListElement:ART.map((a,n)=>({'@type':'ListItem',position:n+1,name:a.t,url:L+a.s+'/'}))}},crumb([NAME,SITE],['콘텐츠',L])]}});
+  ld:{'@context':'https://schema.org','@graph':[{'@type':'CollectionPage',name:'디자인·IT 콘텐츠',url:L,inLanguage:'ko-KR',primaryImageOfPage:{'@type':'ImageObject',url:SITE+'zizi-thumbnail.png',width:1200,height:1200},mainEntity:{'@type':'ItemList',numberOfItems:ART.length,itemListElement:ART.map((a,n)=>({'@type':'ListItem',position:n+1,name:a.t,url:L+a.s+'/'}))}},crumb([NAME,SITE],['콘텐츠',L])]}});
  s=sub(s,'<body>','<body class="is-cnt">');
  for(const[id,h]of[['ctit',tit],['ccnt',cnt],['citems',items],['cpopT',popT],['cpopL',popL]]){const r=new RegExp('(<(\\w+)[^>]*\\bid="'+id+'"[^>]*>)(</\\2>)'),k=s.match(r);if(!k)throw Error('no empty #'+id);s=s.replace(r,()=>k[1]+h+k[3])}
  write('content/index.html',s);
