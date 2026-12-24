@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content+=', maximum-scale=1'</script>
 <title>토스는 포트폴리오 대신 과제 하나로 디자이너를 뽑았어요 · zizi Design Lab</title>
 <meta name="description" content="AI로 누구나 그럴듯한 화면을 만들 수 있게 되면서, 포트폴리오만으로 디자이너의 실력을 보기 어려워졌어요. 토스는 경력과 포트폴리오를 보지 않고 과제 하나로 디자이너를 뽑았고, 해외 리서치 회사 NN/g도 AI 결과물을 판단하는 능력을 채용 조건에 넣었어요.">
 <meta name="keywords" content="채용, UIUX">
@@ -988,7 +990,7 @@ body.is-art .nav .shade{display:none}
 .asec figure{margin:0 0 20px}.asec figure img,.acov img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--line2)}
 .acov{margin:0 0 32px}
 .cth img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
-.atx mark,.abox mark{background:rgba(0,184,104,.1);color:inherit;font-weight:calc(400 + var(--fw));border-radius:2px;padding:0 1px}
+.atx mark,.abox mark{background:rgba(0,184,104,.2);color:inherit;font-weight:calc(400 + var(--fw));border-radius:2px;padding:0 1px}
 :root[data-mode=dark] :is(.atx,.abox) mark{background:rgba(0,184,104,.3)}
 .atx p strong,.atx li strong{font-weight:calc(500 + var(--fw))}
 .abody .abox.end{margin-top:52px}
@@ -1076,6 +1078,8 @@ body{font-weight:calc(400 + var(--fw))}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;white-space:nowrap}
 }
+/* 아이폰은 입력칸 글자가 16px보다 작으면 누를 때 화면을 확대함 → 터치 기기에서 검색 글자 16px (은지 2026-12-24) */
+@media (max-width:720px),(pointer:coarse){.tf input{font-size:16px}}
 </style>
 </head>
 <body class="is-art">

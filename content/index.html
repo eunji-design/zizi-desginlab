@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content+=', maximum-scale=1'</script>
 <title>디자인·IT 콘텐츠 · zizi Design Lab</title>
 <meta name="description" content="UX/UI, AI, 디자인 시스템, 채용까지 디자이너와 기획자가 알아 두면 좋은 디자인·IT 소식을 쉽게 요약하고 실무에 적용하는 방법과 함께 정리했어요.">
 <meta name="keywords" content="UIUX, 기획, AI, 접근성, 채용, 디자인 시스템, UX 리서치, 디자인, 인터랙션, IT">
@@ -984,7 +986,7 @@ body.is-art .nav .shade{display:none}
 .asec figure{margin:0 0 20px}.asec figure img,.acov img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--line2)}
 .acov{margin:0 0 32px}
 .cth img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
-.atx mark,.abox mark{background:rgba(0,184,104,.1);color:inherit;font-weight:calc(400 + var(--fw));border-radius:2px;padding:0 1px}
+.atx mark,.abox mark{background:rgba(0,184,104,.2);color:inherit;font-weight:calc(400 + var(--fw));border-radius:2px;padding:0 1px}
 :root[data-mode=dark] :is(.atx,.abox) mark{background:rgba(0,184,104,.3)}
 .atx p strong,.atx li strong{font-weight:calc(500 + var(--fw))}
 .abody .abox.end{margin-top:52px}
@@ -1072,6 +1074,8 @@ body{font-weight:calc(400 + var(--fw))}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;white-space:nowrap}
 }
+/* 아이폰은 입력칸 글자가 16px보다 작으면 누를 때 화면을 확대함 → 터치 기기에서 검색 글자 16px (은지 2026-12-24) */
+@media (max-width:720px),(pointer:coarse){.tf input{font-size:16px}}
 </style>
 </head>
 <body class="is-cnt">

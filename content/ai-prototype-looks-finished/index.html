@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content+=', maximum-scale=1'</script>
 <title>AI로 만든 시안은 완성본처럼 보여서 기획을 건너뛰기 쉬워요 · zizi Design Lab</title>
 <meta name="description" content="요즘 PM과 기획자는 AI로 몇 시간 만에 그럴듯한 프로토타입을 만들어요. 그런데 화면이 너무 완성돼 보이면, 정작 &quot;무엇을 왜 만드는지&quot;는 정하지 않은 채 다음 단계로 넘어가기 쉬워요. 두 글은 같은 질문을 던져요. 빨라진 만큼 생각은 어디서 하고 있나요?">
 <meta name="keywords" content="기획, AI">
@@ -988,7 +990,7 @@ body.is-art .nav .shade{display:none}
 .asec figure{margin:0 0 20px}.asec figure img,.acov img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--line2)}
 .acov{margin:0 0 32px}
 .cth img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
-.atx mark,.abox mark{background:rgba(0,184,104,.1);color:inherit;font-weight:calc(400 + var(--fw));border-radius:2px;padding:0 1px}
+.atx mark,.abox mark{background:rgba(0,184,104,.2);color:inherit;font-weight:calc(400 + var(--fw));border-radius:2px;padding:0 1px}
 :root[data-mode=dark] :is(.atx,.abox) mark{background:rgba(0,184,104,.3)}
 .atx p strong,.atx li strong{font-weight:calc(500 + var(--fw))}
 .abody .abox.end{margin-top:52px}
@@ -1076,6 +1078,8 @@ body{font-weight:calc(400 + var(--fw))}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;white-space:nowrap}
 }
+/* 아이폰은 입력칸 글자가 16px보다 작으면 누를 때 화면을 확대함 → 터치 기기에서 검색 글자 16px (은지 2026-12-24) */
+@media (max-width:720px),(pointer:coarse){.tf input{font-size:16px}}
 </style>
 </head>
 <body class="is-art">
