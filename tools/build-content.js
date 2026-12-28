@@ -1,7 +1,7 @@
 /* 콘텐츠 정적 페이지 생성기
    index.html 을 고친 뒤 실행: node tools/build-content.js   (playwright 필요)
    content/index.html, content/<슬러그>/index.html, sitemap.xml 과
-   인터랙션 페이지 motion/<이름>/, 영어 페이지 en/, en/motion/<이름>/ 을 만든다.
+   회고 목록 retro/index.html(은지 브런치 글), 인터랙션 페이지 motion/<이름>/, 영어 페이지 en/, en/motion/<이름>/ 을 만든다.
    인터랙션·영어 페이지는 수가 많아서 CSS·JS·아이콘을 assets/ 로 빼서 같이 쓴다. */
 const fs=require('fs'),path=require('path'),http=require('http'),{chromium}=require('playwright');
 const DIR=path.resolve(__dirname,'..'),SITE='https://eunji-design.github.io/zizi-desginlab/',BASE='/zizi-desginlab/',NAME='zizi Design Lab';
@@ -24,11 +24,11 @@ const page=(o)=>{let s=src;
  if(o.img){s=meta(s,'og:type','article');for(const k of['og:image','twitter:image'])s=meta(s,k,o.img.url);s=meta(s,'og:image:width',o.img.w);s=meta(s,'og:image:height',o.img.h);s=meta(s,'og:image:alt',o.img.alt)}
  s=sub(s,/<script type="application\/ld\+json">.*?<\/script>/,(o.head||'')+'<script type="application/ld+json">'+JSON.stringify(o.ld).replace(/</g,'\\u003c')+'</script>');
  s=sub(s,/<h1 class="sr">(.*?)<\/h1>/,'<p class="sr">'+NAME+'</p>');
- s=sub(s,'id="tabI" href="./"','id="tabI" href="'+BASE+'"');s=sub(s,'id="tabC" href="content/"','id="tabC" href="'+BASE+'content/"');s=sub(s,'id="lang" href="en/"','id="lang" href="'+BASE+'en/"');s=sub(s,'<a href="content/" class="aback"','<a href="'+BASE+'content/" class="aback"');
+ s=sub(s,'id="tabI" href="./"','id="tabI" href="'+BASE+'"');s=sub(s,'id="tabC" href="content/"','id="tabC" href="'+BASE+'content/"');s=sub(s,'id="tabR" href="retro/"','id="tabR" href="'+BASE+'retro/"');s=sub(s,'id="lang" href="en/"','id="lang" href="'+BASE+'en/"');s=sub(s,'<a href="content/" class="aback"','<a href="'+BASE+'content/" class="aback"');
  return s};
 /* 영어 페이지의 화면 문구 */
 const ENHTML=[['aria-label="zizi 메인으로"','aria-label="zizi home"'],['aria-label="라이트·다크 모드 전환"','aria-label="Switch light and dark mode"'],['id="sch" aria-label="검색"','id="sch" aria-label="Search"'],
- ['aria-label="메뉴"','aria-label="Menu"'],['>인터랙션</a>','>Interactions</a>'],['>콘텐츠</a>',' hreflang="ko">Articles (Korean)</a>'],['id="chips" role="group" aria-label="종류"','id="chips" role="group" aria-label="Type"'],
+ ['aria-label="메뉴"','aria-label="Menu"'],['>인터랙션</a>','>Interactions</a>'],['>콘텐츠</a>',' hreflang="ko">Articles (Korean)</a>'],['id="tabR"','id="tabR" hidden'],['id="chips" role="group" aria-label="종류"','id="chips" role="group" aria-label="Type"'],
  ['<input id="q" type="text" placeholder="검색어 입력"','<input id="q" type="text" placeholder="Search"'],['aria-label="인터랙션 검색"','aria-label="Search interactions"'],['id="qclr" aria-label="검색어 지우기"','id="qclr" aria-label="Clear search"'],['id="qbtn" aria-label="검색"','id="qbtn" aria-label="Search"'],
  [/전체 보기<\/a>\s*(?=<h[12] class="solo-t")/,'View all</a>\n  '],['aria-label="JSON 스펙"','aria-label="JSON spec"'],
  ['파란 배경의 motion 값만 구현에 쓰고, 나머지는 참고용이에요. <br class="mbr">{ } 안의 값은 서비스에 맞게 바꿔 주세요.','Use the motion values on the blue background to build it. The rest is for reference. Replace the values in { } with your own.'],
@@ -50,7 +50,7 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
 (async()=>{
  const srv=http.createServer((q,r)=>{const u=decodeURI(q.url.split('?')[0]).replace(BASE,'/');
   /* 아직 만들지 않은 content/ 주소도 원본 index.html 로 그린다 */
-  const f=/^\/(content\/.*)?$/.test(u)?'index.html':u;fs.readFile(path.join(DIR,f),(e,b)=>{r.writeHead(e?404:200,{'content-type':/\.jpg$/.test(f)?'image/jpeg':/\.png$/.test(f)?'image/png':'text/html'});r.end(b||'')})}).listen(0,'127.0.0.1');
+  const f=/^\/((content|retro)\/.*)?$/.test(u)?'index.html':u;fs.readFile(path.join(DIR,f),(e,b)=>{r.writeHead(e?404:200,{'content-type':/\.jpg$/.test(f)?'image/jpeg':/\.png$/.test(f)?'image/png':'text/html'});r.end(b||'')})}).listen(0,'127.0.0.1');
  await new Promise(r=>srv.on('listening',r));
  const at='http://127.0.0.1:'+srv.address().port+BASE,b=await chromium.launch(),p=await b.newPage();
  await p.route(u=>!u.href.startsWith(at),r=>r.abort());
@@ -80,13 +80,18 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
   s=fill(s,'<article class="abody" id="abody"></article>',body);
   if(rel){s=sub(s,'aria-labelledby="arelT" hidden>','aria-labelledby="arelT">');s=fill(s,'<ul class="citems" id="arelL"></ul>',rel)}
   write('content/'+a.s+'/index.html',s)}
- await p.goto(at+'content/',{waitUntil:'load'});
- const[tit,cnt,rec,items,popT,popL]=await html('ctit','ccnt','crecL','citems','cpopT','cpopL'),L=SITE+'content/';
- let s=page({title:'디자인·IT 콘텐츠 · '+NAME,desc:'UX/UI, AI, 디자인 시스템, 채용까지 디자이너와 기획자가 알아 두면 좋은 디자인·IT 소식을 쉽게 요약하고 실무에 적용하는 방법과 함께 정리했어요.',url:L,keywords:[...new Set(ART.flatMap(a=>a.tags))].join(', '),
-  ld:{'@context':'https://schema.org','@graph':[{'@type':'CollectionPage',name:'디자인·IT 콘텐츠',url:L,inLanguage:'ko-KR',primaryImageOfPage:{'@type':'ImageObject',url:SITE+'zizi-thumbnail.png',width:1200,height:1200},mainEntity:{'@type':'ItemList',numberOfItems:ART.length,itemListElement:ART.map((a,n)=>({'@type':'ListItem',position:n+1,name:a.t,url:L+a.s+'/'}))}},crumb([NAME,SITE],['콘텐츠',L])]}});
- s=sub(s,'<body>','<body class="is-cnt">');
- for(const[id,h]of[['ctit',tit],['ccnt',cnt],['crecL',rec],['citems',items],['cpopT',popT],['cpopL',popL]]){const r=new RegExp('(<(\\w+)[^>]*\\bid="'+id+'"[^>]*>)(</\\2>)'),k=s.match(r);if(!k)throw Error('no empty #'+id);s=s.replace(r,()=>k[1]+h+k[3])}
- write('content/index.html',s);
+ /* 목록 두 개: 콘텐츠(content/)와 회고(retro/, 은지 브런치 글) */
+ const BR=JSON.parse(src.match(/^const BRUNCH=(\[.*\]);$/m)[1]),L=SITE+'content/',RL=SITE+'retro/',thumbImg={'@type':'ImageObject',url:SITE+'zizi-thumbnail.png',width:1200,height:1200};
+ for(const a of BR)if(a.img&&!fs.existsSync(path.join(DIR,a.img.replace('img/','img/t/'))))throw Error('브런치 글의 작은 사진이 없음: '+a.id);
+ const listPage=async(dir,cls,o,name,crumbName,els)=>{await p.goto(at+dir,{waitUntil:'load'});
+  const ids=['ctit','ccnt','crecL','citems','cpopT','cpopL'],H=await html(...ids);
+  let s=page({...o,ld:{'@context':'https://schema.org','@graph':[{'@type':'CollectionPage',name,url:o.url,inLanguage:'ko-KR',primaryImageOfPage:thumbImg,mainEntity:{'@type':'ItemList',numberOfItems:els.length,itemListElement:els.map(([name,url],n)=>({'@type':'ListItem',position:n+1,name,url}))}},crumb([NAME,SITE],[crumbName,o.url])]}});
+  s=sub(s,'<body>','<body class="'+cls+'">');
+  if(!H[2])s=sub(s,'<section class="crec" id="crec"','<section class="crec" id="crec" hidden');
+  ids.forEach((id,n)=>{const r=new RegExp('(<(\\w+)[^>]*\\bid="'+id+'"[^>]*>)(</\\2>)'),k=s.match(r);if(!k)throw Error('no empty #'+id);s=s.replace(r,()=>k[1]+H[n]+k[3])});
+  write(dir+'index.html',s)};
+ await listPage('content/','is-cnt',{title:'디자인·IT 콘텐츠 · '+NAME,desc:'UX/UI, AI, 디자인 시스템, 채용까지 디자이너와 기획자가 알아 두면 좋은 디자인·IT 소식을 쉽게 요약하고 실무에 적용하는 방법과 함께 정리했어요.',url:L,keywords:[...new Set(ART.flatMap(a=>a.tags))].join(', ')},'디자인·IT 콘텐츠','콘텐츠',ART.map(a=>[a.t,L+a.s+'/']));
+ await listPage('retro/','is-cnt is-retro',{title:'프로덕트 디자이너의 회고 · '+NAME,desc:'IT 프로덕트 디자이너가 주니어에서 시니어로 성장하며 쓴 회고예요. AI로 사이트 만들기, 바이브코딩, 협업, 발표와 설득까지 직접 겪은 이야기를 모았어요.',url:RL,keywords:'프로덕트 디자이너 회고, 디자이너 커리어, 바이브코딩, 디자이너 협업, 브런치'},'프로덕트 디자이너의 회고','회고',BR.map(a=>[a.t,'https://brunch.co.kr/@keg775/'+a.id.slice(1)]));
  const day=new Date(Date.now()+324e5).toISOString().slice(0,10),u=(l,d)=>'  <url><loc>'+l+'</loc><lastmod>'+(d||day)+'</lastmod></url>\n';
  /* ---------- 인터랙션 페이지와 영어 페이지 ---------- */
  const old={};for(const m of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)/g))old[m[1]]=m[2];
@@ -118,5 +123,5 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
    put(f,url,s)}}
  write('assets/app.css',A[0]);write('assets/app.js',A[1]);
  for(const[f,r]of ICONS)fs.writeFileSync(path.join(DIR,'assets',f),Buffer.from(src.match(r)[0].match(/base64,([^"]*)/)[1],'base64'));
- write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+u(SITE)+u(L)+ART.map(a=>u(L+a.s+'/')).join('')+map+'</urlset>\n');
- await b.close();srv.close();console.log('built',ART.length+1+n,'pages')})().catch(e=>{console.error(e);process.exit(1)});
+ write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+u(SITE)+u(L)+u(RL)+ART.map(a=>u(L+a.s+'/')).join('')+map+'</urlset>\n');
+ await b.close();srv.close();console.log('built',ART.length+2+n,'pages')})().catch(e=>{console.error(e);process.exit(1)});
