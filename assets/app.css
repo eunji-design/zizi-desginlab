@@ -1072,6 +1072,8 @@ body.is-art.is-lt .nav:not(.scrolled,.fd) .logo .wm-d{display:block}body.is-art.
 .ahero.img .wv{display:none}
 /* 사진 위 흐림과 어두운 색은 뺌(은지 2026-12-28). 글자 그림자만 둠 */
 .ahero.img::before{display:none}
+/* 타이틀 사진을 20% 어둡게 (은지 2026-12-28) */
+.ahero.img .acv{filter:brightness(.8)}
 .ahd{top:auto;bottom:40px;gap:12px}
 .ahd h1{font-size:30px;line-height:40px;font-weight:calc(700 + var(--fw));letter-spacing:-.4px}
 .atags{gap:8px}.atags i{opacity:.4}
