@@ -1089,6 +1089,8 @@ body.is-art #art{display:block}
 .cmeta i{width:1px;height:12px;background:var(--line)}
 .cmeta span{display:flex;align-items:center;gap:2px}
 .cmeta .ced{gap:4px}.ced img{display:block;width:16px;height:16px;border-radius:50%}
+/* 에디터와 태그는 하나만: PC 는 에디터, 모바일은 태그(은지 2026-12-28 22:15) */
+@media (min-width:721px){.cmeta .ced+i+span,.cmeta .ced+i+span+i{display:none}}
 .cth{flex:none;width:94px;height:94px;border-radius:18px;background:var(--g);overflow:hidden;isolation:isolate}
 .cth.s{width:44px;height:44px;border-radius:10px}
 .cempty{padding:60px 0;text-align:center;font-size:14px;color:var(--tx2)}
@@ -2036,7 +2038,7 @@ const CNT=(()=>{const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
  document.addEventListener('load',imgEv,true);document.addEventListener('error',imgEv,true);
  const thumb=(a,sm)=>'<span class="cth'+(sm?' s':'')+(a.img?LD.has(tn(a))?' ld':'':' er')+'" style="--g:'+G[(+a.id.slice(1)-1)%3]+'">'+(a.img?'<img src="'+tn(a)+'" alt="'+esc(a.alt||'')+'" loading="lazy" decoding="async">':'')+'</span>';
  const tagL=(t,src,pre)=>'<a class="ctag" data-t="'+esc(t)+'" data-src="'+src+'" href="'+curl(null,t)+'">'+pre+esc(t)+'</a>';
- /* 에디터(피그마 393:7514): zizi = AI 가 정리한 글, EJ = 은지가 브런치에 쓴 글. PC 의 목록·관련 콘텐츠에만 태그 앞에 보임(은지 2026-12-28 22:08) */
+ /* 에디터(피그마 393:7514): zizi = AI 가 정리한 글, EJ = 은지가 브런치에 쓴 글. PC 의 목록·관련 콘텐츠에서 태그 대신 보임(은지 2026-12-28 22:15) */
  const edit=a=>{const e=a.id[0]=='b'?['ej','EJ']:['zizi','zizi'];return '<span class="ced"><img src="'+ROOT+'img/ed-'+e[0]+'.png" width="16" height="16" alt="">'+e[1]+'</span><i></i>'};
  const cmeta=(a,src)=>'<div class="cmeta">'+(src=='list'||src=='related'?edit(a):'')+(src=='recommend'?'':'<span>'+tagL(a.tags[0],src,'#')+'</span><i></i>')+'<span><time datetime="'+a.d+'">'+ago(a)+'</time></span><i></i><span>'+clockI+mins(a)+'분</span></div>';
  const item=(a,src)=>{const h=src=='list'?['<h2>','</h2>']:['<div class="ct">','</div>'];

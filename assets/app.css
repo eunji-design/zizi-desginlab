@@ -1051,6 +1051,8 @@ body.is-art #art{display:block}
 .cmeta i{width:1px;height:12px;background:var(--line)}
 .cmeta span{display:flex;align-items:center;gap:2px}
 .cmeta .ced{gap:4px}.ced img{display:block;width:16px;height:16px;border-radius:50%}
+/* 에디터와 태그는 하나만: PC 는 에디터, 모바일은 태그(은지 2026-12-28 22:15) */
+@media (min-width:721px){.cmeta .ced+i+span,.cmeta .ced+i+span+i{display:none}}
 .cth{flex:none;width:94px;height:94px;border-radius:18px;background:var(--g);overflow:hidden;isolation:isolate}
 .cth.s{width:44px;height:44px;border-radius:10px}
 .cempty{padding:60px 0;text-align:center;font-size:14px;color:var(--tx2)}
