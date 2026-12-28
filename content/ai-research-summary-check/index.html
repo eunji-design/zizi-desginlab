@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
-if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)){document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';document.documentElement.classList.add('ios')}
 if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('aos')</script>
 <title>AI 리서치 요약은 맞는 말만 담아도 결론이 틀릴 수 있어요 · zizi Design Lab</title>
 <meta name="description" content="AI가 정리한 리서치 요약은 문장 하나하나가 맞아도 전체 결론이 틀릴 수 있어요. 인터뷰와 설문을 AI에 맡기는 팀이 늘면서, 소수의 의견이나 서로 다른 이유가 요약에서 사라지는 문제가 지적되고 있어요.">

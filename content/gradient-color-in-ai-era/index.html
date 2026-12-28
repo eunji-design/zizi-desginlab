@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
-if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)){document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';document.documentElement.classList.add('ios')}
 if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('aos')</script>
 <title>AI 시대의 색은 '한 가지'가 아니었다 - 구글 그라데이션 디자인 분석 · zizi Design Lab</title>
 <meta name="description" content="구글이 새 비주얼 아이덴티티에 쓴 그라데이션을 디자이너의 눈으로 분석했어요. AI 서비스들이 마스코트 대신 형태 없는 빛을 쓰는 이유도 함께 생각해 봤어요.">

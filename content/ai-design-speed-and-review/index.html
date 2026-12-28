@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
-if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)){document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';document.documentElement.classList.add('ios')}
 if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('aos')</script>
 <title>디자이너는 AI로 빨라졌지만 확인하고 고칠 일도 늘었어요 · zizi Design Lab</title>
 <meta name="description" content="AI 덕분에 일은 빨라졌지만, 아낀 시간이 결과물을 확인하고 고치는 데 다시 쓰이는 경우가 많았어요. 한 해를 마무리하는 시기에 맞춰, UX 실무자 521명에게 물은 설문과 2026년을 돌아본 글 두 편을 엮었어요. 빨라진 만큼 생긴 시간을 어디에 쓰면 좋을지 함께 정리했어요.">

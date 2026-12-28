@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
-if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)){document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';document.documentElement.classList.add('ios')}
 if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('aos')</script>
 <title>Modal, 아래에서 올라오는 바텀시트 모달 · zizi Design Lab</title>
 <meta name="description" content="화면이 어둡게 덮이며 흰 바텀시트 모달이 아래에서 올라오고, Modal 제목 아래 파란 버튼을 마우스가 누르면 시트가 빠르게 내려가기 시작해 천천히 멈추며 닫히는 바텀시트 모달 애니메이션. 데모를 직접 만져 보고 CSS와 JSON으로 복사하세요.">

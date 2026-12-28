@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
-if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)){document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';document.documentElement.classList.add('ios')}
 if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('aos')</script>
 <title>유통 회사 8곳은 AI보다 데이터와 업무 흐름부터 정리했어요 · zizi Design Lab</title>
 <meta name="description" content="구글은 2026년을 &quot;에이전트의 해&quot;로 돌아보며 여러 일을 나눠 처리하는 모델을 쏟아 냈어요. 하지만 국내 유통 회사 8곳의 AI 전환(AX)을 도운 사례를 보면, AI부터 도입한 회사는 한 곳도 없었어요. 기술은 빨라졌지만 회사가 시작할 곳은 여전히 데이터와 일의 흐름이에요.">

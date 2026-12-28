@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
-if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)){document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';document.documentElement.classList.add('ios')}
 if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('aos')</script>
 <title>디자인 시스템은 만든 다음에도 계속 키워야 해요 · zizi Design Lab</title>
 <meta name="description" content="디자인 시스템은 많이 들어 봤지만, 컴포넌트 라이브러리와 같은 말로 쓰이는 경우가 많아요. NN/g가 기본 구성을 다시 정리했고, Smashing Magazine은 &quot;만든 다음&quot;에 시스템을 키우는 법을 다룬 책을 냈어요. 시작할 때와 키울 때 필요한 것을 함께 볼게요.">

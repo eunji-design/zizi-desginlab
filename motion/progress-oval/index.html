@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
-if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)){document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';document.documentElement.classList.add('ios')}
 if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('aos')</script>
 <title>Progress Oval, 숫자와 함께 차오르는 원형 진행률 · zizi Design Lab</title>
 <meta name="description" content="회색 원형 트랙 위에 파란 그라디언트 링이 12시 방향부터 시계방향으로 0에서 50, 다시 100까지 단계별로 차오르고 가운데 숫자가 함께 올라가 100에서 파랗게 바뀌는 원형 진행률. 데모를 직접 만져 보고 CSS와 JSON으로 복사하세요.">

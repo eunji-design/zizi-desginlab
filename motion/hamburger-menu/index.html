@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
-if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)){document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';document.documentElement.classList.add('ios')}
 if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('aos')</script>
 <title>Hamburger Menu, 메뉴가 닫기로 바뀌는 햄버거 메뉴 아이콘 · zizi Design Lab</title>
 <meta name="description" content="가로줄 세 개인 햄버거 메뉴 아이콘을 누르면 줄이 가운데로 모이며 시계 방향으로 돌아 닫기(X) 아이콘으로 바뀌고, 다시 누르면 계속 같은 방향으로 돌아 메뉴 아이콘으로 돌아오는 애니메이션. 데모를 직접 만져 보고 CSS와 JSON으로 복사하세요.">

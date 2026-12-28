@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
-if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)){document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';document.documentElement.classList.add('ios')}
 if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('aos')</script>
 <title>토스뱅크는 종이 서류를 사람이 옮겨 적지 않게 바꿨어요 · zizi Design Lab</title>
 <meta name="description" content="종이를 스캔해서 파일로 바꿔도, 사람이 읽고 옮겨 적는다면 일은 그대로예요. 토스뱅크는 받고, 나누고, 옮겨 적는 일을 시스템에 맡기고 사람은 마지막 확인만 하도록 업무 흐름을 다시 짰어요. 이번 달 공개된 연재라, 자동화할 일과 사람에게 남길 일을 나눌 때 바로 참고하기 좋아요.">

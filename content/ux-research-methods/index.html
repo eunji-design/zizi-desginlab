@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
-if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)){document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';document.documentElement.classList.add('ios')}
 if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('aos')</script>
 <title>NN/g는 제품 단계마다 다른 UX 리서치를 하라고 권해요 · zizi Design Lab</title>
 <meta name="description" content="AI 덕분에 화면은 빨라졌지만, 사용자를 이해하는 단계를 건너뛰고 싶은 유혹도 커졌어요. NN/g는 제품 단계별로 맞는 리서치 방법을 지도처럼 정리했고, 그중 하나만 고르라면 사용성 테스트라고 말해요.">

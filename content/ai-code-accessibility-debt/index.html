@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
-if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)){document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';document.documentElement.classList.add('ios')}
 if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('aos')</script>
 <title>AI가 만든 화면에는 접근성 문제가 쌓이기 쉬워요 · zizi Design Lab</title>
 <meta name="description" content="미국 법무부가 주·지방 정부 웹사이트와 모바일 앱에 접근성 기술 기준을 정하면서, 접근성은 &quot;하면 좋은 일&quot;에서 &quot;지켜야 하는 일&quot;이 됐어요. 그런데 요즘은 AI에게 화면 코드를 맡기는 바이브 코딩이 빠르게 늘고 있어요.">

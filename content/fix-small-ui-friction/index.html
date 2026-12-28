@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
-if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1))document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)){document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';document.documentElement.classList.add('ios')}
 if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('aos')</script>
 <title>두 개발자는 새 기능보다 화면의 작은 불편부터 고쳤어요 · zizi Design Lab</title>
 <meta name="description" content="AI로 화면을 빨리 만들 수 있게 됐지만, 필요해서 넣은 기능이 막상 써 보면 불편할 때가 있어요. 요즘IT에 글을 쓴 두 개발자는 일정표, 달력, 로딩 화면처럼 작은 부분을 고쳐 사용자가 계산하고, 버튼을 찾고, 밀린 화면을 다시 따라가는 수고를 줄였어요.">
