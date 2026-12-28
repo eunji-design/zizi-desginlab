@@ -648,7 +648,7 @@ const CNT=(()=>{const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
   e.innerHTML=ar(pg-1,'이전 페이지',1)+'<ol>'+c.map((x,i)=>(i&&x-c[i-1]>1?'<li class="dots" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="3.33" cy="8" r="1.17"/><circle cx="8" cy="8" r="1.17"/><circle cx="12.67" cy="8" r="1.17"/></svg></li>':'')+'<li><a href="'+curl(null,tag,x)+'" data-p="'+x+'"'+(x==pg?' aria-current="page"':'')+' aria-label="'+x+'페이지">'+x+'</a></li>').join('')+'</ol>'+ar(pg+1,'다음 페이지')};
  $('cpgn').addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();pg=+a.dataset.p;const y=$('cpgn').getBoundingClientRect().top;
   if(REAL){history.replaceState('','',curl(null,tag,pg));dispatchEvent(new Event('zzurl'))}list();
-  const f=$('cpgn').querySelector('[aria-current]');if(f)f.focus({preventScroll:true});
+  const f=$('cpgn').querySelector('[aria-current]');if(f){f.classList.toggle('tap',e.detail>0);f.focus({preventScroll:true})}
   /* 맨 위로 올리지 않음(은지 2026-12-28): 쪽마다 목록 높이가 달라도 페이지 넘버가 누른 자리에 그대로 있게 */
   scrollBy({top:$('cpgn').getBoundingClientRect().top-y,behavior:'instant'})});
  const list=()=>{let L=ART.filter(match);L.sort(sort=='pop'?byPop:byNew);
