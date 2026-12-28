@@ -536,7 +536,8 @@ body.is-solo .card.on .nrm{--z:1.4}
 .stn .nv svg{position:absolute;left:10px;top:10px;width:18px;height:18px}
 .stn .nv b{font-size:calc(12px*var(--s));line-height:calc(16px*var(--s));font-weight:calc(400 + var(--fw));letter-spacing:-.3px;white-space:nowrap;opacity:0;transform:translateY(4px);transition:opacity .3s ease,transform .3s ease}
 .stn .nv::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,var(--a),var(--b));opacity:0;transition:opacity .3s ease}
-.stn .ct{position:absolute;left:0;right:0;top:77px;height:239px;background:linear-gradient(180deg,var(--card-p),#359DFF);transition:transform .6s cubic-bezier(.65,0,.35,1)}
+/* 처음 보이는 부분은 배경색(흰색), 스크롤하면 블루가 올라옴. Scroll Progress 도 같이 씀(은지 2026-12-28) */
+.stn .ct{position:absolute;left:0;right:0;top:77px;height:239px;background:linear-gradient(180deg,var(--card-p) 103px,#359DFF 200px);transition:transform .6s cubic-bezier(.65,0,.35,1)}
 .stn.sc .ct{transform:translateY(-72px)}
 .stn .bar{position:absolute;left:220px;top:105px;width:5px;height:58px;box-sizing:border-box;border:1px solid var(--line);border-radius:20px;background:#A4ADBB;z-index:3;transition:transform .6s cubic-bezier(.65,0,.35,1)}
 .stn.sc .bar{transform:translateY(10px)}
@@ -619,8 +620,7 @@ body.is-solo .card.on .nrm{--z:1.4}
 .prg.dn b{color:var(--blue)}.prg.cu.dn b{color:var(--a)}
 .prg.rs .tr i{opacity:0;transition:opacity .3s ease}
 /* Scroll Progress (Figma 150:2217, 100% 150:2220, type=Motion): Sticky Navigation 목업 재사용. 내비 바로 아래 232×4 진행 바(lineSecondary → #0084FF)가 스크롤만큼 차오르고, 끝까지 내리면 제목 등장. 구분선 대신 진행 바 */
-/* 처음 보이는 100px 은 배경색(흰색), 스크롤하면 블루가 올라옴(은지 2026-12-28 21:57) */
-.spg .ct{top:80px;background:linear-gradient(180deg,var(--card-p) 100px,#359DFF 200px);transition-duration:1.6s}
+.spg .ct{top:80px;transition-duration:1.6s}
 .spg.sc .ct{transform:translateY(-75px)}
 .spg .bar{transition-duration:1.6s}
 .spg .nv::after{display:none}
