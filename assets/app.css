@@ -117,10 +117,8 @@ body:not(.sch-on) .tf{display:none}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}
 .card{display:flex;flex-direction:column;gap:10px}
 .card[hidden]{display:none}
-.thumb{position:relative;height:220px;border-radius:20px;border:1px solid var(--line);--tb:var(--card-t);--card-p:var(--tb);background:var(--tb);transition:--tb .3s ease;overflow:hidden;display:grid;place-items:center}
-@media (hover:hover) and (pointer:fine){body:not(.is-solo) .card:hover .thumb{--tb:var(--card-w)}}
-/* 피그마 Motion 세트(88:10451)에서 배경이 cardPrimary인 카드는 기본도 흰색(은지 2026-12-28 19:02) */
-.thumb.wh,body.is-solo .thumb{--tb:var(--card-w)}
+.thumb{position:relative;height:220px;border-radius:20px;border:1px solid var(--line);--tb:var(--card-w);--card-p:var(--tb);background:var(--tb);transition:--tb .3s ease;overflow:hidden;display:grid;place-items:center}
+/* 카드 배경은 모두 cardPrimary(은지 2026-12-28) */
 .thumb .dimL{position:absolute;left:0;right:0;bottom:0;height:85px;top:auto;background:linear-gradient(to top,var(--dim),transparent);opacity:0;pointer-events:none;z-index:2;transition:opacity .3s ease}
 @media (hover:hover) and (pointer:fine){.card:hover .dimL,.card:focus-within .dimL{opacity:.2}}
 /* 카드 메뉴(피그마 57:5744): 목록에서는 점 세 개를 누르면 SVG·JSON·공유가 펼쳐지고, 상세에서는 버튼으로 늘어놓음 */
