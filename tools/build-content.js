@@ -68,7 +68,7 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
  const crumb=(...x)=>({'@type':'BreadcrumbList',itemListElement:x.map(([name,item],n)=>({'@type':'ListItem',position:n+1,name,item}))});
  for(const a of ART){const url=SITE+'content/'+a.s+'/';
   await p.goto(at+'content/'+a.s+'/',{waitUntil:'load'});
-  const[tags,date,min,body,rel]=await html('atags','adate','amin','abody','arelL');
+  const[tit,tags,date,min,body,rel]=await html('atit','atags','adate','amin','abody','arelL');
   const[w,h]=!a.img?[]:await p.evaluate(async()=>{const v=document.getElementById('acv');await v.decode();return[v.naturalWidth,v.naturalHeight]});
   const br=a.id[0]=='b',img=a.img&&{url:SITE+a.img,w,h,alt:a.alt},ds=desc(a.sum);
   let s=page({title:a.t+' · '+NAME,og:a.t,desc:ds,url,keywords:a.tags.join(', '),img,
@@ -76,19 +76,20 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
    ld:{'@context':'https://schema.org','@graph':[{'@type':'BlogPosting',headline:a.t,description:ds,url,mainEntityOfPage:url,inLanguage:'ko-KR',datePublished:a.d,keywords:a.tags,articleSection:a.tags[0],author:br?{'@type':'Person',name:'믕디',url:'https://brunch.co.kr/@keg775'}:org,publisher:org,
     image:!a.img?SITE+'og-image.png':{'@type':'ImageObject',url:img.url,width:w,height:h,caption:a.alt,...(a.by?{creditText:a.by[0]+' / Pixabay',license:'https://pixabay.com/service/license-summary/',acquireLicensePage:a.by[1]}:a.ai?{creditText:a.ai+' (AI 생성 이미지)'}:{})}},
     crumb([NAME,SITE],['콘텐츠',SITE+'content/'],[a.t,url])]}});
-  s=sub(s,'<body>','<body class="is-art">');if(a.img)s=sub(s,'<header class="ahero">','<header class="ahero img'+(br?' br':'')+'">');
+  s=sub(s,'<body>','<body class="is-art'+(a.lt?' is-lt':'')+'">');if(a.img)s=sub(s,'<header class="ahero">','<header class="ahero img">');
   if(a.img)s=sub(s,/<img class="acv"[^>]*>/,'<img class="acv" id="acv" src="'+BASE+a.img+'" alt="'+esc(a.alt)+'" width="'+w+'" height="'+h+'" style="object-position:50% 50%">');
-  s=fill(s,'<div class="atags" id="atags"></div>',tags);s=fill(s,'<h1 id="atit"></h1>',esc(a.tb||a.t).replace('\n','<br> '));
+  s=fill(s,'<div class="atags" id="atags"></div>',tags);s=fill(s,'<h1 id="atit"></h1>',tit);
   s=sub(s,'<time id="adate"></time>','<time id="adate" datetime="'+a.d+'">'+date+'</time>');s=fill(s,'<span id="amin"></span>',min);
   s=fill(s,'<article class="abody" id="abody"></article>',body);
   if(rel){s=sub(s,'aria-labelledby="arelT" hidden>','aria-labelledby="arelT">');s=fill(s,'<ul class="citems" id="arelL"></ul>',rel)}
   write('content/'+a.s+'/index.html',slim(s,{other:BASE+'en/'})[0])}
  await p.goto(at+'content/',{waitUntil:'load'});
- const[tit,cnt,rec,items,popT,popL]=await html('ctit','ccnt','crecL','citems','cpopT','cpopL'),L=SITE+'content/';
+ const[tit,cnt,rec,items,popT,popL,pgn]=await html('ctit','ccnt','crecL','citems','cpopT','cpopL','cpgn'),L=SITE+'content/';
  let s=page({title:'디자인·IT 콘텐츠 · '+NAME,desc:'UX/UI, AI, 디자인 시스템, 채용까지 디자이너와 기획자가 알아 두면 좋은 디자인·IT 소식을 쉽게 요약하고 실무에 적용하는 방법과 함께 정리했어요.',url:L,keywords:[...new Set(ART.flatMap(a=>a.tags))].join(', '),
   ld:{'@context':'https://schema.org','@graph':[{'@type':'CollectionPage',name:'디자인·IT 콘텐츠',url:L,inLanguage:'ko-KR',primaryImageOfPage:{'@type':'ImageObject',url:SITE+'zizi-thumbnail.png',width:1200,height:1200},mainEntity:{'@type':'ItemList',numberOfItems:ART.length,itemListElement:ART.map((a,n)=>({'@type':'ListItem',position:n+1,name:a.t,url:L+a.s+'/'}))}},crumb([NAME,SITE],['콘텐츠',L])]}});
  s=sub(s,'<body>','<body class="is-cnt">');
- for(const[id,h]of[['ctit',tit],['ccnt',cnt],['crecL',rec],['citems',items],['cpopT',popT],['cpopL',popL]]){const r=new RegExp('(<(\\w+)[^>]*\\bid="'+id+'"[^>]*>)(</\\2>)'),k=s.match(r);if(!k)throw Error('no empty #'+id);s=s.replace(r,()=>k[1]+h+k[3])}
+ for(const[id,h]of[['ctit',tit],['ccnt',cnt],['crecL',rec],['citems',items],['cpopT',popT],['cpopL',popL],['cpgn',pgn]]){const r=new RegExp('(<(\\w+)[^>]*\\bid="'+id+'"[^>]*>)(</\\2>)'),k=s.match(r);if(!k)throw Error('no empty #'+id);s=s.replace(r,()=>k[1]+h+k[3])}
+ s=sub(s,'aria-label="페이지" hidden>','aria-label="페이지">');
  write('content/index.html',slim(s,{other:BASE+'en/'})[0]);
  const day=new Date(Date.now()+324e5).toISOString().slice(0,10),u=(l,d)=>'  <url><loc>'+l+'</loc><lastmod>'+(d||day)+'</lastmod></url>\n';
  /* ---------- 인터랙션 페이지와 영어 페이지 ---------- */
