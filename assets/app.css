@@ -1247,7 +1247,7 @@ body:not(.is-art) .foot{margin-top:44px;margin-bottom:72px}body.is-cnt .foot{mar
 .tf-box{padding:0 12px 0 14px;border-radius:12px}.tf.open .tf-box{border-radius:12px}
 .ac li{margin-left:-14px;padding-left:14px}
 .tf input::placeholder{font-size:13px}
-.grid{gap:28px 18px}
+.grid{gap:24px 18px}
 .thumb{height:200px}
 .cbody{padding-top:0}
 .citems{gap:20px}
@@ -1255,11 +1255,11 @@ body:not(.is-art) .foot{margin-top:44px;margin-bottom:72px}body.is-cnt .foot{mar
 .citem :is(h2,.ct){white-space:normal;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .citem .cth{width:72px;height:72px;border-radius:14px}
 /* 추천 콘텐츠 모바일: 옆으로 넘기는 카드(피그마 373:5661, 은지 2026-12-28 19:10). 180 폭, 사진 180×100, 간격 12, 화면 끝까지 이어짐 */
-.crec .citems{margin:16px -20px 0;padding:0 20px;flex-direction:row;gap:12px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 20px;scrollbar-width:none}.crec .citems::-webkit-scrollbar{display:none}
+.crec .citems{margin:16px -20px 0;padding:0 20px;flex-direction:row;gap:16px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding:0 20px;scrollbar-width:none}.crec .citems::-webkit-scrollbar{display:none}
 .crec .citems>li{flex:none;width:180px;scroll-snap-align:start}
-.crec .citem{flex-direction:column;align-items:stretch;gap:16px;--hp:0px}.crec .citem::before{display:none}
-.crec .citem .tx{flex:none}.crec .citem .ct{min-height:48px}
-.crec .citem .cth{order:-1;width:100%;height:100px}
+.crec .citem{flex-direction:column;align-items:stretch;gap:10px;--hp:0px}.crec .citem::before{display:none}
+.crec .citem .tx{flex:none;gap:6px}.crec .citem .ct{min-height:48px}
+.crec .citem .cth{order:-1;width:100%;height:110px}
 /* 모션 상세 모바일 시안(피그마 317:6908, 은지 2026-12-24 23:39): 전체 보기 줄은 탭 자리(52, 아래 선), 카드 445 r24(2026-12-28 시안), 조절은 세로로 쌓고 새로고침은 글자까지. 데모는 버튼과 조절 사이(46~270) 가운데 */
 .nav .solo-back{pointer-events:auto}
 body.is-solo .nav .solo-back{display:flex;width:auto;height:52px;margin:0;padding:14px 20px 13px;border-bottom:1px solid var(--line);box-sizing:border-box}
