@@ -1050,6 +1050,7 @@ body.is-art #art{display:block}
 .cmeta{display:flex;align-items:center;gap:10px;font-size:12px;line-height:16px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px;color:var(--tx2)}
 .cmeta i{width:1px;height:12px;background:var(--line)}
 .cmeta span{display:flex;align-items:center;gap:2px}
+.cmeta .ced{gap:4px}.ced img{display:block;width:16px;height:16px;border-radius:50%}
 .cth{flex:none;width:94px;height:94px;border-radius:18px;background:var(--g);overflow:hidden;isolation:isolate}
 .cth.s{width:44px;height:44px;border-radius:10px}
 .cempty{padding:60px 0;text-align:center;font-size:14px;color:var(--tx2)}
@@ -1254,7 +1255,7 @@ body:not(.is-art) .foot{margin-top:44px;margin-bottom:72px}body.is-cnt .foot{mar
 .thumb{height:200px}
 .cbody{padding-top:0}
 .citems{gap:20px}
-.citem .tx{gap:8px}.citem p{display:none}
+.citem .tx{gap:8px}.citem p,.cmeta :is(.ced,.ced+i){display:none}
 .citem :is(h2,.ct){white-space:normal;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .citem .cth{width:72px;height:72px;border-radius:14px}
 /* 추천 콘텐츠 모바일: 옆으로 넘기는 카드(피그마 373:5661, 은지 2026-12-28 19:10). 180 폭, 사진 180×100, 간격 12, 화면 끝까지 이어짐 */

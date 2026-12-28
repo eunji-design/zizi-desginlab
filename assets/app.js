@@ -638,7 +638,9 @@ const CNT=(()=>{const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
  document.addEventListener('load',imgEv,true);document.addEventListener('error',imgEv,true);
  const thumb=(a,sm)=>'<span class="cth'+(sm?' s':'')+(a.img?LD.has(tn(a))?' ld':'':' er')+'" style="--g:'+G[(+a.id.slice(1)-1)%3]+'">'+(a.img?'<img src="'+tn(a)+'" alt="'+esc(a.alt||'')+'" loading="lazy" decoding="async">':'')+'</span>';
  const tagL=(t,src,pre)=>'<a class="ctag" data-t="'+esc(t)+'" data-src="'+src+'" href="'+curl(null,t)+'">'+pre+esc(t)+'</a>';
- const cmeta=(a,src)=>'<div class="cmeta">'+(src=='recommend'?'':'<span>'+tagL(a.tags[0],src,'#')+'</span><i></i>')+'<span><time datetime="'+a.d+'">'+ago(a)+'</time></span><i></i><span>'+clockI+mins(a)+'분</span></div>';
+ /* 에디터(피그마 393:7514): zizi = AI 가 정리한 글, EJ = 은지가 브런치에 쓴 글. PC 의 목록·관련 콘텐츠에만 태그 앞에 보임(은지 2026-12-28 22:08) */
+ const edit=a=>{const e=a.id[0]=='b'?['ej','EJ']:['zizi','zizi'];return '<span class="ced"><img src="'+ROOT+'img/ed-'+e[0]+'.png" width="16" height="16" alt="">'+e[1]+'</span><i></i>'};
+ const cmeta=(a,src)=>'<div class="cmeta">'+(src=='list'||src=='related'?edit(a):'')+(src=='recommend'?'':'<span>'+tagL(a.tags[0],src,'#')+'</span><i></i>')+'<span><time datetime="'+a.d+'">'+ago(a)+'</time></span><i></i><span>'+clockI+mins(a)+'분</span></div>';
  const item=(a,src)=>{const h=src=='list'?['<h2>','</h2>']:['<div class="ct">','</div>'];
   return '<li><div class="citem" data-id="'+a.id+'" data-src="'+src+'"><div class="tx"><div>'+h[0]+'<a class="cl" href="'+curl(a)+'">'+ttl(a,'mbr')+'</a>'+h[1]+'<p>'+esc(a.sum)+'</p></div>'+cmeta(a,src)+'</div>'+thumb(a)+'</div></li>'};
  /* 관련 콘텐츠: 같은 태그가 하나라도 있는 글 중 조회수 많은 순(ARTTOP), 조회수가 없는 글은 그 뒤에 최신순. 최대 4개 */
