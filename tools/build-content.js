@@ -68,7 +68,7 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
  const crumb=(...x)=>({'@type':'BreadcrumbList',itemListElement:x.map(([name,item],n)=>({'@type':'ListItem',position:n+1,name,item}))});
  for(const a of ART){const url=SITE+'content/'+a.s+'/';
   await p.goto(at+'content/'+a.s+'/',{waitUntil:'load'});
-  const[tit,tags,date,min,body,rel]=await html('atit','atags','adate','amin','abody','arelL');
+  const[tit,tags,ed,date,min,body,rel]=await html('atit','atags','aed','adate','amin','abody','arelL');
   const[w,h]=!a.img?[]:await p.evaluate(async()=>{const v=document.getElementById('acv');await v.decode();return[v.naturalWidth,v.naturalHeight]});
   const br=a.id[0]=='b',img=a.img&&{url:SITE+a.img,w,h,alt:a.alt},ds=desc(a.sum),kw=[...a.tags,...(a.kw||[])];
   let s=page({title:a.t+(a.st?' - '+a.st:'')+' · '+NAME,og:a.t,desc:ds,url,keywords:kw.join(', '),img,
@@ -80,7 +80,7 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
   s=sub(s,'<body>','<body class="is-art'+(a.lt?' is-lt':'')+'">');if(a.img)s=sub(s,'<header class="ahero">','<header class="ahero img">');
   if(a.img)s=sub(s,/<img class="acv"[^>]*>/,'<img class="acv" id="acv" src="'+BASE+a.img+'" alt="'+esc(a.alt)+'" width="'+w+'" height="'+h+'" style="object-position:50% 50%">');
   s=fill(s,'<div class="atags" id="atags"></div>',tags);s=fill(s,'<h1 id="atit"></h1>',tit);
-  s=sub(s,'<time id="adate"></time>','<time id="adate" datetime="'+a.d+'">'+date+'</time>');s=fill(s,'<span id="amin"></span>',min);
+  s=sub(s,'<time id="adate"></time>','<time id="adate" datetime="'+a.d+'">'+date+'</time>');s=fill(s,'<span id="aed"></span>',ed);s=fill(s,'<span id="amin"></span>',min);
   s=fill(s,'<article class="abody" id="abody"></article>',body);
   if(rel){s=sub(s,'aria-labelledby="arelT" hidden>','aria-labelledby="arelT">');s=fill(s,'<ul class="citems" id="arelL"></ul>',rel)}
   write('content/'+a.s+'/index.html',slim(s,{other:BASE+'en/'})[0])}
