@@ -612,7 +612,7 @@ const CNT=(()=>{const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
  const link=(u,t)=>'<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>';
  /* 그림 한 줄: ![설명|캡션](주소 가로x세로 [누르면 열 주소]) */
  const fig=l=>{const m=l.match(/^!\[([^|\]]*)\|([^\]]*)\]\((\S+) (\d+)x(\d+)(?: (\S+))?\)$/);if(!m)return '';
-  const i='<img src="'+ROOT+esc(m[3])+'" alt="'+esc(m[1])+'" width="'+m[4]+'" height="'+m[5]+'" loading="lazy" decoding="async">',c=m[2]||(m[6]?'영상':'');
+  const i='<img src="'+ROOT+esc(m[3])+'" alt="'+esc(m[1])+'" width="'+m[4]+'" height="'+m[5]+'" style="aspect-ratio:'+m[4]+'/'+m[5]+'" loading="lazy" decoding="async">',c=m[2]||(m[6]?'영상':'');
   return '<figure'+(+m[5]>m[4]*1.5?' class="tall"':'')+'>'+(m[6]?link(esc(m[6]),i):i)+(c?'<figcaption>'+esc(c)+(m[6]?' ('+link(esc(m[6]),'브런치에서 영상 보기')+')':'')+'</figcaption>':'')+'</figure>'};
  /* hl: 브런치 글의 굵은 글씨는 하이라이트로 보여줌(은지 2026-12-28). 한 줄 전체가 짧은 굵은 글씨면 소제목 역할이라 굵게 둠 */
  const md=(t,hl)=>{const inl=x=>esc(hl&&!/^\*\*[^*]{1,20}\*\*$/.test(x)?x.replace(/\*\*(.+?)\*\*/g,'==$1=='):x).replace(/https?:\/\/[^\s<)]+/g,u=>link(u,u)).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/==(.+?)==/g,'<mark>$1</mark>');let h='',L=null;
@@ -632,7 +632,7 @@ const CNT=(()=>{const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
  /* 목록 사진은 가벼운 img/t/ 를 쓰고, 불러온 사진은 LD 에 적어 두어 다시 그릴 때 스켈레톤이 깜빡이지 않게 함 */
  document.documentElement.classList.add('imgsk');
  const LD=new Set(),tn=a=>ROOT+a.img.replace('img/','img/t/');
- const imgEv=e=>{const m=e.target;if(m.tagName!='IMG')return;const b=m.closest('.cth,.ahero');if(!b)return;const u=m.getAttribute('src');
+ const imgEv=e=>{const m=e.target;if(m.tagName!='IMG')return;if(m.closest('.atx')){m.classList.add('ld');return}const b=m.closest('.cth,.ahero');if(!b)return;const u=m.getAttribute('src');
   if(e.type=='load'){LD.add(u);b.classList.add('ld')}
   else if(u.includes('img/t/'))m.src=u.replace('img/t/','img/');
   else{m.style.display='none';b.classList.add(b.matches('.cth')?'er':'ld')}};

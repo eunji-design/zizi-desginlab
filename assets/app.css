@@ -1184,8 +1184,10 @@ html{word-break:keep-all;overflow-wrap:break-word}
 :root[data-mode=dark] .ahero.img{--ska:#3b4453;--skb:#495363}
 .cth.ld,.ahero.img.ld{animation:none;background:var(--ska)}.cth.er{animation:none;background:var(--g)}
 :root.imgsk .cth img,:root.imgsk .ahero.img .acv{opacity:0;transition:opacity .3s ease,transform .3s ease}:root.imgsk .cth.ld img,:root.imgsk .ahero.img.ld .acv{opacity:1}
+/* 본문 속 사진도 불러오는 동안 같은 스켈레톤(은지 2026-12-28) */
+:root.imgsk .atx figure img:not(.ld){--ska:var(--line);--skb:var(--line2);background:linear-gradient(100deg,var(--ska) 35%,var(--skb) 50%,var(--ska) 65%) 100% 0/300% 100%;animation:imgsk 1.6s linear infinite;color:transparent}
 @keyframes imgsk{from{background-position:100% 0}to{background-position:0 0}}
-@media (prefers-reduced-motion:reduce){.cth,.ahero.img{animation:none}:root.imgsk .cth img,:root.imgsk .ahero.img .acv{transition:none}}
+@media (prefers-reduced-motion:reduce){.cth,.ahero.img,:root.imgsk .atx figure img:not(.ld){animation:none}:root.imgsk .cth img,:root.imgsk .ahero.img .acv{transition:none}}
 .citem{position:relative}.cl{color:inherit;text-decoration:none}.cpop .pt{display:block}
 /* 제목 링크가 항목 전체를 덮고, 태그 링크만 그 위에 따로 눌림 */
 .cl::after{content:'';position:absolute;inset:var(--hp);z-index:1;border-radius:var(--hr)}.cl:focus-visible{outline:none}.cl:focus-visible::after{outline:2px solid var(--blue)}

@@ -55,7 +55,7 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
  const at='http://127.0.0.1:'+srv.address().port+BASE,b=await chromium.launch(),p=await b.newPage();
  await p.route(u=>!u.href.startsWith(at),r=>r.abort());
  await p.addInitScript(()=>{window.zzStatic=true}); /* 목록 날짜를 'N일 전' 대신 날짜로 */
- const html=(...ids)=>p.evaluate(x=>x.map(i=>document.getElementById(i).innerHTML.replace(/class="cth ld"/g,'class="cth"')),ids);
+ const html=(...ids)=>p.evaluate(x=>x.map(i=>document.getElementById(i).innerHTML.replace(/class="cth ld"/g,'class="cth"').replace(/(<img [^>]*?) class="ld"/g,'$1')),ids);
  const i=src.indexOf('const ART=[')+10;
  let d=0,q=false,j=i;for(;;j++){const c=src[j];if(q){if(c=='\\')j++;else if(c=='"')q=false}else if(c=='"')q=true;else if(c=='[')d++;else if(c==']'&&!--d)break}
  /* 뉴스 글 + 은지 브런치 글(BRUNCH, 태그 '회고') */
