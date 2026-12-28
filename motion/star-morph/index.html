@@ -69,7 +69,7 @@ if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&
    Add these classes to your own elements. State classes (e.g. .on, .in, .pp) are toggled by JS in the demo. */</span>
 
 <span class="sel">.stm .shape </span>{
-  <span class="k">transform</span>: scale(var(--s));
+  <span class="k">transform</span>: scale(var(--s,<span class="n">1</span>));
   <span class="k">transform-origin</span>: <span class="n">0px</span> <span class="n">0px</span>;
 }
 
