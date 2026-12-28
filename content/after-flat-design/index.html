@@ -44,11 +44,13 @@ if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&
 --bg:#fff;--line:#e6e9ef;--card-t:#fbfcfd;--card-3:#f6f8fa;--card-p:#fff;--tx1:#3b4453;--tx2:#697383;--tx-dis:#b4bcc7;
 --snack:#2f3742;--track:#e6e9ef;
 --chip-on:#2f3742;--btn:#3b4453;--btn-h:#2f3742;--btn-tx:#fbfcfd;--chip-on-h:#3b4453;--chip-on-tx:#f1f3f7;--chip:#f1f3f7;--chip-h:#e6e9ef;--chip-tx:#495363;
---line2:#f1f3f7;--tx3:#a4adbb;--blue:#0084ff;--lkh:#0561ca;--sky:#63beff;--dim:#3b4453;--mdim:rgba(59,68,83,.4);--k:1;--cur:auto}
+--line2:#f1f3f7;--tx3:#a4adbb;--blue:#0084ff;--lkh:#0561ca;--sky:#63beff;--dim:#3b4453;--card-w:#fff;--card-h:#f6f8fa;--act:#2f3742;--act-h:#3b4453;--cir:#e6e9ef;--mdim:rgba(59,68,83,.4);--k:1;--cur:auto}
 :root[data-mode=dark]{color-scheme:dark;--mdim:rgba(30,35,42,.9);
 --bg:#13171c;--line:#2f3742;--card-t:#20272f;--card-3:#20272f;--card-p:#20272f;--tx1:#f1f3f7;--tx2:#b4bcc7;--tx-dis:#495363;
---snack:#3b4453;--track:#2f3742;--line2:#242b34;--tx3:#697383;--blue:#56adff;--lkh:#2795fb;
+--snack:#3b4453;--track:#2f3742;--line2:#242b34;--tx3:#697383;--blue:#56adff;--lkh:#2795fb;--card-w:#20272f;--card-h:#262e37;--act:#3b4453;--act-h:#495363;--cir:#3b4453;
 --chip-on:#f6f8fa;--btn:#3b4453;--btn-h:#495363;--chip-on-h:#d7dce4;--chip-on-tx:#3b4453;--chip:#2f3742;--chip-h:#3b4453;--chip-tx:#d7dce4}
+/* 인터랙션 카드 바탕색. 데모 안의 --card-p 도 이 값을 따라가서, 호버로 바탕이 바뀌어도 데모 배경과 어긋나지 않음 */
+@property --tb{syntax:'<color>';inherits:true;initial-value:#fff}
 /* 호버는 마우스가 있을 때만(은지 2026-12-24 23:27). 새 :hover 스타일도 @media (hover:hover) and (pointer:fine) 안에 넣을 것. 터치 때 번쩍이는 회색 표시도 끔 */
 html{-webkit-tap-highlight-color:transparent}
 *{box-sizing:border-box;min-width:0;cursor:var(--cur)}
@@ -74,7 +76,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 
 /* ===== navigation (scrolled=false / true) ===== */
 .nav{position:sticky;top:0;z-index:20;pointer-events:none}.nav .bar{pointer-events:auto}
-.nav .bar{height:58px;background:transparent;border-bottom:1px solid var(--line2)}
+.nav .bar{height:56px;background:transparent;border-bottom:1px solid var(--line2)}
 .nav .bar .wrap{height:100%;display:flex;align-items:center;justify-content:space-between}
 .nav .shade{height:40px;margin-bottom:-40px;background:linear-gradient(rgba(0,0,0,.04),rgba(255,255,255,0));opacity:0;pointer-events:none}
 .nav.scrolled .shade{opacity:1}
@@ -83,7 +85,12 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 /* logo (type=light/dark: 32 mark + 30x16 wordmark) */
 .brand{display:flex;align-items:center;gap:12px}
 .brand .sep{width:1px;height:15px;background:var(--line);transition:background-color .3s}
-.brand .lab{font-size:15px;line-height:22px;font-weight:calc(500 + var(--fw));color:var(--tx2);letter-spacing:-.3px;white-space:nowrap;transition:color .3s}
+.brand .lab{font-size:15px;line-height:22px;font-weight:calc(500 + var(--fw));color:var(--tx2);letter-spacing:-.3px;white-space:nowrap;transition:color .3s,opacity .3s ease,transform .3s ease}
+.brand .lab.x{opacity:0;transform:translateY(-4px)}.brand .lab.e{opacity:0;transform:translateY(4px);transition:none}
+.nr{display:flex;align-items:center;gap:22px}
+.sch{position:relative;display:block;width:20px;height:20px;padding:0;border:0;background:none;color:var(--tx1);transition:color .3s}
+.sch::before{content:"";position:absolute;inset:-11px}
+.sch svg{display:block;width:20px;height:20px}
 .logo{display:flex;align-items:center;gap:2.5px;height:32px;border:0;background:none;padding:0}
 .logo svg{display:block}
 .eyes{transition:transform .12s ease-out}
@@ -120,7 +127,9 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .chip[aria-pressed=true]{background:var(--chip-on);color:var(--chip-on-tx);font-weight:calc(600 + var(--fw))}
 @media (hover:hover) and (pointer:fine){.chip[aria-pressed=true]:hover{background:var(--chip-on-h)}}
 
-.tf{position:relative;flex:0 1 360px;height:40px}
+/* 검색창은 네비의 검색 아이콘을 눌렀을 때만 보임. 검색 화면 시안이 정해지면 바꿀 것(은지 2026-12-28) */
+body:not(.sch-on) .tf{display:none}
+.tf{position:relative;flex:0 1 360px;height:40px;margin:-3px 0}
 .tf-row{cursor:text}
 .tf-box{cursor:text;position:absolute;inset:0 0 auto;border:1px solid var(--line);background:transparent;border-radius:38px;padding:0 12px 0 16px}
 .tf-row{display:flex;align-items:center;gap:10px;height:38px;margin-top:0}
@@ -149,13 +158,22 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}
 .card{display:flex;flex-direction:column;gap:10px}
 .card[hidden]{display:none}
-.thumb{position:relative;height:220px;border-radius:20px;border:1px solid var(--line);background:var(--card-p);overflow:hidden;display:grid;place-items:center}
+.thumb{position:relative;height:220px;border-radius:20px;border:1px solid var(--line);--tb:var(--card-t);--card-p:var(--tb);background:var(--tb);transition:--tb .3s ease;overflow:hidden;display:grid;place-items:center}
+@media (hover:hover) and (pointer:fine){body:not(.is-solo) .card:hover .thumb{--tb:var(--card-h)}}
+body.is-solo .thumb{--tb:var(--card-w)}
 .thumb .dimL{position:absolute;left:0;right:0;bottom:0;height:85px;top:auto;background:linear-gradient(to top,var(--dim),transparent);opacity:0;pointer-events:none;z-index:2;transition:opacity .3s ease}
-.json{position:absolute;top:11px;right:11px;z-index:3;display:flex;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s,background-color .3s ease;align-items:center;gap:2px;padding:5px 8px 5px 6px;border-radius:6px;border:0;background:var(--btn);color:var(--btn-tx);font-size:10px;line-height:14px;font-weight:calc(400 + var(--fw))}
-.json svg{width:14px;height:14px;display:block}
-.json:focus-visible{background:var(--btn-h)}@media (hover:hover) and (pointer:fine){.json:hover{background:var(--btn-h)}}
 @media (hover:hover) and (pointer:fine){.card:hover .dimL,.card:focus-within .dimL{opacity:.2}}
-@media (hover:hover) and (pointer:fine){.card:hover .json,.card:focus-within .json{opacity:1;visibility:visible}}
+/* 카드 메뉴(피그마 57:5744): 목록에서는 점 세 개를 누르면 SVG·JSON·공유가 펼쳐지고, 상세에서는 버튼으로 늘어놓음 */
+.acts{position:absolute;top:11px;right:11px;z-index:5}
+.mbtn{display:grid;place-items:center;width:26px;height:26px;padding:4px;border:0;border-radius:50%;background:transparent;color:var(--tx2);opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s,background-color .3s ease}
+.mbtn svg{display:block}
+.acts.open .mbtn,.mbtn:focus-visible{background:var(--cir)}@media (hover:hover) and (pointer:fine){.mbtn:hover{background:var(--cir)}.card:hover .mbtn,.card:focus-within .mbtn{opacity:1;visibility:visible}}
+.mnu{position:absolute;top:32px;right:0;display:flex;flex-direction:column;gap:4px;padding:6px;border:1px solid var(--line);border-radius:12px;background:#fff;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+:root[data-mode=dark] .mnu{background:#2f3742;border-color:#3b4453}
+.acts.open .mnu{opacity:1;visibility:visible;transform:none}
+.json{display:flex;align-items:center;gap:2px;padding:4px 6px;border:0;border-radius:6px;background:none;color:var(--tx1);font-size:12px;line-height:16px;font-weight:calc(400 + var(--fw));white-space:nowrap;transition:background-color .3s ease}
+.json svg{width:16px;height:16px;display:block}
+.json:focus-visible{background:var(--card-h)}@media (hover:hover) and (pointer:fine){.json:hover{background:var(--card-h)}:root[data-mode=dark] .json:hover{background:#3b4453}}
 .meta{display:flex;align-items:center;gap:12px;padding:0 8px}
 /* 테스트: 호버 시 컴포넌트명 메인 컬러 */
 .meta h3{transition:color .3s ease}
@@ -855,16 +873,17 @@ body.is-solo .card.on .snp,body.is-solo .card.on .stn{inset:auto;left:calc(50% -
 @keyframes ckFill{0%{transform:scale(.8)}45%{transform:scale(1.15)}75%{transform:scale(.97)}100%{transform:scale(1)}}
 @keyframes ckWhole{0%{transform:scale(.8)}52%{transform:scale(1.15)}78%{transform:scale(.97)}100%{transform:scale(1)}}@keyframes ckDraw{to{stroke-dashoffset:0}}
 /* 카드 호버 조절 (Figma card hover=true): 왼쪽 아래 Size·컬러 박스, 오른쪽 아래 초기화 */
-.inf{--cb:#fff;position:absolute;top:12px;left:8px;z-index:4;width:24px;height:24px;display:grid;place-items:center;color:var(--tx2);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+.inf{--cb:#fff;position:absolute;top:11px;left:11px;z-index:4;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--tx2);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s,background-color .3s ease}
+.inf svg{width:18px;height:18px}.inf:focus{background:var(--cir)}@media (hover:hover) and (pointer:fine){.inf:hover{background:var(--cir)}}
 body.is-solo .card.on .inf{opacity:1;visibility:visible}@media (hover:hover) and (pointer:fine){.card:hover .inf,.card:focus-within .inf{opacity:1;visibility:visible}}
-.inf .tip{position:absolute;left:4px;top:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--cb);color:var(--tx1);font-size:12px;line-height:16px;font-weight:calc(400 + var(--fw));letter-spacing:-.3px;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.08);opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .3s ease,transform .3s ease,visibility .3s;pointer-events:none}
+.inf .tip{position:absolute;left:0;top:32px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--cb);color:var(--tx1);font-size:12px;line-height:16px;font-weight:calc(400 + var(--fw));letter-spacing:-.3px;white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .3s ease,transform .3s ease,visibility .3s;pointer-events:none}
 .inf:focus .tip{opacity:1;visibility:visible;transform:none}@media (hover:hover) and (pointer:fine){.inf:hover .tip{opacity:1;visibility:visible;transform:none}}
-.acts{position:absolute;top:12px;right:12px;z-index:3;display:flex;gap:6px}
-.acts .json{position:static}
 /* 상세 화면(#/이름, 피그마 180:5261): 카드 클릭·공유 링크로 들어옴. SVG·JSON·공유·조절·i는 호버 없이 항상 보임 */
 .solo-back,.solo-t,.solo-c{display:none}
 body.is-solo .tools,body.is-solo .card:not(.on),body.is-solo #empty{display:none!important}
-body.is-solo .solo-back{display:inline-flex;align-items:center;gap:4px;margin:18px 0 42px;font-size:16px;line-height:24px;letter-spacing:-.3px;color:#495363;text-decoration:none;transition:color .3s ease}
+body.is-solo .solo-back{display:flex;width:fit-content;align-items:center;gap:4px;position:relative;margin:0 0 44px;padding:19px 0 18px;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:#495363;text-decoration:none;transition:color .3s ease}
+/* 전체 보기 줄 아래 선은 화면 너비 전체 */
+@media (min-width:721px){body.is-solo #imain{position:relative}body.is-solo #imain::before{content:"";position:absolute;top:61px;left:50%;width:100vw;margin-left:-50vw;height:1px;background:var(--line)}}
 :root[data-mode=dark] body.is-solo .solo-back{color:var(--tx2)}
 @media (hover:hover) and (pointer:fine){body.is-solo .solo-back:hover{color:var(--tx1)}}
 body.is-solo .solo-t{display:block;margin:0 0 14px;font-size:18px;line-height:26px;font-weight:calc(600 + var(--fw));letter-spacing:-.3px;color:var(--tx1)}
@@ -873,7 +892,7 @@ body.is-solo .card.on{cursor:auto}
 body.is-solo .card.on .thumb{height:400px;border-radius:40px}
 body.is-solo .card.on .thumb .dimL{border-radius:0 0 40px 40px}
 body.is-solo .card.on .meta{display:none}
-body.is-solo .card.on .json,body.is-solo .card.on .ctl,body.is-solo .card.on .inf{opacity:1;visibility:visible}
+body.is-solo .card.on .ctl,body.is-solo .card.on .inf{opacity:1;visibility:visible}
 body.is-solo .card.on .dimL{opacity:.2}
 .solo-back *,body:not(.is-solo) .grid .card,body:not(.is-solo) .grid .card *{cursor:pointer}
 body:not(.is-solo) .grid .card .ctl input,body:not(.is-solo) .grid .card .pop input[type=text]{cursor:text}
@@ -881,12 +900,15 @@ body.is-solo .solo-c{display:block;margin:0 0 14px;font-size:14px;line-height:20
 body.is-solo .solo-c[hidden]{display:none}
 body.is-solo .solo-t:has(+ .solo-c:not([hidden])){margin-bottom:4px}
 body.is-solo .card.on .dimL,body.is-solo .card.on .inf{display:none}
-body.is-solo .card.on .acts{top:32px;right:32px}
-body.is-solo .card.on .json{gap:2px;padding:5px 8px 5px 6px;font-size:12px;line-height:16px;font-weight:calc(400 + var(--fw))}
-body.is-solo .card.on .json svg{width:16px;height:16px}
+body.is-solo .card.on .acts{top:31px;right:31px}
+body.is-solo .mbtn{display:none}
+body.is-solo .card.on .mnu{position:static;flex-direction:row;gap:6px;padding:0;border:0;background:none;opacity:1;visibility:visible;transform:none}
+body.is-solo .card.on .json{padding:5px 8px 5px 6px;background:var(--act);color:var(--btn-tx)}
+body.is-solo .card.on .json:focus-visible{background:var(--act-h)}@media (hover:hover) and (pointer:fine){body.is-solo .card.on .json:hover{background:var(--act-h)}}
 body.is-solo .card.on .ctl{left:32px;right:32px;bottom:32px;gap:8px;--cb:#f6f8fa}
 :root[data-mode=dark] body.is-solo .card.on .ctl{--cb:#3b4453}
-body.is-solo .card.on .ctl .bx{height:36px;border-radius:10px;font-size:14px;line-height:20px}
+body.is-solo .card.on .ctl .bx{height:44px;padding:12px 14px;border-radius:10px;font-size:14px;line-height:20px}
+body.is-solo .card.on .ctl .szb{width:90px}body.is-solo .card.on .ctl .clb{width:230px}body.is-solo .card.on .ctl .rst,body.is-solo .card.on .ctl .rst svg{width:20px;height:20px}
 body.is-solo .card.on .ctl .szb input{width:30px}
 body.is-solo .card.on .ctl .sw{width:18px;height:18px}
 body.is-solo .card.on .ctl{left:50%;right:auto;transform:translateX(-50%);gap:8px}
@@ -897,19 +919,19 @@ body.is-solo .card.on .ctl .rst{margin:0 0 0 4px}
 .solo .sg{margin:-10px 0 0;font-size:14px;line-height:20px;letter-spacing:-.3px;color:var(--tx2)}
 .solo h2{margin:0;font-size:18px;line-height:26px;font-weight:calc(600 + var(--fw));letter-spacing:-.3px;color:var(--tx1)}
 .solo .sj{position:relative;border:1px solid var(--line);border-radius:32px;background:var(--card-p);overflow:hidden}
-.solo .scp{position:absolute;top:32px;right:32px;display:inline-flex;align-items:center;gap:2px;padding:5px 8px 5px 6px;border:0;border-radius:6px;background:var(--btn);color:var(--btn-tx);font:inherit;font-size:12px;line-height:16px;font-weight:calc(400 + var(--fw));cursor:pointer;transition:background-color .3s ease}
+.solo .scp{position:absolute;top:32px;right:32px;display:inline-flex;align-items:center;gap:2px;padding:5px 8px 5px 6px;border:0;border-radius:6px;background:var(--act);color:var(--btn-tx);font:inherit;font-size:12px;line-height:16px;font-weight:calc(400 + var(--fw));cursor:pointer;transition:background-color .3s ease}
 .solo .scp svg{width:16px;height:16px;display:block}
-@media (hover:hover) and (pointer:fine){.solo .scp:hover{background:var(--btn-h)}}
+@media (hover:hover) and (pointer:fine){.solo .scp:hover{background:var(--act-h)}}
 .solo pre .ln{display:block;margin:0 -32px;padding:0 32px}
 .solo pre .ln.hl{background:rgba(0,132,255,.07);box-shadow:inset 2px 0 0 #0084FF}
 :root[data-mode=dark] .solo pre .ln.hl{background:rgba(86,173,255,.1);box-shadow:inset 2px 0 0 #56ADFF}
 .solo pre .k{color:#3B4453;font-weight:calc(500 + var(--fw))}.solo pre .s{color:#00875A}.solo pre .n{color:#D9480F}.solo pre .p{color:#7048E8}.solo pre .c{color:#949EAD;font-style:italic}.solo pre .sel{color:#0072DB}.solo pre .at{color:#C2255C}
 :root[data-mode=dark] .solo pre .k{color:#F1F3F7}:root[data-mode=dark] .solo pre .s{color:#63E6BE}:root[data-mode=dark] .solo pre .n{color:#FFA94D}:root[data-mode=dark] .solo pre .p{color:#B197FC}:root[data-mode=dark] .solo pre .c{color:#697383}:root[data-mode=dark] .solo pre .sel{color:#74C0FC}:root[data-mode=dark] .solo pre .at{color:#F783AC}
 .solo pre{margin:0;padding:32px;font:300 12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:calc(300 + var(--fw));color:var(--tx1);white-space:pre-wrap;word-break:break-all}
-.ctl{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:6px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;--cb:#fff}
+.ctl{position:absolute;left:15px;right:15px;bottom:15px;z-index:3;display:flex;align-items:center;gap:6px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;--cb:#fff}
 :root[data-mode=dark] .ctl,:root[data-mode=dark] .inf{--cb:#2f3742}
 @media (hover:hover) and (pointer:fine){.card:hover .ctl,.card:focus-within .ctl{opacity:1;visibility:visible}}
-.ctl .bx{display:flex;align-items:center;gap:8px;height:32px;padding:8px;border-radius:8px;background:var(--cb);border:0;font:inherit;font-size:12px;line-height:16px;font-weight:calc(500 + var(--fw));color:var(--tx1);letter-spacing:-.3px}
+.ctl .bx{display:flex;align-items:center;gap:8px;height:36px;padding:10px;border-radius:10px;background:var(--cb);border:0;font:inherit;font-size:12px;line-height:16px;font-weight:calc(500 + var(--fw));color:var(--tx1);letter-spacing:-.3px}
 .ctl .bx .k{color:var(--tx2);white-space:nowrap}
 .ctl .szb{width:80px}
 .ctl .szb input{width:33px;border:0;outline:0;background:none;padding:0;font:inherit;color:var(--tx1);-moz-appearance:textfield;cursor:text}
@@ -917,14 +939,12 @@ body.is-solo .card.on .ctl .rst{margin:0 0 0 4px}
 .ctl .clb{width:217px;cursor:pointer;text-align:left}
 .ctl .clb .cv{display:flex;align-items:center;gap:4px;white-space:nowrap;overflow:hidden}
 .ctl .sw{width:16px;height:16px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
-.ctl .rst{transform-origin:8.625px 9px;margin-left:auto;margin-right:4px;display:grid;place-items:center;width:18px;height:18px;padding:0;border:0;background:none;color:var(--tx1)}
+.ctl .rst{transform-origin:48% 50%;margin-left:auto;margin-right:0;flex:none;display:grid;place-items:center;width:18px;height:18px;padding:0;border:0;background:none;color:var(--tx1)}
 .ctl .rst svg{display:block}
 /* 컬러 팝오버: 단색/그라데이션 */
-.pop{position:absolute;left:86px;top:40px;width:217px;padding:10px;border-radius:16px;background:var(--cb);box-shadow:0 4px 16px rgba(0,0,0,.12);display:none;flex-direction:column;gap:8px;font-size:12px;line-height:16px;font-weight:calc(500 + var(--fw));color:var(--tx1)}
+.pop{position:absolute;left:86px;top:44px;width:217px;padding:10px;border-radius:16px;background:var(--cb);box-shadow:0 4px 16px rgba(0,0,0,.12);display:none;flex-direction:column;gap:8px;font-size:12px;line-height:16px;font-weight:calc(500 + var(--fw));color:var(--tx1)}
 .ctl.open .pop{display:flex}
 .card:has(.ctl.open){position:relative;z-index:20}
-/* 공유 버튼은 상세 화면에서만 (은지 2026-12-20) */
-body:not(.is-solo) .acts .shr{display:none}
 /* Safari: 애니메이션 중인 dim(inset -1000px)이 overflow hidden + 둥근 모서리를 뚫고 화면 전체를 덮는 문제 → clip-path로 확실히 자름 */
 .thumb:has(.alt,.mdl){clip-path:inset(0 round 20px)}
 body.is-solo .card.on .thumb:has(.alt,.mdl){clip-path:inset(0 round 40px)}
@@ -978,7 +998,7 @@ body.is-solo .card.on .thumb:has(.alt,.mdl){clip-path:inset(0 round 40px)}
 .nav.scrolled::before{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
 .nav.scrolled .bar{border-bottom:0}
 .tabs .wrap{position:relative;display:flex;gap:28px;padding-top:6px}
-.tab{position:relative;display:block;padding:4px 0 8px;font-size:15px;line-height:22px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:var(--tx1);text-decoration:none}
+.tab{position:relative;display:block;padding:4px 0 10px;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:var(--tx1);text-decoration:none}
 /* 밑줄은 하나(.tul)가 옮겨 감: Tab 인터랙션과 같은 움직임(가는 쪽 끝 .24s, 뒤쪽 끝 .44s). 위치는 tabUl()이 넣음 */
 .tab.on{font-weight:calc(600 + var(--fw))}
 .tulw{position:absolute;left:0;bottom:0;width:320px;height:2px;pointer-events:none}
@@ -998,7 +1018,7 @@ body.is-art #art{display:block}
 .cdiv{flex:none;align-self:stretch;width:1px;background:var(--line);margin:0 -.5px}
 .cpop{flex:0 0 340px;position:sticky;top:min(130px,calc(100vh - var(--ph,0px) - 24px))}
 .ch2{margin:0;font-size:18px;line-height:26px;font-weight:calc(600 + var(--fw));letter-spacing:-.3px;color:var(--tx1)}
-.cbar{display:flex;align-items:center;justify-content:space-between;margin:24px 0 22px;font-size:14px;line-height:20px;letter-spacing:-.3px;color:var(--tx1)}
+.cbar{display:flex;align-items:center;justify-content:space-between;margin:24px 0 18px;font-size:14px;line-height:20px;letter-spacing:-.3px;color:var(--tx1)}
 .csort{position:relative}
 .csort>button{display:flex;align-items:center;gap:2px;border:0;background:none;padding:0;font:inherit;color:inherit}
 .csort>button svg{transition:transform .3s ease}.csort.open>button svg{transform:rotate(180deg)}
@@ -1025,10 +1045,10 @@ body.is-art #art{display:block}
 .cpop .pt{font-size:15px;line-height:22px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s ease}
 @media (hover:hover) and (pointer:fine){.cpop .pi:hover .pt{color:var(--blue)}}
 /* ===== 콘텐츠 상세 (225:3292, 스크롤 231:4119) ===== */
-body.is-art .nav:not(.scrolled) .lab{color:#FBFCFD}body.is-art .nav:not(.scrolled) .sep{background:#FBFCFD}body.is-art .nav:not(.scrolled) .mode{background:rgba(255,255,255,.4)}
+body.is-art .nav:not(.scrolled) :is(.lab,.sch){color:#FBFCFD}body.is-art .nav:not(.scrolled) .sep{background:#FBFCFD}body.is-art .nav:not(.scrolled) .mode{background:rgba(255,255,255,.4)}
 
 body.is-art .nav .shade{display:none}
-.ahero{position:relative;margin-top:-58px;height:320px;background:#0084FF;color:#FBFCFD;overflow:hidden}
+.ahero{position:relative;margin-top:-56px;height:320px;background:#0084FF;color:#FBFCFD;overflow:hidden}
 .ahero::before,.ahero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
 .ahero::before{width:2200px;height:900px;left:-140px;top:-700px;background:radial-gradient(closest-side,rgba(255,255,255,.35),rgba(255,255,255,0));filter:blur(20px);opacity:.6}
 .ahero::after{inset:auto 0 0 0;height:186px;border-radius:0;background:linear-gradient(rgba(59,68,83,0),rgba(59,68,83,.2))}
@@ -1062,7 +1082,7 @@ body.is-art .nav .shade{display:none}
 :root[data-mode=dark] :is(.atx,.abox) mark{background:rgba(0,184,104,.3)}
 .atx p strong,.atx li strong{font-weight:calc(500 + var(--fw))}
 .abody .abox.end{margin-top:52px}
-.aprog{position:fixed;left:0;right:0;top:58px;height:4px;background:var(--line);z-index:21;display:none}
+.aprog{position:fixed;left:0;right:0;top:56px;height:4px;background:var(--line);z-index:21;display:none}
 .aprog i{display:block;height:100%;width:100%;background:var(--tx1);transform-origin:0 50%;transform:scaleX(0)}
 body.is-art .nav.scrolled~.aprog{display:block}
 .aside{position:fixed;top:50%;left:calc(50% - 340px - 92px - 75px);width:75px;transform:translateY(-50%);display:flex;flex-direction:column;gap:20px;padding:18px 10px;background:var(--card-p);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.08);z-index:15;opacity:0;pointer-events:none;transition:opacity .3s ease}
@@ -1103,12 +1123,12 @@ body.is-art .nav:not(.scrolled) .logo .wm-l{display:block}
 body.is-art .abody{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(-68px -100vmax -70px)}
 body.is-art .arel{--abg:var(--card-t);background:var(--abg);box-shadow:0 0 0 100vmax var(--abg);clip-path:inset(0 -100vmax)}:root[data-mode=dark] body.is-art .arel{--abg:#070708}
 .nav .aback{display:none}
-/* 모바일 상세 시안 (350:7993): 전체 보기 줄은 헤더 안에 붙고(48, 아래 선), 제목 24/36 */
+/* 모바일 상세 시안 (350:7993): 전체 보기 줄은 헤더 안에 붙고(52), 제목 24/36 */
 @media (max-width:720px){
 /* 글 상세에서는 전체 보기 아래 선 없음 (은지 2026-12-25) */
-body.is-art .nav .aback{display:flex;align-self:flex-start;position:relative;left:0;top:0;height:48px;padding:12px 20px;box-sizing:border-box;color:var(--tx2);pointer-events:auto;transition:color .3s ease}
+body.is-art .nav .aback{display:flex;align-self:flex-start;position:relative;left:0;top:0;height:52px;padding:14px 20px;box-sizing:border-box;color:var(--tx2);pointer-events:auto;transition:color .3s ease}
 body.is-art .nav:not(.scrolled) .aback{color:#FBFCFD;text-shadow:0 0 10px rgba(59,68,83,.6),0 0 2px rgba(59,68,83,.45)}
-body.is-art .ahero{margin-top:-104px}
+body.is-art .ahero{margin-top:-108px}
 /* 좋아요·공유는 스크롤하면 바닥에서 올라오는 바 (350:8954) */
 .aacts{display:none}
 .aside{display:flex;flex-direction:row;justify-content:flex-end;top:auto;bottom:0;left:0;width:100%;box-sizing:border-box;gap:20px;padding:15px 20px calc(16px + env(safe-area-inset-bottom));background:var(--bg);border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:0 4px 16px rgba(0,0,0,.08);opacity:1;visibility:hidden;transform:translateY(100%);transition:transform .3s ease,visibility 0s .3s}
@@ -1116,11 +1136,11 @@ body.is-art .ahero{margin-top:-104px}
 .aside button{flex-direction:row;width:auto;height:22px;position:relative}.aside button::before{content:"";position:absolute;inset:-11px -10px}
 .aside #ashr2{font-size:0}
 /* 사진 높이 288 고정, 글자는 아래 여백 28 기준이라 제목이 두 줄이면 위로 올라감 (은지 2026-12-25) */
-.ahero .wrap{min-height:288px;box-sizing:border-box;padding-top:118px;padding-bottom:28px;display:flex;flex-direction:column;justify-content:flex-end}
+.ahero .wrap{min-height:288px;box-sizing:border-box;padding-top:122px;padding-bottom:28px;display:flex;flex-direction:column;justify-content:flex-end}
 .ahd{width:100%;gap:8px}.atags{height:18px}.ahd h1{margin-right:0;font-size:min(24px,6.66vw);line-height:1.5}
 .abody{margin-top:28px}body.is-art .abody{clip-path:inset(-28px -100vmax -70px)}
 .atx>:last-child{margin-bottom:20px}
-body.is-art .aprog{top:104px}
+body.is-art .aprog{top:108px}
 }
 /* 하단 안내 (250:9046) */
 /* 관련 콘텐츠 (298:3130): 목록과 같은 항목. 읽기 진행률에 들어가지 않게 본문 밖에 둠 */
@@ -1160,6 +1180,13 @@ html{word-break:keep-all;overflow-wrap:break-word}
 @media (hover:hover) and (pointer:fine){.citem:has(.ctag:hover) :is(h2,.ct),.cpop .pi:has(.ctag:hover) .pt{color:var(--tx1)}}
 .cth.s{width:46px;height:46px;border-radius:8px}
 .cpop ol{gap:22px}
+/* 추천 콘텐츠(피그마 57:5744): 전체 태그일 때만. PC는 두 칸에 제목과 사진만, 모바일은 목록과 같은 모양 */
+.crec{margin-bottom:62px}.crec[hidden]{display:none}
+.crec .citems{margin-top:24px}
+@media (min-width:721px){.crec .citems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
+.crec .citem{--hp:-10px;--hr:14px;min-height:52px}.crec .citem :is(p,.cmeta){display:none}
+.crec .ct{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.crec .cth{width:52px;height:52px;border-radius:10px}}
 .chip{font-weight:calc(400 + var(--fw))}
 .chip[aria-pressed=true]{font-weight:calc(500 + var(--fw))}
 /* 모바일: 글자 굵기 한 단계씩 올림(은지 2026-12-24). 굵기는 모두 calc(기본값 + var(--fw))로 적을 것 */
@@ -1178,8 +1205,17 @@ body.is-art .arel>h2{margin-bottom:24px;font-size:20px;line-height:30px}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:none;white-space:nowrap}
 /* 모바일 시안(피그마 317:6739, 은지 2026-12-24 23:07). 굵기는 21:39 요청(+100)을 유지. 시안의 프롬포트·방명록 탭은 아직 없는 기능이라 넣지 않음 */
-.nav .bar{height:56px}.aprog{top:56px}/* 네비와 프로그레스는 붙임. 네비 높이를 바꾸면 같이 바꿀 것 */
-.tools,.ctools{padding:12px 0 28px;gap:14px}
+/* 2026-12-28 리뉴얼 시안(57:5744): 로고 옆 문구는 PC에만, 탭 43, 칩 간격 6 */
+.brand .sep,.brand .lab{display:none}
+.tabs{height:43px}.tabs .wrap{padding-top:4px}
+.tools,.ctools{padding:12px 0 26px;gap:14px}.tf{margin:0;flex:1 1 100%}
+.chips{gap:6px}
+/* 오른쪽에 칩이 더 있으면 흐려짐. 끝까지 밀면(.end) 사라짐 */
+.chips:not(.end){-webkit-mask-image:linear-gradient(to left,transparent,#000 60px);mask-image:linear-gradient(to left,transparent,#000 60px)}
+.cbar{margin:18px 0 16px}
+.crec{margin-bottom:32px;padding-bottom:32px;position:relative}.crec::after{content:"";position:absolute;left:-20px;right:-20px;bottom:-6px;height:6px;background:var(--line2)}.crec:not([hidden])+#ctit{padding-top:6px}
+.crec .citems{margin-top:20px}
+body:not(.is-art) .foot{margin-top:44px;margin-bottom:72px}body.is-cnt .foot{margin-top:40px}body.is-solo .foot{margin-top:56px}
 .tf{height:44px}.tf-row{height:42px}
 .tf-box{padding:0 12px 0 14px;border-radius:12px}.tf.open .tf-box{border-radius:12px}
 .ac li{margin-left:-14px;padding-left:14px}
@@ -1191,24 +1227,24 @@ body.is-art .arel>h2{margin-bottom:24px;font-size:20px;line-height:30px}
 .citem .tx{gap:8px}.citem p{display:none}
 .citem :is(h2,.ct){white-space:normal;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .citem .cth{width:72px;height:72px;border-radius:14px}
-/* 모션 상세 모바일 시안(피그마 317:6908, 은지 2026-12-24 23:39): 전체 보기 줄은 탭 자리(48, 아래 선), 카드 430 r22, 조절은 세로로 쌓고 새로고침은 글자까지. 데모는 버튼과 조절 사이(46~270) 가운데 */
+/* 모션 상세 모바일 시안(피그마 317:6908, 은지 2026-12-24 23:39): 전체 보기 줄은 탭 자리(52, 아래 선), 카드 445 r24(2026-12-28 시안), 조절은 세로로 쌓고 새로고침은 글자까지. 데모는 버튼과 조절 사이(46~270) 가운데 */
 .nav .solo-back{pointer-events:auto}
-body.is-solo .nav .solo-back{display:flex;height:48px;margin:0;padding:12px 20px 11px;border-bottom:1px solid var(--line2);box-sizing:border-box}
-body.is-solo .solo-t{margin:28px 0 18px}
-body.is-solo .solo-c{margin-bottom:18px}
-body.is-solo .card.on .thumb{height:430px;padding:46px 0 160px;border-radius:22px}
-body.is-solo .card.on .thumb:has(.alt,.mdl){clip-path:inset(0 round 22px)}body.is-solo .card.on:has(.ctl.open) .thumb:has(.alt,.mdl){clip-path:none}
-body.is-solo .card.on .acts{top:19px;right:21px}
-body.is-solo .card.on .ctl{left:24px;right:24px;bottom:19px;transform:none;flex-direction:column;align-items:stretch;gap:8px}
-body.is-solo .card.on .ctl .bx{width:auto;height:44px;padding:12px 14px;border-radius:12px}
+body.is-solo .nav .solo-back{display:flex;width:auto;height:52px;margin:0;padding:14px 20px 13px;border-bottom:1px solid var(--line);box-sizing:border-box}
+body.is-solo .solo-t{margin:28px 0 16px}
+body.is-solo .solo-c{margin-bottom:16px}
+body.is-solo .card.on .thumb{height:445px;padding:46px 0 175px;border-radius:24px}
+body.is-solo .card.on .thumb:has(.alt,.mdl){clip-path:inset(0 round 24px)}body.is-solo .card.on:has(.ctl.open) .thumb:has(.alt,.mdl){clip-path:none}
+body.is-solo .card.on .acts{top:19px;right:19px}
+body.is-solo .card.on .ctl{left:19px;right:19px;bottom:19px;transform:none;flex-direction:column;align-items:stretch;gap:8px}
+body.is-solo .card.on .ctl .bx{width:auto;height:48px;padding:14px 16px;border-radius:12px}
 body.is-solo .card.on .ctl .szb input{flex:1;width:0;font-size:14px}
-body.is-solo .card.on .ctl .rst{display:flex;align-items:center;gap:4px;align-self:center;width:auto;height:36px;margin:0;padding:8px;font-size:14px;line-height:20px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px}
+body.is-solo .card.on .ctl .rst{display:flex;align-items:center;gap:4px;align-self:center;width:auto;height:36px;white-space:nowrap;margin:0;padding:8px;font-size:14px;line-height:20px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px}
 body.is-solo .card.on .ctl .rst::after{content:"새로고침"}
 body.is-solo .card.on .pop{left:0;right:0;top:auto;bottom:calc(100% + 8px);width:auto}
 body.is-solo .card.on :is(.aic,.nrm){--z:1.1}
-body.is-solo .card.on :is(.snp,.stn){top:46px}body.is-solo .card.on .mdl{inset:50px 24px 172px}body.is-solo .card.on .swv i{height:calc(240px*var(--s))}
-.solo{margin-top:36px;gap:18px}.solo .sh2{margin-top:18px}.solo .sg{margin-top:-14px}
-.solo .sj{border-radius:22px}.solo .scp{top:19px;right:21px}
+body.is-solo .card.on :is(.snp,.stn){top:46px}body.is-solo .card.on .mdl{inset:50px 24px 187px}body.is-solo .card.on .swv i{height:calc(240px*var(--s))}
+.solo{margin-top:36px;gap:16px}.solo .sh2{margin-top:20px}.solo .sg{margin-top:-12px;font-size:13px;line-height:18px}
+.solo .sj{border-radius:24px}.solo .scp{top:19px;right:21px}
 .solo pre{max-height:428px;box-sizing:border-box;padding:20px;overflow-y:auto;-webkit-overflow-scrolling:touch}.solo pre .ln{margin:0 -20px;padding:0 20px}
 .solo pre::before{content:"";float:right;width:72px;height:30px}/* 첫 줄이 복사 버튼에 가리지 않게 */
 }
@@ -1221,7 +1257,7 @@ body.is-solo .card.on :is(.snp,.stn){top:46px}body.is-solo .card.on .mdl{inset:5
 <header class="nav" id="nav">
   <div class="bar"><div class="wrap">
     <div class="brand"><button class="logo" id="logo" aria-label="zizi 메인으로"></button><i class="sep" aria-hidden="true"></i><span class="lab">Design Lab</span></div>
-    <button class="mode" id="mode" aria-label="라이트·다크 모드 전환"></button>
+    <div class="nr"><button class="mode" id="mode" aria-label="라이트·다크 모드 전환"></button><button class="sch" id="sch" aria-label="검색" aria-expanded="false"></button></div>
   </div></div>
   <div class="shade"></div>
   <nav class="tabs" aria-label="메뉴"><div class="wrap"><a class="tab" id="tabI" href="/zizi-desginlab/">인터랙션</a><a class="tab" id="tabC" href="/zizi-desginlab/content/">콘텐츠</a><i class="tulw" aria-hidden="true"><i class="tul" id="tul"></i></i></div></nav>
@@ -1246,7 +1282,7 @@ body.is-solo .card.on :is(.snp,.stn){top:46px}body.is-solo .card.on .mdl{inset:5
   <a href="#" class="solo-back" id="soloBack"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.1728 3.99408C10.4982 4.31951 10.4982 4.84715 10.1728 5.17259L6.17867 9.16667L15.8335 9.16667C16.2937 9.16667 16.6668 9.53976 16.6668 10C16.6668 10.4602 16.2937 10.8333 15.8335 10.8333L6.17867 10.8333L10.1728 14.8274C10.4982 15.1528 10.4982 15.6805 10.1728 16.0059C9.84731 16.3314 9.31968 16.3314 8.99424 16.0059L3.57757 10.5893C3.42129 10.433 3.3335 10.221 3.3335 10C3.3335 9.77899 3.42129 9.56702 3.57757 9.41074L8.99424 3.99408C9.31968 3.66864 9.84732 3.66864 10.1728 3.99408Z" fill="currentColor"/></svg>전체 보기</a>
   <h2 class="solo-t" id="soloT"></h2><p class="solo-c" id="soloI" hidden></p>
   <div class="grid" id="grid"></div>
-  <section class="solo" id="solo" hidden aria-label="JSON 스펙"><h2>JSON</h2><p class="sg">파란 배경의 motion 값만 구현에 쓰고, <br class="mbr">나머지는 참고용이에요. <br class="mbr">{ } 안의 값은 서비스에 맞게 바꿔 주세요.</p><div class="sj"><button class="scp" id="soloCopy"></button><pre id="soloJ"></pre></div><h2 class="sh2">CSS</h2><p class="sg">움직임만 담긴 코드예요. <br class="mbr">클래스 이름을 원하는 요소에 붙여서 쓰세요.</p><div class="sj"><button class="scp" id="soloCssCopy"></button><pre id="soloC"></pre></div></section>
+  <section class="solo" id="solo" hidden aria-label="JSON 스펙"><h2>JSON</h2><p class="sg">파란 배경의 motion 값만 구현에 쓰고, 나머지는 참고용이에요. <br class="mbr">{ } 안의 값은 서비스에 맞게 바꿔 주세요.</p><div class="sj"><button class="scp" id="soloCopy"></button><pre id="soloJ"></pre></div><h2 class="sh2">CSS</h2><p class="sg">움직임만 담긴 코드예요. <br class="mbr">클래스 이름을 원하는 요소에 붙여서 쓰세요.</p><div class="sj"><button class="scp" id="soloCssCopy"></button><pre id="soloC"></pre></div></section>
 </main>
 
 <main class="wrap" id="cmain" aria-label="콘텐츠">
@@ -1255,7 +1291,7 @@ body.is-solo .card.on :is(.snp,.stn){top:46px}body.is-solo .card.on .mdl{inset:5
     <div class="tf" id="ctf"><div class="tf-box"><div class="tf-row"><input id="cq" class="cqx" type="text" placeholder="검색어 입력" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cac" aria-label="콘텐츠 검색"><button class="clr" id="cqclr" aria-label="검색어 지우기"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.34483 3.40424C9.55172 3.19736 9.55172 2.86193 9.34484 2.65504C9.13795 2.44816 8.80252 2.44816 8.59563 2.65504L6 5.25068L3.40437 2.65504C3.19748 2.44816 2.86205 2.44816 2.65516 2.65504C2.44828 2.86193 2.44828 3.19736 2.65516 3.40424L5.2508 5.99988L2.65516 8.59551C2.44828 8.8024 2.44828 9.13783 2.65516 9.34471C2.86205 9.5516 3.19748 9.5516 3.40437 9.34471L6 6.74908L8.59563 9.34471C8.80252 9.5516 9.13795 9.5516 9.34484 9.34471C9.55172 9.13783 9.55172 8.8024 9.34484 8.59551L6.7492 5.99988L9.34483 3.40424Z" fill="currentColor"/></svg></button><button class="ico" id="cqbtn" aria-label="검색"></button></div><ul class="ac" id="cac" role="listbox"></ul></div></div>
   </div>
   <div class="cbody">
-    <section class="clist"><h1 class="ch2" id="ctit"></h1>
+    <section class="clist"><section class="crec" id="crec" aria-labelledby="crecT"><p class="ch2" id="crecT">추천 콘텐츠</p><ul class="citems" id="crecL"></ul></section><h1 class="ch2" id="ctit"></h1>
       <div class="cbar"><span id="ccnt"></span><div class="csort" id="csort"><button type="button" aria-haspopup="listbox" aria-expanded="false"><span>최신 순</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.56809 6.12821C3.16049 5.67826 3.47976 4.95825 4.08687 4.95825H9.91295C10.5201 4.95825 10.8393 5.67826 10.4317 6.12821L7.5187 9.3439C7.24084 9.65062 6.75898 9.65062 6.48112 9.3439L3.56809 6.12821Z" fill="currentColor"/></svg></button><ul role="listbox"><li role="option" data-v="new" aria-selected="true">최신 순</li><li role="option" data-v="pop" aria-selected="false">인기 순</li></ul></div></div>
       <ul class="citems" id="citems"></ul></section>
     <span class="cdiv" aria-hidden="true"></span>
@@ -1269,7 +1305,7 @@ body.is-solo .card.on :is(.snp,.stn){top:46px}body.is-solo .card.on .mdl{inset:5
     <div class="ahd"><div class="atags" id="atags"><a class="ctag" data-t="디자인" data-src="detail" href="/zizi-desginlab/content/?tag=%EB%94%94%EC%9E%90%EC%9D%B8">디자인</a><i></i><a class="ctag" data-t="인터랙션" data-src="detail" href="/zizi-desginlab/content/?tag=%EC%9D%B8%ED%84%B0%EB%9E%99%EC%85%98">인터랙션</a><i></i><a class="ctag" data-t="UIUX" data-src="detail" href="/zizi-desginlab/content/?tag=UIUX">UIUX</a></div><div><h1 id="atit">UI는 스타일보다 쓰는 법이<br> 바로 보이는 게 중요해요</h1><div class="amt"><time id="adate" datetime="2026-12-15">26년 12월 15일</time><i></i><span id="amin"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><path d="M7 1.16699C10.2217 1.16699 12.833 3.77834 12.833 7C12.833 10.2217 10.2217 12.833 7 12.833C3.77834 12.833 1.16699 10.2217 1.16699 7C1.16699 3.77834 3.77834 1.16699 7 1.16699ZM7 2.33301C4.42267 2.33301 2.33301 4.42267 2.33301 7C2.33301 9.57733 4.42267 11.667 7 11.667C9.57733 11.667 11.667 9.57733 11.667 7C11.667 4.42267 9.57733 2.33301 7 2.33301ZM7 3.35449C7.32217 3.35449 7.58301 3.61533 7.58301 3.9375V6.63965L9.30273 7.49902C9.59066 7.64308 9.70723 7.99321 9.56348 8.28125C9.41949 8.56923 9.06931 8.68665 8.78125 8.54297L6.73926 7.52148C6.54163 7.42267 6.41699 7.22095 6.41699 7V3.9375C6.41699 3.61533 6.67783 3.35449 7 3.35449Z" fill="currentColor"></path></svg>3분</span></div></div></div>
   </div></header>
   <article class="abody" id="abody"><div class="abox"><h2><svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true" focusable="false"><path d="M19.2549 17.6347L19.3328 17.7214C19.7001 18.1714 19.6746 18.8355 19.2549 19.2551C18.8353 19.6747 18.1713 19.7003 17.7212 19.333L17.6345 19.2551L13.9676 15.5882C13.5201 15.1407 13.5201 14.4152 13.9676 13.9678C14.4151 13.5203 15.1406 13.5203 15.588 13.9678L19.2549 17.6347Z" fill="url(#smG)"></path><path d="M2.52075 10.0833C2.52075 5.90907 5.90907 2.52075 10.0833 2.52075C10.449 2.52075 10.8098 2.54714 11.1628 2.59774L11.5102 2.65592C11.7402 2.69995 11.9665 2.75446 12.1887 2.81885L12.519 2.92269L12.6283 2.96566C13.1564 3.20739 13.4255 3.8148 13.2343 4.37646C13.043 4.93814 12.4592 5.25475 11.8933 5.12394L11.7805 5.09172L11.5514 5.0201C11.3969 4.97533 11.2396 4.93705 11.0796 4.90641L10.837 4.86613C10.5913 4.83094 10.3398 4.81242 10.0833 4.81242C7.17472 4.81242 4.81242 7.17472 4.81242 10.0833C4.81242 12.9918 7.17472 15.3541 10.0833 15.3541C12.2977 15.3541 14.1989 13.9841 14.9781 12.041C15.2136 11.4539 15.8805 11.1685 16.4677 11.4036C17.0551 11.6392 17.3406 12.3068 17.1051 12.8941C15.9897 15.6755 13.2667 17.6458 10.0833 17.6458C5.90907 17.6458 2.52075 14.2574 2.52075 10.0833Z" fill="url(#smG)"></path><path d="M14.5548 3.23876C14.7507 2.70947 15.4993 2.70947 15.6952 3.23876L16.4511 5.28155C16.5126 5.44796 16.6438 5.57916 16.8102 5.64073L18.853 6.39663C19.3823 6.59249 19.3823 7.34111 18.853 7.53696L16.8102 8.29286C16.6438 8.35444 16.5126 8.48564 16.4511 8.65204L15.6952 10.6948C15.4993 11.2241 14.7507 11.2241 14.5548 10.6948L13.7989 8.65204C13.7374 8.48564 13.6062 8.35444 13.4398 8.29286L11.397 7.53696C10.8677 7.34111 10.8677 6.59249 11.397 6.39663L13.4398 5.64073C13.6062 5.57916 13.7374 5.44796 13.7989 5.28155L14.5548 3.23876Z" fill="#0084FF"></path><defs><linearGradient id="smG" x1="11.0555" y1="2.52075" x2="11.0555" y2="19.5904" gradientUnits="userSpaceOnUse"><stop offset=".303" stop-color="#359EFF"></stop><stop offset="1" stop-color="#B8DDFF"></stop></linearGradient></defs></svg>콘텐츠 요약</h2><div>스큐어모피즘에서 플랫, 머티리얼, 뉴모피즘을 지나 애플의 리퀴드 글래스까지 UI 스타일은 계속 바뀌어 왔어요. 그런데 두 글은 공통으로 "어떤 스타일이냐"보다 "사용자가 무엇을 할 수 있는지 알아보게 하느냐"가 더 중요하다고 말해요. AI 입력창 시대에 그 질문이 다시 떠오르고 있어요.</div></div><section class="asec"><h2>UI 스타일은 사라지지 않고<br class="mbr"> 맥락에 맞게 바뀌어 왔어요</h2><div class="atx"><p>Smashing Magazine(웹 디자이너·개발자를 위한 실무 매체)에 Webskitters의 Soumyo Chaki가 UI 스타일의 흐름을 정리했어요.</p><ul><li><strong>스큐어모피즘(약 1980~2010)</strong>: 실제 사물을 닮은 질감. 복잡하고 무겁다는 비판을 받았어요.</li><li><strong>플랫(2011, 마이크로소프트 Metro)</strong>: 장식을 걷어 낸 단순함.</li><li><strong>머티리얼(2014, 구글)</strong>: 그림자와 모션으로 깊이를 다시 들였어요.</li><li><strong>뉴모피즘(2019)</strong>: 부드러운 입체감이었지만 대비가 낮아 접근성 비판을 받았어요.</li><li><strong>글래스모피즘 → 리퀴드 글래스(2025)</strong>: 애플이 iOS 26과 함께 내놨고, 가독성 불만으로 투명도를 줄이고 2026년엔 투명도 조절 슬라이더를 더했어요.</li></ul><p>필자의 결론은 <mark>사라지는 스타일은 없고, 맥락에 맞는 스타일이 있을 뿐</mark>이라는 거예요. 2019년 피자헛 앱의 "기울여서 토핑 추가"처럼 멋있지만 헷갈리는 인터랙션은 실패 사례로 들어요.</p></div><p class="asrc">출처 : <a href="https://www.smashingmagazine.com/2026/12/moving-beyond-flat-design-interactive-experiences/" target="_blank" rel="noopener">The Secret Of Tomorrow: Moving Beyond Flat Design To Interactive Experiences (Smashing Magazine)</a></p></section><div class="hr"></div><section class="asec"><h2>AI 입력창은 무엇을 할 수 있는지<br class="mbr"> 사용자가 알기 어려워요</h2><div class="atx"><p>UX Collective에 데이터 기반 UX 책을 쓴 Kai Wong은 "발견 가능성" 문제를 꺼내요. 기능이 있어도 사용자가 모르면 없는 것과 같다는 문제예요.</p><ul><li>제이콥 닐슨이 소개한 예로, 약 2,000개 명령이 있는 오토캐드 사용자에게 몇 가지 일을 할 수 있는지 물었더니 평균 367개라고 답했어요. <mark>제품의 80% 이상이 사용자 머릿속에 없었던 셈</mark>이에요.</li><li>지금도 비슷해요. AI 기능을 넣은 회사의 51%가 고객 4분의 1도 그 기능을 쓰지 않는다고 답했어요.</li></ul><p>필자는 <mark>빈 프롬프트 창이 새로운 명령줄</mark>이 됐다고 말해요. 무엇을 할 수 있는지, 어떻게 말해야 하는지를 사용자가 상상해야 하기 때문이에요.</p></div><p class="asrc">출처 : <a href="https://uxdesign.cc/how-a-40-year-old-design-solution-can-help-a-new-ai-problem-c15fd3f0965f" target="_blank" rel="noopener">How a 40-year-old design solution can help a new AI problem (UX Collective)</a></p></section><div class="hr"></div><section class="asec"><h2>좋은 UI는 누를 수 있는 것과<br class="mbr"> 할 수 있는 일을 바로 보여 줘요</h2><div class="atx"><p>두 글을 이으면 다음 디자인의 방향이 보여요. Chaki가 제안한 원칙과 Wong의 문제의식이 같은 곳을 가리켜요.</p><ol><li><strong>눌리는 것은 눌리게 보여야 해요</strong>: 그림자만이 아니라 모양, 라벨, 상태로 알려요.</li><li><strong>할 수 있는 일을 보여 줘요</strong>: 빈 입력창 대신 예시 프롬프트, 추천 칩, 최근 사용 기능을 함께 둬요.</li><li><strong>모션은 피드백으로 써요</strong>: 장식이 아니라 무엇이 바뀌었는지 알려 주는 용도로 쓰고, "동작 줄이기" 설정은 존중해요.</li><li><strong>처음부터 접근성을 챙겨요</strong>: 대비와 가독성은 스타일보다 먼저예요.</li></ol></div><p class="asrc">출처 : <a href="https://www.smashingmagazine.com/2026/12/moving-beyond-flat-design-interactive-experiences/" target="_blank" rel="noopener">The Secret Of Tomorrow: Moving Beyond Flat Design To Interactive Experiences (Smashing Magazine)</a>, <a href="https://uxdesign.cc/how-a-40-year-old-design-solution-can-help-a-new-ai-problem-c15fd3f0965f" target="_blank" rel="noopener">How a 40-year-old design solution can help a new AI problem (UX Collective)</a></p></section><div class="hr"></div><section class="asec"><h2>내 서비스에 적용해 보기</h2><div class="atx"><ol><li>AI 입력창이 있다면 <mark>바로 눌러 볼 수 있는 예시 3개</mark>를 붙여 보세요.</li><li>화면에서 "눌리는지 헷갈리는" 요소를 하나 찾아 라벨이나 상태를 더해 보세요.</li><li>애니메이션마다 "무엇을 알려 주는지" 한 줄로 설명할 수 있는지 확인해 보세요.</li></ol></div></section><div class="hr"></div><section class="asec"><h2>요약하자면</h2><div class="atx"><p>다음 디자인은 새로운 스타일보다, 사용자가 무엇을 할 수 있는지 한눈에 알아보게 하는 데 있어요.</p></div></section><div class="hr"></div><div class="anote"><p>이 콘텐츠는 원문을 바탕으로 AI가 요약·재구성한 글로, 원문과 다르거나 일부 내용이 빠졌을 수 있어요. 정확한 내용은 원문을 확인해 주세요.</p><p>이미지는 AI 생성 이미지를 기반으로 활용해요.</p></div></article>
-  <section class="arel" id="arel" aria-labelledby="arelT"><h2 id="arelT">관련 콘텐츠</h2><ul class="citems" id="arelL"><li><div class="citem" data-id="a11" data-src="related"><div class="tx"><div><div class="ct"><a class="cl" href="/zizi-desginlab/content/paperless-bank-form-design/">토스뱅크는 종이 서류를<br class="mbr"> 사람이 옮겨 적지 않게 바꿨어요</a></div><p>종이를 스캔해서 파일로 바꿔도, 사람이 읽고 옮겨 적는다면 일은 그대로예요. 토스뱅크는 받고, 나누고, 옮겨 적는 일을 시스템에 맡기고 사람은 마지막 확인만 하도록 업무 흐름을 다시 짰어요. 이번 달 공개된 연재라, 자동화할 일과 사람에게 남길 일을 나눌 때 바로 참고하기 좋아요.</p></div><div class="cmeta"><span><a class="ctag" data-t="기획" data-src="related" href="/zizi-desginlab/content/?tag=%EA%B8%B0%ED%9A%8D">#기획</a></span><i></i><span><time datetime="2026-12-23">26. 12. 23.</time></span><i></i><span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><path d="M7 1.16699C10.2217 1.16699 12.833 3.77834 12.833 7C12.833 10.2217 10.2217 12.833 7 12.833C3.77834 12.833 1.16699 10.2217 1.16699 7C1.16699 3.77834 3.77834 1.16699 7 1.16699ZM7 2.33301C4.42267 2.33301 2.33301 4.42267 2.33301 7C2.33301 9.57733 4.42267 11.667 7 11.667C9.57733 11.667 11.667 9.57733 11.667 7C11.667 4.42267 9.57733 2.33301 7 2.33301ZM7 3.35449C7.32217 3.35449 7.58301 3.61533 7.58301 3.9375V6.63965L9.30273 7.49902C9.59066 7.64308 9.70723 7.99321 9.56348 8.28125C9.41949 8.56923 9.06931 8.68665 8.78125 8.54297L6.73926 7.52148C6.54163 7.42267 6.41699 7.22095 6.41699 7V3.9375C6.41699 3.61533 6.67783 3.35449 7 3.35449Z" fill="currentColor"></path></svg>4분</span></div></div><span class="cth ld" style="--g:linear-gradient(135deg,#F4F3FF,#CEBBFF)"><img src="/zizi-desginlab/img/t/a11.jpg" alt="흰 원탁에 노트북을 두고 노트에 필기하는 여성" loading="lazy" decoding="async"></span></div></li><li><div class="citem" data-id="a01" data-src="related"><div class="tx"><div><div class="ct"><a class="cl" href="/zizi-desginlab/content/ai-agent-approval/">SAP 디자인 책임자는 AI 승인<br class="mbr"> 버튼만으로는 부족하다고 말해요</a></div><p>올해 AI 에이전트가 메일을 보내고 결제하고 파일을 지우게 되면서, "이대로 진행할까요?"라고 묻는 승인 화면이 크게 늘었어요. 그런데 사람들은 이 요청을 대부분 읽지도 않고 눌러요. 그래서 감독은 버튼 하나가 아니라, 시작 전 합의와 중요한 순간의 멈춤으로 설계해야 해요.</p></div><div class="cmeta"><span><a class="ctag" data-t="AI" data-src="related" href="/zizi-desginlab/content/?tag=AI">#AI</a></span><i></i><span><time datetime="2026-12-21">26. 12. 21.</time></span><i></i><span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><path d="M7 1.16699C10.2217 1.16699 12.833 3.77834 12.833 7C12.833 10.2217 10.2217 12.833 7 12.833C3.77834 12.833 1.16699 10.2217 1.16699 7C1.16699 3.77834 3.77834 1.16699 7 1.16699ZM7 2.33301C4.42267 2.33301 2.33301 4.42267 2.33301 7C2.33301 9.57733 4.42267 11.667 7 11.667C9.57733 11.667 11.667 9.57733 11.667 7C11.667 4.42267 9.57733 2.33301 7 2.33301ZM7 3.35449C7.32217 3.35449 7.58301 3.61533 7.58301 3.9375V6.63965L9.30273 7.49902C9.59066 7.64308 9.70723 7.99321 9.56348 8.28125C9.41949 8.56923 9.06931 8.68665 8.78125 8.54297L6.73926 7.52148C6.54163 7.42267 6.41699 7.22095 6.41699 7V3.9375C6.41699 3.61533 6.67783 3.35449 7 3.35449Z" fill="currentColor"></path></svg>4분</span></div></div><span class="cth ld" style="--g:linear-gradient(135deg,#E7F2FE,#B8DDFF)"><img src="/zizi-desginlab/img/t/a01.jpg" alt="노트북 앞에서 턱을 괴고 고민하는 여성" loading="lazy" decoding="async"></span></div></li><li><div class="citem" data-id="a04" data-src="related"><div class="tx"><div><div class="ct"><a class="cl" href="/zizi-desginlab/content/hiring-designers-ai-era/">토스는 포트폴리오 대신<br class="mbr"> 과제 하나로 디자이너를 뽑았어요</a></div><p>AI로 누구나 그럴듯한 화면을 만들 수 있게 되면서, 포트폴리오만으로 디자이너의 실력을 보기 어려워졌어요. 토스는 경력과 포트폴리오를 보지 않고 과제 하나로 디자이너를 뽑았고, 해외 리서치 회사 NN/g도 AI 결과물을 판단하는 능력을 채용 조건에 넣었어요.</p></div><div class="cmeta"><span><a class="ctag" data-t="채용" data-src="related" href="/zizi-desginlab/content/?tag=%EC%B1%84%EC%9A%A9">#채용</a></span><i></i><span><time datetime="2026-12-18">26. 12. 18.</time></span><i></i><span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><path d="M7 1.16699C10.2217 1.16699 12.833 3.77834 12.833 7C12.833 10.2217 10.2217 12.833 7 12.833C3.77834 12.833 1.16699 10.2217 1.16699 7C1.16699 3.77834 3.77834 1.16699 7 1.16699ZM7 2.33301C4.42267 2.33301 2.33301 4.42267 2.33301 7C2.33301 9.57733 4.42267 11.667 7 11.667C9.57733 11.667 11.667 9.57733 11.667 7C11.667 4.42267 9.57733 2.33301 7 2.33301ZM7 3.35449C7.32217 3.35449 7.58301 3.61533 7.58301 3.9375V6.63965L9.30273 7.49902C9.59066 7.64308 9.70723 7.99321 9.56348 8.28125C9.41949 8.56923 9.06931 8.68665 8.78125 8.54297L6.73926 7.52148C6.54163 7.42267 6.41699 7.22095 6.41699 7V3.9375C6.41699 3.61533 6.67783 3.35449 7 3.35449Z" fill="currentColor"></path></svg>3분</span></div></div><span class="cth ld" style="--g:linear-gradient(135deg,#E7F2FE,#B8DDFF)"><img src="/zizi-desginlab/img/t/a04.jpg" alt="면접관에게 서류를 건네받으며 웃는 여성" loading="lazy" decoding="async"></span></div></li><li><div class="citem" data-id="a12" data-src="related"><div class="tx"><div><div class="ct"><a class="cl" href="/zizi-desginlab/content/fix-small-ui-friction/">두 개발자는 새 기능보다<br class="mbr"> 화면의 작은 불편부터 고쳤어요</a></div><p>AI로 화면을 빨리 만들 수 있게 됐지만, 필요해서 넣은 기능이 막상 써 보면 불편할 때가 있어요. 요즘IT에 글을 쓴 두 개발자는 일정표, 달력, 로딩 화면처럼 작은 부분을 고쳐 사용자가 계산하고, 버튼을 찾고, 밀린 화면을 다시 따라가는 수고를 줄였어요. 고치기 전과 후가 뚜렷해서 내 화면을 점검할 때 바로 참고하기 좋아요.</p></div><div class="cmeta"><span><a class="ctag" data-t="UIUX" data-src="related" href="/zizi-desginlab/content/?tag=UIUX">#UIUX</a></span><i></i><span><time datetime="2026-12-24">26. 12. 24.</time></span><i></i><span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><path d="M7 1.16699C10.2217 1.16699 12.833 3.77834 12.833 7C12.833 10.2217 10.2217 12.833 7 12.833C3.77834 12.833 1.16699 10.2217 1.16699 7C1.16699 3.77834 3.77834 1.16699 7 1.16699ZM7 2.33301C4.42267 2.33301 2.33301 4.42267 2.33301 7C2.33301 9.57733 4.42267 11.667 7 11.667C9.57733 11.667 11.667 9.57733 11.667 7C11.667 4.42267 9.57733 2.33301 7 2.33301ZM7 3.35449C7.32217 3.35449 7.58301 3.61533 7.58301 3.9375V6.63965L9.30273 7.49902C9.59066 7.64308 9.70723 7.99321 9.56348 8.28125C9.41949 8.56923 9.06931 8.68665 8.78125 8.54297L6.73926 7.52148C6.54163 7.42267 6.41699 7.22095 6.41699 7V3.9375C6.41699 3.61533 6.67783 3.35449 7 3.35449Z" fill="currentColor"></path></svg>5분</span></div></div><span class="cth" style="--g:linear-gradient(135deg,#ECF8F2,#A9E5CF)"><img src="/zizi-desginlab/img/t/a12.jpg" alt="책상 위에 화면 설계도와 돋보기, 펜, 헤드폰을 올린 노트북이 놓인 모습" loading="lazy" decoding="async"></span></div></li></ul></section>
+  <section class="arel" id="arel" aria-labelledby="arelT"><h2 id="arelT">관련 콘텐츠</h2><ul class="citems" id="arelL"><li><div class="citem" data-id="a11" data-src="related"><div class="tx"><div><div class="ct"><a class="cl" href="/zizi-desginlab/content/paperless-bank-form-design/">토스뱅크는 종이 서류를<br class="mbr"> 사람이 옮겨 적지 않게 바꿨어요</a></div><p>종이를 스캔해서 파일로 바꿔도, 사람이 읽고 옮겨 적는다면 일은 그대로예요. 토스뱅크는 받고, 나누고, 옮겨 적는 일을 시스템에 맡기고 사람은 마지막 확인만 하도록 업무 흐름을 다시 짰어요. 이번 달 공개된 연재라, 자동화할 일과 사람에게 남길 일을 나눌 때 바로 참고하기 좋아요.</p></div><div class="cmeta"><span><a class="ctag" data-t="기획" data-src="related" href="/zizi-desginlab/content/?tag=%EA%B8%B0%ED%9A%8D">#기획</a></span><i></i><span><time datetime="2026-12-23">26. 12. 23.</time></span><i></i><span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><path d="M7 1.16699C10.2217 1.16699 12.833 3.77834 12.833 7C12.833 10.2217 10.2217 12.833 7 12.833C3.77834 12.833 1.16699 10.2217 1.16699 7C1.16699 3.77834 3.77834 1.16699 7 1.16699ZM7 2.33301C4.42267 2.33301 2.33301 4.42267 2.33301 7C2.33301 9.57733 4.42267 11.667 7 11.667C9.57733 11.667 11.667 9.57733 11.667 7C11.667 4.42267 9.57733 2.33301 7 2.33301ZM7 3.35449C7.32217 3.35449 7.58301 3.61533 7.58301 3.9375V6.63965L9.30273 7.49902C9.59066 7.64308 9.70723 7.99321 9.56348 8.28125C9.41949 8.56923 9.06931 8.68665 8.78125 8.54297L6.73926 7.52148C6.54163 7.42267 6.41699 7.22095 6.41699 7V3.9375C6.41699 3.61533 6.67783 3.35449 7 3.35449Z" fill="currentColor"></path></svg>4분</span></div></div><span class="cth" style="--g:linear-gradient(135deg,#F4F3FF,#CEBBFF)"><img src="/zizi-desginlab/img/t/a11.jpg" alt="흰 원탁에 노트북을 두고 노트에 필기하는 여성" loading="lazy" decoding="async"></span></div></li><li><div class="citem" data-id="a01" data-src="related"><div class="tx"><div><div class="ct"><a class="cl" href="/zizi-desginlab/content/ai-agent-approval/">SAP 디자인 책임자는 AI 승인<br class="mbr"> 버튼만으로는 부족하다고 말해요</a></div><p>올해 AI 에이전트가 메일을 보내고 결제하고 파일을 지우게 되면서, "이대로 진행할까요?"라고 묻는 승인 화면이 크게 늘었어요. 그런데 사람들은 이 요청을 대부분 읽지도 않고 눌러요. 그래서 감독은 버튼 하나가 아니라, 시작 전 합의와 중요한 순간의 멈춤으로 설계해야 해요.</p></div><div class="cmeta"><span><a class="ctag" data-t="AI" data-src="related" href="/zizi-desginlab/content/?tag=AI">#AI</a></span><i></i><span><time datetime="2026-12-21">26. 12. 21.</time></span><i></i><span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><path d="M7 1.16699C10.2217 1.16699 12.833 3.77834 12.833 7C12.833 10.2217 10.2217 12.833 7 12.833C3.77834 12.833 1.16699 10.2217 1.16699 7C1.16699 3.77834 3.77834 1.16699 7 1.16699ZM7 2.33301C4.42267 2.33301 2.33301 4.42267 2.33301 7C2.33301 9.57733 4.42267 11.667 7 11.667C9.57733 11.667 11.667 9.57733 11.667 7C11.667 4.42267 9.57733 2.33301 7 2.33301ZM7 3.35449C7.32217 3.35449 7.58301 3.61533 7.58301 3.9375V6.63965L9.30273 7.49902C9.59066 7.64308 9.70723 7.99321 9.56348 8.28125C9.41949 8.56923 9.06931 8.68665 8.78125 8.54297L6.73926 7.52148C6.54163 7.42267 6.41699 7.22095 6.41699 7V3.9375C6.41699 3.61533 6.67783 3.35449 7 3.35449Z" fill="currentColor"></path></svg>4분</span></div></div><span class="cth" style="--g:linear-gradient(135deg,#E7F2FE,#B8DDFF)"><img src="/zizi-desginlab/img/t/a01.jpg" alt="노트북 앞에서 턱을 괴고 고민하는 여성" loading="lazy" decoding="async"></span></div></li><li><div class="citem" data-id="a04" data-src="related"><div class="tx"><div><div class="ct"><a class="cl" href="/zizi-desginlab/content/hiring-designers-ai-era/">토스는 포트폴리오 대신<br class="mbr"> 과제 하나로 디자이너를 뽑았어요</a></div><p>AI로 누구나 그럴듯한 화면을 만들 수 있게 되면서, 포트폴리오만으로 디자이너의 실력을 보기 어려워졌어요. 토스는 경력과 포트폴리오를 보지 않고 과제 하나로 디자이너를 뽑았고, 해외 리서치 회사 NN/g도 AI 결과물을 판단하는 능력을 채용 조건에 넣었어요.</p></div><div class="cmeta"><span><a class="ctag" data-t="채용" data-src="related" href="/zizi-desginlab/content/?tag=%EC%B1%84%EC%9A%A9">#채용</a></span><i></i><span><time datetime="2026-12-18">26. 12. 18.</time></span><i></i><span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><path d="M7 1.16699C10.2217 1.16699 12.833 3.77834 12.833 7C12.833 10.2217 10.2217 12.833 7 12.833C3.77834 12.833 1.16699 10.2217 1.16699 7C1.16699 3.77834 3.77834 1.16699 7 1.16699ZM7 2.33301C4.42267 2.33301 2.33301 4.42267 2.33301 7C2.33301 9.57733 4.42267 11.667 7 11.667C9.57733 11.667 11.667 9.57733 11.667 7C11.667 4.42267 9.57733 2.33301 7 2.33301ZM7 3.35449C7.32217 3.35449 7.58301 3.61533 7.58301 3.9375V6.63965L9.30273 7.49902C9.59066 7.64308 9.70723 7.99321 9.56348 8.28125C9.41949 8.56923 9.06931 8.68665 8.78125 8.54297L6.73926 7.52148C6.54163 7.42267 6.41699 7.22095 6.41699 7V3.9375C6.41699 3.61533 6.67783 3.35449 7 3.35449Z" fill="currentColor"></path></svg>3분</span></div></div><span class="cth" style="--g:linear-gradient(135deg,#E7F2FE,#B8DDFF)"><img src="/zizi-desginlab/img/t/a04.jpg" alt="면접관에게 서류를 건네받으며 웃는 여성" loading="lazy" decoding="async"></span></div></li><li><div class="citem" data-id="a12" data-src="related"><div class="tx"><div><div class="ct"><a class="cl" href="/zizi-desginlab/content/fix-small-ui-friction/">두 개발자는 새 기능보다<br class="mbr"> 화면의 작은 불편부터 고쳤어요</a></div><p>AI로 화면을 빨리 만들 수 있게 됐지만, 필요해서 넣은 기능이 막상 써 보면 불편할 때가 있어요. 요즘IT에 글을 쓴 두 개발자는 일정표, 달력, 로딩 화면처럼 작은 부분을 고쳐 사용자가 계산하고, 버튼을 찾고, 밀린 화면을 다시 따라가는 수고를 줄였어요. 고치기 전과 후가 뚜렷해서 내 화면을 점검할 때 바로 참고하기 좋아요.</p></div><div class="cmeta"><span><a class="ctag" data-t="UIUX" data-src="related" href="/zizi-desginlab/content/?tag=UIUX">#UIUX</a></span><i></i><span><time datetime="2026-12-24">26. 12. 24.</time></span><i></i><span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" focusable="false"><path d="M7 1.16699C10.2217 1.16699 12.833 3.77834 12.833 7C12.833 10.2217 10.2217 12.833 7 12.833C3.77834 12.833 1.16699 10.2217 1.16699 7C1.16699 3.77834 3.77834 1.16699 7 1.16699ZM7 2.33301C4.42267 2.33301 2.33301 4.42267 2.33301 7C2.33301 9.57733 4.42267 11.667 7 11.667C9.57733 11.667 11.667 9.57733 11.667 7C11.667 4.42267 9.57733 2.33301 7 2.33301ZM7 3.35449C7.32217 3.35449 7.58301 3.61533 7.58301 3.9375V6.63965L9.30273 7.49902C9.59066 7.64308 9.70723 7.99321 9.56348 8.28125C9.41949 8.56923 9.06931 8.68665 8.78125 8.54297L6.73926 7.52148C6.54163 7.42267 6.41699 7.22095 6.41699 7V3.9375C6.41699 3.61533 6.67783 3.35449 7 3.35449Z" fill="currentColor"></path></svg>5분</span></div></div><span class="cth" style="--g:linear-gradient(135deg,#ECF8F2,#A9E5CF)"><img src="/zizi-desginlab/img/t/a12.jpg" alt="책상 위에 화면 설계도와 돋보기, 펜, 헤드폰을 올린 노트북이 놓인 모습" loading="lazy" decoding="async"></span></div></li></ul></section>
   <div class="aside" id="aside"><button type="button" class="lk" id="alk2" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path class="ho" d="M6.67444 2.91667C6.68151 2.91664 6.68858 2.91663 6.69566 2.91663C8.00901 2.91663 9.17065 3.48606 10.0379 4.29937C10.8753 3.49964 11.9891 2.91663 13.3045 2.91663C16.1214 2.91663 18.3334 5.252 18.3334 8.04422C18.3334 9.19408 17.9612 10.2609 17.3284 11.1204C16.1152 12.7806 14.4384 14.617 11.2394 16.7063C10.4697 17.209 9.46528 17.209 8.69562 16.7063L8.68459 16.6991L8.67378 16.6915C8.6343 16.664 8.59454 16.6361 8.55453 16.6079C5.48438 14.57 3.85496 12.7397 2.67168 11.1203C2.0389 10.2608 1.66675 9.19404 1.66675 8.04422C1.66675 5.26575 3.85697 2.93964 6.65408 2.9168V2.91663C6.66088 2.91663 6.66766 2.91664 6.67444 2.91667ZM6.67417 4.59662C4.8939 4.6086 3.38369 6.10823 3.38369 8.04422C3.38369 8.83666 3.63961 9.56132 4.06556 10.1395L4.06755 10.1422L4.06754 10.1422C4.26434 10.4115 4.47479 10.6879 4.70489 10.9713L4.71338 10.9651C5.73057 12.2921 7.81099 14.0125 9.53816 15.2308C9.59484 15.2684 9.65205 15.306 9.70981 15.3438C9.89247 15.4335 10.1133 15.4219 10.2862 15.3091C13.3052 13.3373 14.8341 11.6457 15.9326 10.1422L15.9346 10.1395C16.3605 9.56132 16.6165 8.83666 16.6165 8.04422C16.6165 6.10044 15.0941 4.59654 13.3045 4.59654C12.335 4.59654 11.4474 5.14418 10.7939 5.99687C10.4049 6.50431 9.63573 6.48266 9.26625 5.98484C8.94703 5.55473 7.99859 4.60614 6.67417 4.59662Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/><path class="hf" d="M10.0379 4.29937C10.8753 3.49964 11.9891 2.91663 13.3045 2.91663C16.1214 2.91663 18.3334 5.252 18.3334 8.04422C18.3334 9.19408 17.9612 10.2609 17.3284 11.1204C16.1152 12.7806 14.4384 14.617 11.2394 16.7063C10.4697 17.209 9.46528 17.209 8.69562 16.7063C5.48438 14.57 3.85496 12.7397 2.67168 11.1203C2.0389 10.2608 1.66675 9.19404 1.66675 8.04422C1.66675 5.26575 3.85697 2.93964 6.69566 2.91663C8.00901 2.91663 9.17065 3.48606 10.0379 4.29937Z" fill="#FF3B3B"/></svg><span id="alkN2">0</span></button><button type="button" id="ashr2"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M14.0693 1.66663C12.4091 1.66663 11.0633 3.03569 11.0633 4.7245C11.0633 5.06408 11.1178 5.39073 11.2182 5.69592L7.34524 7.97055C7.01958 7.59652 6.61526 7.31783 6.17318 7.14564C5.83691 7.01334 5.47139 6.94079 5.08922 6.94079C3.42906 6.94079 2.08325 8.30986 2.08325 9.99866C2.08325 11.4821 3.12158 12.7188 4.49924 12.9977C5.19274 13.141 5.9385 13.0372 6.59954 12.6489C6.76378 12.5525 6.91569 12.4426 7.0547 12.3215L11.1224 14.7105C10.9941 15.4037 11.0996 16.1451 11.4735 16.8039C12.3036 18.2664 14.142 18.7675 15.5797 17.9231C17.0175 17.0787 17.5101 15.2086 16.68 13.746C15.8499 12.2835 14.0115 11.7824 12.5738 12.6268C12.2847 12.7966 12.0338 13.0078 11.8242 13.2488L7.94702 10.9717C8.10847 10.4806 8.14755 9.94951 8.0506 9.43017L12.1117 7.04506C12.6376 7.50464 13.3216 7.78237 14.0693 7.78237C15.7295 7.78237 17.0753 6.4133 17.0753 4.7245C17.0753 3.03569 15.7295 1.66663 14.0693 1.66663ZM12.6882 4.7245C12.6882 3.94854 13.3066 3.31952 14.0693 3.31952C14.8321 3.31952 15.4504 3.94854 15.4504 4.7245C15.4504 5.50046 14.8321 6.12948 14.0693 6.12948C13.3066 6.12948 12.6882 5.50046 12.6882 4.7245ZM5.52987 8.66671C5.16905 8.54559 4.76095 8.57557 4.406 8.78404C3.7454 9.17202 3.51907 10.0313 3.90045 10.7032C4.09804 11.0514 4.41999 11.281 4.77628 11.3674C4.87683 11.3911 4.98159 11.4036 5.08922 11.4036C5.85197 11.4036 6.47033 10.7746 6.47033 9.99866C6.47033 9.37945 6.07656 8.8538 5.52987 8.66671ZM15.2729 14.5725C14.8915 13.9005 14.0468 13.6702 13.3862 14.0582C12.7256 14.4462 12.4993 15.3055 12.8806 15.9774C13.262 16.6494 14.1067 16.8796 14.7673 16.4917C15.4279 16.1037 15.6542 15.2444 15.2729 14.5725Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/></svg>공유</button></div>
 </div>
 
@@ -1335,6 +1371,7 @@ $('logo').innerHTML=A.mark+'<span class="wm-d">'+A.word('#3D3D3D')+'</span><span
 $('logo').addEventListener('click',()=>{if(REAL)location.href=ROOT;else{location.hash='';location.reload()}});
 $('footLogo').innerHTML=A.mark;
 $('snackIco').innerHTML=A.check;
+$('sch').innerHTML=A.search('currentColor');
 $('qbtn').innerHTML=pair(A.search,'#3B4453','#F1F3F7');
 
 /* logo 캐릭터 눈: 마우스를 따라 최대 1.8px 이동 */
@@ -1594,8 +1631,14 @@ const applyCfg=i=>{const c=CFG[i],el=demoEl(i),w=grid.querySelector('.ctl[data-i
  w.querySelectorAll('.pop .op').forEach(x=>{if(document.activeElement!==x)x.value=opv(c[x.dataset.o+'o'])});
  CK(c).forEach(k=>w.querySelectorAll('.pop [data-k='+k+']').forEach(x=>{if(document.activeElement!==x)x.value=x.type=='color'?c[k].toLowerCase():c[k]}))};
 
-grid.innerHTML=D.map((d,i)=>'<article class="card" data-i="'+i+'" data-c="'+d.c+'" aria-labelledby="t'+i+'" aria-describedby="a'+i+'"><div class="thumb"><p class="sr" id="a'+i+'">'+(ALT[d.n]||'')+'</p>'+d.html+'<div class="dimL"></div>'+(d.info?'<div class="inf" tabindex="0" role="note" aria-label="조건: '+d.info+'"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.6666 6.99996C11.6666 4.42263 9.57729 2.33329 6.99996 2.33329C4.42263 2.33329 2.33329 4.42263 2.33329 6.99996C2.33329 9.57729 4.42263 11.6666 6.99996 11.6666C9.57729 11.6666 11.6666 9.57729 11.6666 6.99996ZM6.99996 1.16663C10.2216 1.16663 12.8333 3.7783 12.8333 6.99996C12.8333 10.2216 10.2216 12.8333 6.99996 12.8333C3.7783 12.8333 1.16663 10.2216 1.16663 6.99996C1.16663 3.7783 3.7783 1.16663 6.99996 1.16663Z"/><path d="M7.00399 5.31148C6.64111 5.31148 6.34204 5.0164 6.34204 4.65352C6.34204 4.29065 6.64111 4.00354 7.00399 4.00354C7.35889 4.00354 7.65796 4.29065 7.65796 4.65352C7.65796 5.0164 7.35889 5.31148 7.00399 5.31148ZM6.43376 10.2083V5.98539H7.56226V10.2083H6.43376Z"/></svg><span class="tip">'+d.info+'</span></div>':'')+'<div class="acts">'+(SVG[d.n]?'<button class="json svgc" data-i="'+i+'" aria-label="'+d.label+' SVG 복사 (피그마 붙여넣기)">'+A.copy+'SVG</button>':'')+'<button class="json" data-i="'+i+'" aria-label="'+d.label+' JSON 복사">'+A.copy+'JSON</button><button class="json shr" data-i="'+i+'" aria-label="'+d.label+' 공유 링크 복사">'+A.share+'공유</button></div>'+ctlHTML(d,i)+'</div><div class="meta"><h3 id="t'+i+'">'+d.label+'</h3><div class="views">'+pair(A.eye,'#A4ADBB','#697383')+'<span class="v">'+numK(V[i])+'</span></div></div></article>').join('')+'<p class="empty" id="empty" hidden>찾는 인터랙션이 없어요</p>';
+grid.innerHTML=D.map((d,i)=>'<article class="card" data-i="'+i+'" data-c="'+d.c+'" aria-labelledby="t'+i+'" aria-describedby="a'+i+'"><div class="thumb"><p class="sr" id="a'+i+'">'+(ALT[d.n]||'')+'</p>'+d.html+'<div class="dimL"></div>'+(d.info?'<div class="inf" tabindex="0" role="note" aria-label="조건: '+d.info+'"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M11.6666 6.99996C11.6666 4.42263 9.57729 2.33329 6.99996 2.33329C4.42263 2.33329 2.33329 4.42263 2.33329 6.99996C2.33329 9.57729 4.42263 11.6666 6.99996 11.6666C9.57729 11.6666 11.6666 9.57729 11.6666 6.99996ZM6.99996 1.16663C10.2216 1.16663 12.8333 3.7783 12.8333 6.99996C12.8333 10.2216 10.2216 12.8333 6.99996 12.8333C3.7783 12.8333 1.16663 10.2216 1.16663 6.99996C1.16663 3.7783 3.7783 1.16663 6.99996 1.16663Z"/><path d="M7.00399 5.31148C6.64111 5.31148 6.34204 5.0164 6.34204 4.65352C6.34204 4.29065 6.64111 4.00354 7.00399 4.00354C7.35889 4.00354 7.65796 4.29065 7.65796 4.65352C7.65796 5.0164 7.35889 5.31148 7.00399 5.31148ZM6.43376 10.2083V5.98539H7.56226V10.2083H6.43376Z"/></svg><span class="tip">'+d.info+'</span></div>':'')+'<div class="acts"><button type="button" class="mbtn" aria-haspopup="true" aria-expanded="false" aria-label="'+d.label+' 메뉴"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><circle cx="9" cy="4.25" r="1.25"/><circle cx="9" cy="9" r="1.25"/><circle cx="9" cy="13.75" r="1.25"/></svg></button><div class="mnu">'+(SVG[d.n]?'<button class="json svgc" data-i="'+i+'" aria-label="'+d.label+' SVG 복사 (피그마 붙여넣기)">'+A.copy+'SVG</button>':'')+'<button class="json" data-i="'+i+'" aria-label="'+d.label+' JSON 복사">'+A.copy+'JSON</button><button class="json shr" data-i="'+i+'" aria-label="'+d.label+' 공유 링크 복사">'+A.share+'공유</button></div></div>'+ctlHTML(d,i)+'</div><div class="meta"><h3 id="t'+i+'">'+d.label+'</h3><div class="views">'+pair(A.eye,'#A4ADBB','#697383')+'<span class="v">'+numK(V[i])+'</span></div></div></article>').join('')+'<p class="empty" id="empty" hidden>찾는 인터랙션이 없어요</p>';
 grid.querySelectorAll('.card').forEach(c=>c.addEventListener('mouseenter',()=>{const i=c.dataset.i;V[i]=(V[i]||0)+1;c.querySelector('.v').textContent=numK(V[i]);saveV()}));
+
+/* 카드 메뉴: 점 세 개로 열고 닫음. 항목을 누르거나 카드 밖으로 나가거나 Esc면 닫힘 */
+{const shut=k=>grid.querySelectorAll('.acts.open').forEach(a=>{if(a==k)return;a.classList.remove('open');a.firstElementChild.setAttribute('aria-expanded','false')});
+ document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('.mbtn'),a=m&&m.parentElement;shut(a);if(a)m.setAttribute('aria-expanded',a.classList.toggle('open'))},true);
+ grid.querySelectorAll('.card').forEach(c=>c.addEventListener('mouseleave',()=>shut()));
+ document.addEventListener('keydown',e=>{if(e.key!='Escape')return;const a=grid.querySelector('.acts.open');if(a){shut();a.firstElementChild.focus()}})}
 
 /* JSON 복사 + TopSnackbar */
 const snack=$('snack');let st;
@@ -1753,6 +1796,8 @@ const CNT=(()=>{const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
  const list=()=>{let L=ART.filter(match);L.sort(sort=='pop'?(x,y)=>score(y)-score(x)||y.d.localeCompare(x.d):(x,y)=>y.d.localeCompare(x.d));
   $('ctit').textContent=(tag=='전체'?'':tag+' ')+'디자인 ∙ IT 콘텐츠';$('ccnt').textContent='총 '+numK(L.length)+'건';
   $('citems').innerHTML=L.length?L.map(a=>item(a,'list')).join(''):'<li class="cempty">'+(q?'\u2018'+esc(q)+'\u2019에 맞는 콘텐츠가 없어요':'아직 이 태그의 콘텐츠가 없어요')+'</li>';
+  /* 추천 콘텐츠: 많이 본 글(ARTTOP) 앞 4개. 태그를 고르거나 검색하면 숨김 */
+  $('crec').hidden=tag!='전체'||!!q;$('crecL').innerHTML=ARTTOP.map(artOf).filter(Boolean).slice(0,4).map(a=>item(a,'recommend')).join('');
   const P=ART.filter(a=>tag=='전체'||a.tags.includes(tag)).sort((x,y)=>score(y)-score(x)||y.d.localeCompare(x.d)).slice(0,10);
   $('cpopT').textContent=(tag=='전체'?'':tag+' ')+'인기 콘텐츠';
   $('cpopL').innerHTML=P.map(a=>'<li><div class="pi" data-id="'+a.id+'"><div class="px"><a class="cl pt" href="'+curl(a)+'">'+esc(a.t)+'</a>'+cmeta(a,'popular')+'</div>'+thumb(a,1)+'</div></li>').join('');
@@ -1810,7 +1855,7 @@ const CNT=(()=>{const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
   if(a){if(B.contains('is-cnt'))listY=scrollY;B.remove('is-cnt');B.add('is-art');art(a)}
   else{const wasArt=B.contains('is-art');B.remove('is-art');aside.classList.remove('on');B.add('is-cnt');document.title='디자인·IT 콘텐츠 · zizi Design Lab';{const t=ctagOf();if(REAL||t)setTag(t||'전체')}list();scrollTo(0,wasArt?listY:0)}
   onS();return true};
- return{route,cur:()=>cur,ctx:()=>({filter:tag,sort})}})();
+ return{route,clear:()=>{if(q||cq.value)runQ('')},cur:()=>cur,ctx:()=>({filter:tag,sort})}})();
 /* 상세 화면: 주소가 #/이름이면 그 카드만 크게 + JSON. 카드 클릭·공유 링크로 들어옴 */
 const solo=$('solo');let soloY=0;
 const route=()=>{if(CNT.route())return;const m=location.hash.match(/^#\/(\w+)/),i=m?D.findIndex(d=>d.n==(m[1]=='EdgeGlow'?'InnerGlow':m[1])):-1;const cards=grid.querySelectorAll('.card');cards.forEach(c=>c.classList.remove('on'));
@@ -2076,10 +2121,10 @@ grid.querySelectorAll('.aic').forEach(w=>{let tm,tp;const K=()=>+getComputedStyl
 Object.keys(CFG).forEach(applyCfg);
 
 /* chip 필터 + 검색 */
-const cats=['All',...new Set(D.map(d=>d.c))];
-const chips=$('chips');let cat='All',term='';
-chips.innerHTML=cats.map(c=>'<button class="chip" aria-pressed="'+(c=='All')+'" data-c="'+c+'">'+c+'</button>').join('');
-const render=()=>{let n=0;grid.querySelectorAll('.card').forEach(c=>{const d=D[c.dataset.i];const ok=(cat=='All'||d.c==cat)&&(!term||d.key.includes(norm(term)));c.hidden=!ok;if(ok)n++});$('empty').hidden=n>0};
+const cats=['전체',...new Set(D.map(d=>d.c))];
+const chips=$('chips');let cat='전체',term='';
+chips.innerHTML=cats.map(c=>'<button class="chip" aria-pressed="'+(c=='전체')+'" data-c="'+c+'">'+c+'</button>').join('');
+const render=()=>{let n=0;grid.querySelectorAll('.card').forEach(c=>{const d=D[c.dataset.i];const ok=(cat=='전체'||d.c==cat)&&(!term||d.key.includes(norm(term)));c.hidden=!ok;if(ok)n++});$('empty').hidden=n>0};
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x==b));chipTo(b);render()});
 
 /* textFiled: unSeleted / filled / typing / autocomplete=true */
@@ -2105,6 +2150,23 @@ $('qbtn').addEventListener('click',()=>run(q.value));
 tf.querySelector('.tf-box').addEventListener('mousedown',e=>{if(e.target.closest('button,li,input'))return;e.preventDefault();q.focus()});
 $('qclr').addEventListener('mousedown',e=>e.preventDefault());
 $('qclr').addEventListener('click',()=>{q.value='';term='';render();suggest();q.focus()});
+
+/* 네비 검색 아이콘: 목록이면 검색창을 열고 닫고, 상세·글에서는 목록으로 가서 염. 닫으면 검색도 풀림 */
+{const b=$('sch'),B=document.body.classList,is=()=>B.contains('is-cnt'),
+ set=on=>{B.toggle('sch-on',on);b.setAttribute('aria-expanded',on);if(on)return;
+  if(q.value||term){q.value='';term='';tf.classList.remove('has');render()}close();CNT.clear()},
+ open=()=>{set(true);scrollTo(0,0);(is()?$('cq'):q).focus({preventScroll:true})};
+ b.addEventListener('click',()=>{
+  if(B.contains('is-solo')){$('soloBack').click();open();return}
+  if(B.contains('is-art')){$('aback').click();if(B.contains('is-art'))addEventListener('hashchange',()=>setTimeout(open),{once:true});else open();return}
+  if(B.contains('sch-on')&&scrollY<60)set(false);else open()});
+ [q,$('cq')].forEach(x=>x.addEventListener('keydown',e=>{if(e.key=='Escape'&&!x.value){set(false);b.focus()}}))}
+/* 모바일 칩 줄: 끝까지 밀었으면 오른쪽 흐림을 뺌 */
+[$('chips'),$('cchips')].forEach(c=>{const f=()=>c.classList.toggle('end',c.scrollLeft+c.clientWidth>=c.scrollWidth-4);c.addEventListener('scroll',f,{passive:true});if(window.ResizeObserver)new ResizeObserver(f).observe(c);f()});
+/* 로고 옆 문구: 세 문구가 돌아가며 바뀜(PC). 움직임 줄이기 설정이면 Design Lab 그대로 */
+{const l=document.querySelector('.brand .lab'),T=['반복은 줄이고','사용자 문제에 집중하기 위한','Design Lab'];let i=2;
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden||!l.offsetWidth)return;l.classList.add('x');
+  setTimeout(()=>{l.textContent=T[i=(i+1)%3];l.classList.remove('x');l.classList.add('e');void l.offsetWidth;l.classList.remove('e')},300)},2800)}
 
 /* ---------- 데모 동작 ---------- */
 /* zizi Logo Animation: 등장(바운스+회전) 6초 루프, 중간에 눈 깜박, 눈은 커서 따라감, 살짝 자석처럼 끌려옴, 클릭하면 바로 재생 */
@@ -2198,7 +2260,7 @@ grid.querySelectorAll('.tg').forEach(tg=>{let man=false;const flip=()=>tg.setAtt
   /* 콘텐츠 태그 클릭 */
   const tc=t.closest&&t.closest('#cchips .chip');if(tc)send('ziziWeb_content_tag_click',{tag:tc.dataset.t,source:'chip'});
   const tl=t.closest&&t.closest('.ctag');if(tl){send('ziziWeb_content_tag_click',{tag:tl.dataset.t,source:tl.dataset.src});return}
-  /* 콘텐츠 클릭: source 로 목록(list)과 인기 콘텐츠(popular) 구분 */
+  /* 콘텐츠 클릭: source 로 목록(list), 추천(recommend), 인기 콘텐츠(popular) 구분 */
   const cl=t.closest&&t.closest('.citem,.cpop .pi');
   if(cl){const a=artOf(cl.dataset.id);if(a)send('ziziWeb_content_click',{...cntP(a),source:cl.dataset.src||'popular',...(cl.dataset.src=='related'&&CNT.cur()?{from_content_id:CNT.cur().id}:{}),position:[...cl.closest('ul,ol').children].indexOf(cl.closest('li'))+1,...CNT.ctx()})}},true);
  /* 인기 콘텐츠 노출: 클릭률의 분모. 목록에 들어와 박스가 보일 때마다 한 번 */
