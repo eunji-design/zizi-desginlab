@@ -976,8 +976,6 @@ body.is-cnt #imain,body.is-art #imain{display:none}
 body.is-cnt #cmain{display:block}
 body.is-art #art{display:block}
 .ctools{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0 20px;flex-wrap:wrap}
-.tab[hidden],body.is-retro :is(#cchips,.csort){display:none}
-body.is-retro:not(.sch-on) .ctools{padding:0;height:12px}
 .cbody{display:flex;gap:60px;align-items:flex-start;padding-top:16px}
 .clist{flex:1 1 656px}
 .cdiv{flex:none;align-self:stretch;width:1px;background:var(--line);margin:0 -.5px}
@@ -1040,7 +1038,8 @@ body.is-art .nav .shade{display:none}
 .atx>:last-child{margin-bottom:24px}
 .atx strong{font-weight:calc(600 + var(--fw))}
 .asrc{margin:0;font-size:12px;line-height:16px;font-weight:calc(300 + var(--fw));color:var(--tx3)}
-.asec figure{margin:0 0 20px}.asec figure img,.acov img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--line2)}
+.atx a{color:inherit;text-decoration:underline;text-underline-position:from-font;overflow-wrap:anywhere}@media (hover:hover) and (pointer:fine){.atx a:hover{color:var(--lkh)}}
+.asec figure{margin:0 0 20px}.asec .atx figure{margin:8px 0 20px}.asec .atx figure img{aspect-ratio:auto;object-fit:contain}.atx figure.tall img{width:min(100%,320px);margin:0 auto}.atx figcaption{margin-top:8px;font-size:13px;line-height:18px;text-align:center;color:var(--tx3)}.asec figure img,.acov img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--line2)}
 .acov{margin:0 0 32px}
 .cth img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
 .atx mark,.abox mark{background:rgba(0,184,104,.2);color:inherit;font-weight:calc(400 + var(--fw));border-radius:2px;padding:0 1px}
@@ -1070,6 +1069,8 @@ body.is-art .nav:not(.scrolled) .logo .wm-l{display:block}
 .ahero.img .wv{display:none}
 .ahero.img::after{inset:0;height:auto;opacity:.4;background:linear-gradient(rgba(59,68,83,0),#3B4453);backdrop-filter:blur(50px);-webkit-backdrop-filter:blur(50px)}
 .ahero.img::before{display:none}
+/* 브런치 글 사진은 글자가 많은 화면 캡처라 제목이 읽히도록 더 흐리고 진하게 */
+.ahero.img.br::after{opacity:.8}
 .ahd{top:144px;gap:12px}
 .ahd h1{font-size:30px;line-height:40px;font-weight:calc(700 + var(--fw));letter-spacing:-.4px}
 .atags{gap:8px}.atags i{opacity:.4}
