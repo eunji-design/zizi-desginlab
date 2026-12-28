@@ -163,6 +163,8 @@ a.m{color:inherit}.foot a.m{color:#697383;text-decoration-color:transparent}
 .meta h3 a{color:inherit;text-decoration:none}
 
 /* ===== TopSnackbar ===== */
+/* 공유 아이콘(피그마 373:6108): 안드로이드는 점 세 개를 이은 모양, 그 밖(iOS·PC)은 위쪽 화살표 */
+.s-a,.aos .s-i{display:none}.aos .s-a{display:inline}
 .snack{position:fixed;left:50%;top:140px;z-index:50;display:flex;align-items:center;gap:10px;padding:12px 16px 12px 14px;border-radius:32px;background:var(--snack);color:#fff;font-size:15px;line-height:22px;font-weight:calc(500 + var(--fw));box-shadow:0 4px 12.5px rgba(0,0,0,.25);transform:translate(-50%,-8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .snack.on{opacity:1;transform:translate(-50%,0)}
 .snack svg{width:24px;height:24px;display:block}
@@ -1148,10 +1150,10 @@ body.is-art .nav:not(.scrolled,.fd) .aback{color:#FBFCFD;text-shadow:0 0 10px rg
 body.is-art .ahero{margin-top:-108px}
 /* 좋아요·공유는 스크롤하면 바닥에서 올라오는 바 (350:8954) */
 .aacts{display:none}
-.aside{display:flex;flex-direction:row;justify-content:flex-end;top:auto;bottom:0;left:0;width:100%;box-sizing:border-box;gap:20px;padding:15px 20px calc(16px + env(safe-area-inset-bottom));background:var(--bg);border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:0 4px 16px rgba(0,0,0,.08);opacity:1;visibility:hidden;transform:translateY(100%);transition:transform .3s ease,visibility 0s .3s}
+.aside{display:flex;flex-direction:row;justify-content:flex-end;top:auto;bottom:0;left:0;width:100%;box-sizing:border-box;gap:20px;padding:11px 20px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:0 4px 16px rgba(0,0,0,.08);opacity:1;visibility:hidden;transform:translateY(100%);transition:transform .3s ease,visibility 0s .3s}
 .aside.on{visibility:visible;transform:none;transition:transform .3s ease}
 .aside button{flex-direction:row;width:auto;height:22px;position:relative}.aside button::before{content:"";position:absolute;inset:-11px -10px}
-.aside #ashr2{font-size:0}
+.aside #ashr2{font-size:0;gap:0}
 /* 사진 높이 296(시안 356에서 상태바 60 제외), 글자는 아래 여백 32 기준이라 제목이 두 줄이면 위로 올라감 (은지 2026-12-28) */
 .ahero .wrap{min-height:296px;box-sizing:border-box;padding-top:122px;padding-bottom:32px;display:flex;flex-direction:column;justify-content:flex-end}
 .ahd{width:100%;gap:8px}.atags{height:18px}.ahd h1{margin-right:0;font-size:min(24px,6.66vw);line-height:1.5}
