@@ -36,9 +36,10 @@ const ENHTML=[['aria-label="zizi 메인으로"','aria-label="zizi home"'],['aria
  ['움직임만 담긴 코드예요. <br class="mbr">클래스 이름을 원하는 요소에 붙여서 쓰세요.','Motion only. Add the class names to your own elements.'],
  ['반복은 줄이고, <br class="mbr">사용자 문제 해결에 집중하기 위한 디자인 실험실','Less repetition, <br class="mbr">more focus on solving user problems'],
  ['aria-label="이메일 주소 복사"','aria-label="Copy email address"'],['@gmail.com</button></div>','@gmail.com</button><i aria-hidden="true"></i><a class="m" id="lang" href="./" hreflang="ko" lang="ko">한국어</a></div>'],['<span>복사 완료</span>','<span>Copied</span>']];
-/* 공용 파일을 쓰는 가벼운 페이지 */
+/* 공용 파일을 쓰는 가벼운 페이지. 주소 뒤에 내용으로 만든 버전을 붙여, 배포 직후 새 화면에 저장된 옛 CSS·JS 가 섞이지 않게 함 */
+const ver=t=>require('crypto').createHash('sha256').update(t).digest('hex').slice(0,8);
 const slim=(s,o)=>{const css=src.match(/<style>\n?([\s\S]*?)<\/style>/),js=src.match(/<script>\n(\{[\s\S]*?)<\/script>\n<\/body>/);
- s=sub(s,css[0],'<link rel="stylesheet" href="'+BASE+'assets/app.css">');s=sub(s,js[0],'<script src="'+BASE+'assets/app.js"></script>\n</body>');
+ s=sub(s,css[0],'<link rel="stylesheet" href="'+BASE+'assets/app.css?v='+ver(css[1])+'">');s=sub(s,js[0],'<script src="'+BASE+'assets/app.js?v='+ver(js[1])+'"></script>\n</body>');
  for(const[f,r]of ICONS)s=sub(s,r,'href="'+BASE+'assets/'+f+'"');
  if(o.en){s=sub(s,'<html lang="ko">','<html lang="en">');s=meta(s,'og:locale','en_US');s=meta(s,'og:image:alt','zizi logo character with the word zizi');s=sub(s,/<meta name="claude:search"[^>]*>\n/,'');for(const[a,b]of ENHTML)s=sub(s,a,b);s=sub(s,'id="tabI" href="'+BASE+'"','id="tabI" href="'+BASE+'en/"')}
  s=sub(s,'<a href="./" class="solo-back"','<a href="'+BASE+(o.en?'en/':'')+'" class="solo-back"');if(o.en)s=sub(s,'id="lang" href="./"','id="lang" href="'+o.other+'"');
