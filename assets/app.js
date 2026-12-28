@@ -618,7 +618,7 @@ const CNT=(()=>{const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
   if(L)h+='</'+L+'>';return h};
  /* 출처: "제목" 또는 ["제목","원문 URL"] */
  const srcL=x=>Array.isArray(x)?'<a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>':esc(x);
- let tag='전체',sort='new',q='',pg=1;const PER=9;
+ let tag='전체',sort='new',q='',pg=1;const PER=10;
  /* 칩이 한 줄 스크롤일 때(모바일) 고른 칩이 가운데 보이도록 */
  const cchips=$('cchips');cchips.innerHTML=['전체'].concat(CTAG_ON).map(t=>'<button class="chip'+(t=='전체'?' on':'')+'" data-t="'+esc(t)+'" aria-pressed="'+(t=='전체')+'">'+esc(t)+'</button>').join('');
  $('cqbtn').innerHTML=$('qbtn').innerHTML;

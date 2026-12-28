@@ -1211,7 +1211,7 @@ html{word-break:keep-all;overflow-wrap:break-word}
 .pgn a:focus-visible{outline:2px solid var(--blue)}
 @media (hover:hover) and (pointer:fine){.pgn a[href]:hover{background:var(--line2)}}
 /* 정적 목록에는 검색 엔진이 읽도록 모든 글이 들어 있음. 스크립트가 켜져 있으면 첫 쪽만 보이고, 꺼져 있으면 모두 보이므로 페이지 넘버를 숨김 */
-@media (scripting:enabled){#citems>li:nth-child(n+10){display:none}}@media (scripting:none){.pgn{display:none}}
+@media (scripting:enabled){#citems>li:nth-child(n+11){display:none}}@media (scripting:none){.pgn{display:none}}
 .chip{font-weight:calc(400 + var(--fw))}
 .chip[aria-pressed=true]{font-weight:calc(500 + var(--fw))}
 /* 모바일: 글자 굵기 한 단계씩 올림(은지 2026-12-24). 굵기는 모두 calc(기본값 + var(--fw))로 적을 것 */

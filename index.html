@@ -1248,7 +1248,7 @@ html{word-break:keep-all;overflow-wrap:break-word}
 .pgn a:focus-visible{outline:2px solid var(--blue)}
 @media (hover:hover) and (pointer:fine){.pgn a[href]:hover{background:var(--line2)}}
 /* 정적 목록에는 검색 엔진이 읽도록 모든 글이 들어 있음. 스크립트가 켜져 있으면 첫 쪽만 보이고, 꺼져 있으면 모두 보이므로 페이지 넘버를 숨김 */
-@media (scripting:enabled){#citems>li:nth-child(n+10){display:none}}@media (scripting:none){.pgn{display:none}}
+@media (scripting:enabled){#citems>li:nth-child(n+11){display:none}}@media (scripting:none){.pgn{display:none}}
 .chip{font-weight:calc(400 + var(--fw))}
 .chip[aria-pressed=true]{font-weight:calc(500 + var(--fw))}
 /* 모바일: 글자 굵기 한 단계씩 올림(은지 2026-12-24). 굵기는 모두 calc(기본값 + var(--fw))로 적을 것 */
@@ -2003,7 +2003,7 @@ const CNT=(()=>{const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
   if(L)h+='</'+L+'>';return h};
  /* 출처: "제목" 또는 ["제목","원문 URL"] */
  const srcL=x=>Array.isArray(x)?'<a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+esc(x[0])+'</a>':esc(x);
- let tag='전체',sort='new',q='',pg=1;const PER=9;
+ let tag='전체',sort='new',q='',pg=1;const PER=10;
  /* 칩이 한 줄 스크롤일 때(모바일) 고른 칩이 가운데 보이도록 */
  const cchips=$('cchips');cchips.innerHTML=['전체'].concat(CTAG_ON).map(t=>'<button class="chip'+(t=='전체'?' on':'')+'" data-t="'+esc(t)+'" aria-pressed="'+(t=='전체')+'">'+esc(t)+'</button>').join('');
  $('cqbtn').innerHTML=$('qbtn').innerHTML;
