@@ -1153,10 +1153,10 @@ html{word-break:keep-all;overflow-wrap:break-word}
 /* 추천 콘텐츠(피그마 57:5744): 전체 태그일 때만. PC는 두 칸에 제목과 사진만, 모바일은 목록과 같은 모양 */
 .crec{margin-bottom:62px}.crec[hidden]{display:none}
 .crec .citems{margin-top:24px}
-@media (min-width:721px){.crec .citems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 48px}
-.crec .citem{--hp:-10px;--hr:14px;min-height:52px}.crec .citem :is(p,.cmeta){display:none}
+@media (min-width:721px){.crec .citems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}
+.crec .citem{--hp:-10px;--hr:14px;min-height:72px}.crec .citem p{display:none}.crec .citem .tx{gap:8px}
 .crec .ct{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.crec .cth{order:-1;width:52px;height:52px;border-radius:10px}.crec .mbr{display:inline}}
+.crec .cth{order:-1;width:72px;height:72px;border-radius:14px}.crec .mbr{display:inline}}
 /* 페이지 넘버(피그마 366:3670, 363:11282): 한 쪽에 9개(359:5828) */
 .pgn{display:flex;align-items:center;gap:8px;margin-top:52px}.pgn[hidden]{display:none}
 .pgn ol{display:flex;align-items:center;gap:4px;margin:0;padding:0;list-style:none}
