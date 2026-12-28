@@ -2449,7 +2449,7 @@ $('qclr').addEventListener('click',()=>{q.value='';term='';render();suggest();q.
 /* 모바일 칩 줄: 끝까지 밀었으면 오른쪽 흐림을 뺌 */
 [$('chips'),$('cchips')].forEach(c=>{const f=()=>c.classList.toggle('end',c.scrollLeft+c.clientWidth>=c.scrollWidth-4);c.addEventListener('scroll',f,{passive:true});if(window.ResizeObserver)new ResizeObserver(f).observe(c);f()});
 /* 로고 옆 문구: 세 문구가 돌아가며 바뀜(PC). 움직임 줄이기 설정이면 Design Lab 그대로 */
-{const l=document.querySelector('.brand .lab'),T=LG(['반복은 줄여요','사용자 문제에 집중해요'],['Less repetition','Focus on user problems']).concat('Design Lab');let i=2;
+{const l=document.querySelector('.brand .lab'),T=LG(['반복을 줄여요','사용자 문제에 집중해요'],['Less repetition','Focus on user problems']).concat('Design Lab');let i=2;
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden||!l.offsetWidth)return;l.classList.add('x');
   setTimeout(()=>{l.textContent=T[i=(i+1)%3];l.classList.remove('x');l.classList.add('e');void l.offsetWidth;l.classList.remove('e')},300)},2800)}
 
