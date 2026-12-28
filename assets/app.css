@@ -619,7 +619,8 @@ body.is-solo .card.on .nrm{--z:1.4}
 .prg.dn b{color:var(--blue)}.prg.cu.dn b{color:var(--a)}
 .prg.rs .tr i{opacity:0;transition:opacity .3s ease}
 /* Scroll Progress (Figma 150:2217, 100% 150:2220, type=Motion): Sticky Navigation 목업 재사용. 내비 바로 아래 232×4 진행 바(lineSecondary → #0084FF)가 스크롤만큼 차오르고, 끝까지 내리면 제목 등장. 구분선 대신 진행 바 */
-.spg .ct{top:80px;transition-duration:1.6s}
+/* 처음 보이는 100px 은 배경색(흰색), 스크롤하면 블루가 올라옴(은지 2026-12-28 21:57) */
+.spg .ct{top:80px;background:linear-gradient(180deg,var(--card-p) 100px,#359DFF 200px);transition-duration:1.6s}
 .spg.sc .ct{transform:translateY(-75px)}
 .spg .bar{transition-duration:1.6s}
 .spg .nv::after{display:none}
