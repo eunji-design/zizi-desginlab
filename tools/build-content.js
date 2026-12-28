@@ -25,7 +25,7 @@ const page=(o)=>{let s=src;
  else if(o.head)s=meta(s,'og:type','article');
  s=sub(s,/<script type="application\/ld\+json">.*?<\/script>/,(o.head||'')+'<script type="application/ld+json">'+JSON.stringify(o.ld).replace(/</g,'\\u003c')+'</script>');
  s=sub(s,/<h1 class="sr">(.*?)<\/h1>/,'<p class="sr">'+NAME+'</p>');
- s=sub(s,'id="tabI" href="./"','id="tabI" href="'+BASE+'"');s=sub(s,'id="tabC" href="content/"','id="tabC" href="'+BASE+'content/"');s=sub(s,'id="lang" href="en/"','id="lang" href="'+BASE+'en/"');s=sub(s,'<a href="content/" class="aback"','<a href="'+BASE+'content/" class="aback"');
+ s=sub(s,'id="tabI" href="./"','id="tabI" href="'+BASE+'"');s=sub(s,'id="tabC" href="content/"','id="tabC" href="'+BASE+'content/"');s=sub(s,'<a href="content/" class="aback"','<a href="'+BASE+'content/" class="aback"');
  return s};
 /* 영어 페이지의 화면 문구 */
 const ENHTML=[['aria-label="zizi 메인으로"','aria-label="zizi home"'],['aria-label="라이트·다크 모드 전환"','aria-label="Switch light and dark mode"'],['id="sch" aria-label="검색"','id="sch" aria-label="Search"'],
@@ -35,13 +35,13 @@ const ENHTML=[['aria-label="zizi 메인으로"','aria-label="zizi home"'],['aria
  ['파란 배경의 motion 값만 구현에 쓰고, 나머지는 참고용이에요. <br class="mbr">{ } 안의 값은 서비스에 맞게 바꿔 주세요.','Use the motion values on the blue background to build it. The rest is for reference. Replace the values in { } with your own.'],
  ['움직임만 담긴 코드예요. <br class="mbr">클래스 이름을 원하는 요소에 붙여서 쓰세요.','Motion only. Add the class names to your own elements.'],
  ['반복은 줄이고, <br class="mbr">사용자 문제 해결에 집중하기 위한 디자인 실험실','Less repetition, <br class="mbr">more focus on solving user problems'],
- ['aria-label="이메일 주소 복사"','aria-label="Copy email address"'],['hreflang="en" lang="en">English</a>','hreflang="ko" lang="ko">한국어</a>'],['<span>복사 완료</span>','<span>Copied</span>']];
+ ['aria-label="이메일 주소 복사"','aria-label="Copy email address"'],['@gmail.com</button></div>','@gmail.com</button><i aria-hidden="true"></i><a class="m" id="lang" href="./" hreflang="ko" lang="ko">한국어</a></div>'],['<span>복사 완료</span>','<span>Copied</span>']];
 /* 공용 파일을 쓰는 가벼운 페이지 */
 const slim=(s,o)=>{const css=src.match(/<style>\n?([\s\S]*?)<\/style>/),js=src.match(/<script>\n(\{[\s\S]*?)<\/script>\n<\/body>/);
  s=sub(s,css[0],'<link rel="stylesheet" href="'+BASE+'assets/app.css">');s=sub(s,js[0],'<script src="'+BASE+'assets/app.js"></script>\n</body>');
  for(const[f,r]of ICONS)s=sub(s,r,'href="'+BASE+'assets/'+f+'"');
  if(o.en){s=sub(s,'<html lang="ko">','<html lang="en">');s=meta(s,'og:locale','en_US');s=meta(s,'og:image:alt','zizi logo character with the word zizi');s=sub(s,/<meta name="claude:search"[^>]*>\n/,'');for(const[a,b]of ENHTML)s=sub(s,a,b);s=sub(s,'id="tabI" href="'+BASE+'"','id="tabI" href="'+BASE+'en/"')}
- s=sub(s,'<a href="./" class="solo-back"','<a href="'+BASE+(o.en?'en/':'')+'" class="solo-back"');s=sub(s,'id="lang" href="'+BASE+'en/"','id="lang" href="'+o.other+'"');
+ s=sub(s,'<a href="./" class="solo-back"','<a href="'+BASE+(o.en?'en/':'')+'" class="solo-back"');if(o.en)s=sub(s,'id="lang" href="./"','id="lang" href="'+o.other+'"');
  return[s,css[1],js[1]]};
 const ICONS=[['icon.svg',/href="data:image\/svg\+xml;base64,[^"]*"/],['icon-32.png',/(?<=sizes="32x32" )href="data:image\/png;base64,[^"]*"/],['apple-touch-icon.png',/(?<=rel="apple-touch-icon" )href="data:image\/png;base64,[^"]*"/]];
 const read=f=>{try{return fs.readFileSync(path.join(DIR,f),'utf8')}catch(e){return ''}};
