@@ -1,6 +1,8 @@
 /* 콘텐츠 정적 페이지 생성기
    index.html 을 고친 뒤 실행: node tools/build-content.js   (playwright 필요)
-   content/index.html, content/<슬러그>/index.html, sitemap.xml 을 만든다. */
+   content/index.html, content/<슬러그>/index.html, sitemap.xml 과
+   인터랙션 페이지 motion/<이름>/, 영어 페이지 en/, en/motion/<이름>/ 을 만든다.
+   인터랙션·영어 페이지는 수가 많아서 CSS·JS·아이콘을 assets/ 로 빼서 같이 쓴다. */
 const fs=require('fs'),path=require('path'),http=require('http'),{chromium}=require('playwright');
 const DIR=path.resolve(__dirname,'..'),SITE='https://eunji-design.github.io/zizi-desginlab/',BASE='/zizi-desginlab/',NAME='zizi Design Lab';
 const src=fs.readFileSync(path.join(DIR,'index.html'),'utf8');
@@ -10,7 +12,10 @@ const plain=t=>t.replace(/\*\*|==/g,'').replace(/\s+/g,' ').trim();
 const desc=t=>{let o='';for(const x of plain(t).match(/[^.?!]+[.?!]+["”]?\s*|.+$/g))if((o+x).trim().length<=160||!o)o+=x;else break;return o.trim()};
 const sub=(s,a,b)=>{const n=typeof a=='string'?s.split(a).length-1:(s.match(new RegExp(a.source,a.flags+'g'))||[]).length;if(n!=1)throw Error(n+' matches: '+a);return s.replace(a,()=>b)};
 const meta=(s,k,v)=>sub(s,new RegExp('<meta (?:name|property)="'+k+'" content="[^"]*">'),'<meta '+(/^(og|article):/.test(k)?'property':'name')+'="'+k+'" content="'+esc(v)+'">');
+const ALT_RE=/<link rel="alternate" hreflang="ko"[^\n]*\n/;
+const alt=(ko,en)=>'<link rel="alternate" hreflang="ko" href="'+ko+'"><link rel="alternate" hreflang="en" href="'+en+'"><link rel="alternate" hreflang="x-default" href="'+en+'">\n';
 const page=(o)=>{let s=src;
+ s=sub(s,ALT_RE,o.alt||''); /* 글은 한국어만 있음 */
  s=sub(s,/<title>[^<]*<\/title>/,'<title>'+esc(o.title)+'</title>');
  for(const k of['description','og:description','twitter:description'])s=meta(s,k,o.desc);
  for(const k of['og:title','twitter:title'])s=meta(s,k,o.og||o.title);
@@ -19,8 +24,27 @@ const page=(o)=>{let s=src;
  if(o.img){s=meta(s,'og:type','article');for(const k of['og:image','twitter:image'])s=meta(s,k,o.img.url);s=meta(s,'og:image:width',o.img.w);s=meta(s,'og:image:height',o.img.h);s=meta(s,'og:image:alt',o.img.alt)}
  s=sub(s,/<script type="application\/ld\+json">.*?<\/script>/,(o.head||'')+'<script type="application/ld+json">'+JSON.stringify(o.ld).replace(/</g,'\\u003c')+'</script>');
  s=sub(s,/<h1 class="sr">(.*?)<\/h1>/,'<p class="sr">'+NAME+'</p>');
- s=sub(s,'id="tabI" href="./"','id="tabI" href="'+BASE+'"');s=sub(s,'id="tabC" href="content/"','id="tabC" href="'+BASE+'content/"');s=sub(s,'<a href="content/" class="aback"','<a href="'+BASE+'content/" class="aback"');
+ s=sub(s,'id="tabI" href="./"','id="tabI" href="'+BASE+'"');s=sub(s,'id="tabC" href="content/"','id="tabC" href="'+BASE+'content/"');s=sub(s,'id="lang" href="en/"','id="lang" href="'+BASE+'en/"');s=sub(s,'<a href="content/" class="aback"','<a href="'+BASE+'content/" class="aback"');
  return s};
+/* 영어 페이지의 화면 문구 */
+const ENHTML=[['aria-label="zizi 메인으로"','aria-label="zizi home"'],['aria-label="라이트·다크 모드 전환"','aria-label="Switch light and dark mode"'],['id="sch" aria-label="검색"','id="sch" aria-label="Search"'],
+ ['aria-label="메뉴"','aria-label="Menu"'],['>인터랙션</a>','>Interactions</a>'],['>콘텐츠</a>',' hreflang="ko">Articles (Korean)</a>'],['id="chips" role="group" aria-label="종류"','id="chips" role="group" aria-label="Type"'],
+ ['<input id="q" type="text" placeholder="검색어 입력"','<input id="q" type="text" placeholder="Search"'],['aria-label="인터랙션 검색"','aria-label="Search interactions"'],['id="qclr" aria-label="검색어 지우기"','id="qclr" aria-label="Clear search"'],['id="qbtn" aria-label="검색"','id="qbtn" aria-label="Search"'],
+ [/전체 보기<\/a>\s*(?=<h[12] class="solo-t")/,'View all</a>\n  '],['aria-label="JSON 스펙"','aria-label="JSON spec"'],
+ ['파란 배경의 motion 값만 구현에 쓰고, 나머지는 참고용이에요. <br class="mbr">{ } 안의 값은 서비스에 맞게 바꿔 주세요.','Use the motion values on the blue background to build it. The rest is for reference. Replace the values in { } with your own.'],
+ ['움직임만 담긴 코드예요. <br class="mbr">클래스 이름을 원하는 요소에 붙여서 쓰세요.','Motion only. Add the class names to your own elements.'],
+ ['반복은 줄이고, <br class="mbr">사용자 문제 해결에 집중하기 위한 디자인 실험실','Less repetition, <br class="mbr">more focus on solving user problems'],
+ ['aria-label="이메일 주소 복사"','aria-label="Copy email address"'],['hreflang="en" lang="en">English</a>','hreflang="ko" lang="ko">한국어</a>'],['<span>복사 완료</span>','<span>Copied</span>']];
+/* 공용 파일을 쓰는 가벼운 페이지 */
+const slim=(s,o)=>{const css=src.match(/<style>\n?([\s\S]*?)<\/style>/),js=src.match(/<script>\n(\{[\s\S]*?)<\/script>\n<\/body>/);
+ s=sub(s,css[0],'<link rel="stylesheet" href="'+BASE+'assets/app.css">');s=sub(s,js[0],'<script src="'+BASE+'assets/app.js"></script>\n</body>');
+ for(const[f,r]of ICONS)s=sub(s,r,'href="'+BASE+'assets/'+f+'"');
+ if(o.en){s=sub(s,'<html lang="ko">','<html lang="en">');s=meta(s,'og:locale','en_US');s=meta(s,'og:image:alt','zizi logo character with the word zizi');s=sub(s,/<meta name="claude:search"[^>]*>\n/,'');for(const[a,b]of ENHTML)s=sub(s,a,b);s=sub(s,'id="tabI" href="'+BASE+'"','id="tabI" href="'+BASE+'en/"')}
+ s=sub(s,'<h1 class="ch2" id="ctit"></h1>','<p class="ch2" id="ctit"></p>');
+ s=sub(s,'<a href="./" class="solo-back"','<a href="'+BASE+(o.en?'en/':'')+'" class="solo-back"');s=sub(s,'id="lang" href="'+BASE+'en/"','id="lang" href="'+o.other+'"');
+ return[s,css[1],js[1]]};
+const ICONS=[['icon.svg',/href="data:image\/svg\+xml;base64,[^"]*"/],['icon-32.png',/(?<=sizes="32x32" )href="data:image\/png;base64,[^"]*"/],['apple-touch-icon.png',/(?<=rel="apple-touch-icon" )href="data:image\/png;base64,[^"]*"/]];
+const read=f=>{try{return fs.readFileSync(path.join(DIR,f),'utf8')}catch(e){return ''}};
 const fill=(s,open,html)=>sub(s,open,open.replace(/(<\/\w+>)$/,m=>html+m));
 const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,t)};
 (async()=>{
@@ -31,7 +55,7 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
  const at='http://127.0.0.1:'+srv.address().port+BASE,b=await chromium.launch(),p=await b.newPage();
  await p.route(u=>!u.href.startsWith(at),r=>r.abort());
  await p.addInitScript(()=>{window.zzStatic=true}); /* 목록 날짜를 'N일 전' 대신 날짜로 */
- const html=(...ids)=>p.evaluate(x=>x.map(i=>document.getElementById(i).innerHTML),ids);
+ const html=(...ids)=>p.evaluate(x=>x.map(i=>document.getElementById(i).innerHTML.replace(/class="cth ld"/g,'class="cth"')),ids);
  const i=src.indexOf('const ART=[')+10;
  let d=0,q=false,j=i;for(;;j++){const c=src[j];if(q){if(c=='\\')j++;else if(c=='"')q=false}else if(c=='"')q=true;else if(c=='[')d++;else if(c==']'&&!--d)break}
  const ART=JSON.parse(src.slice(i,j+1));
@@ -63,6 +87,36 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
  s=sub(s,'<body>','<body class="is-cnt">');
  for(const[id,h]of[['ctit',tit],['ccnt',cnt],['crecL',rec],['citems',items],['cpopT',popT],['cpopL',popL]]){const r=new RegExp('(<(\\w+)[^>]*\\bid="'+id+'"[^>]*>)(</\\2>)'),k=s.match(r);if(!k)throw Error('no empty #'+id);s=s.replace(r,()=>k[1]+h+k[3])}
  write('content/index.html',s);
- const day=new Date(Date.now()+324e5).toISOString().slice(0,10),u=(l)=>'  <url><loc>'+l+'</loc><lastmod>'+day+'</lastmod></url>\n';
- write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+u(SITE)+u(L)+ART.map(a=>u(L+a.s+'/')).join('')+'</urlset>\n');
- await b.close();srv.close();console.log('built',ART.length+1,'pages')})().catch(e=>{console.error(e);process.exit(1)});
+ const day=new Date(Date.now()+324e5).toISOString().slice(0,10),u=(l,d)=>'  <url><loc>'+l+'</loc><lastmod>'+(d||day)+'</lastmod></url>\n';
+ /* ---------- 인터랙션 페이지와 영어 페이지 ---------- */
+ const old={};for(const m of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)/g))old[m[1]]=m[2];
+ const before={};for(const d of['motion','en']){const w=x=>{for(const f of fs.existsSync(path.join(DIR,x))?fs.readdirSync(path.join(DIR,x),{withFileTypes:true}):[])f.isDirectory()?w(x+'/'+f.name):before[x+'/'+f.name]=read(x+'/'+f.name)};w(d);fs.rmSync(path.join(DIR,d),{recursive:true,force:true})}
+ let map='',n=0,A;
+ /* 내용이 그대로인 페이지는 사이트맵 날짜도 그대로 둔다 */
+ const put=(f,url,t)=>{write(f+'index.html',t);n++;map+=u(url,before[f+'index.html']==t?old[url]:day)};
+ const load=async en=>{await p.goto('about:blank');await p.route('**/__en/',async r=>r.fulfill({contentType:'text/html',body:src.replace('<html lang="ko">','<html lang="en">')}));
+  await p.goto(at+(en?'__en/':''),{waitUntil:'load'});return p.evaluate(()=>zzMotion())};
+ for(const en of[false,true]){const M=(await load(en)).filter(m=>{if(!m.mo&&en)console.warn('영어 소개(MO)가 없어 영어 페이지를 만들지 않음: '+m.n);return m.mo||!en}),
+   P=en?'en/':'',LC=en?'en-US':'ko-KR',H=SITE+P;
+  if(en){const t='UI Animation & Micro-interaction Examples with CSS · '+NAME,d='Browse '+M.length+' free UI animation and micro-interaction examples: loaders, buttons, text effects, tabs, modals and more. Play with each demo, then copy the CSS or JSON.';
+   let[s]=slim(page({title:t,desc:d,url:H,keywords:'UI animation examples, micro-interactions, CSS animation, loading animation, button animation, text animation',alt:alt(SITE,H),
+    ld:{'@context':'https://schema.org','@graph':[{'@type':'WebSite',name:NAME,alternateName:'zizi',url:SITE},{'@type':'CollectionPage',name:t,description:d,url:H,inLanguage:LC,mainEntity:{'@type':'ItemList',numberOfItems:M.length,itemListElement:M.map((m,i)=>({'@type':'ListItem',position:i+1,name:m.label+': '+m.mo[1],url:H+'motion/'+m.s+'/'}))}}]}}),{en,other:BASE});
+   s=sub(s,'<p class="sr">'+NAME+'</p>','<h1 class="sr">UI Animation &amp; Micro-interaction Examples with CSS</h1>');
+   s=fill(s,'<div class="grid" id="grid"></div>',M.map(m=>'<article class="card"><h3><a href="'+BASE+'en/motion/'+m.s+'/">'+esc(m.label)+'</a></h3><p>'+esc(m.text)+'</p></article>').join(''));
+   put('en/',H,s)}
+  for(const m of M){const url=H+'motion/'+m.s+'/',f=P+'motion/'+m.s+'/',oth=(en?'':'en/')+(en||m.mo?'motion/'+m.s+'/':'');
+   const free=m.text+' Free '+m.mo?.[1].toLowerCase().replace(/\b(ai|3d)\b/g,x=>x.toUpperCase())+' example: try the live demo and copy the CSS or JSON.',
+    d=en?(free.length>165?m.text+' Try the live demo and copy the CSS or JSON.':free):desc(m.alt+'. 데모를 직접 만져 보고 CSS와 JSON으로 복사하세요.');
+   const[s0,css,js]=slim(page({title:m.title,desc:d,url,keywords:[m.label,...(m.mo?[m.mo[1],...(en?[]:[m.mo[0]])]:[]),en?'CSS animation':'CSS 애니메이션'].join(', '),alt:m.mo?alt(SITE+'motion/'+m.s+'/',SITE+'en/motion/'+m.s+'/'):'',
+    ld:{'@context':'https://schema.org','@graph':[{'@type':'TechArticle',headline:m.title.replace(' · '+NAME,''),description:d,url,mainEntityOfPage:url,inLanguage:LC,image:SITE+'og-image.png',author:org,publisher:org},crumb([NAME,H],[m.label,url])]}}),{en,other:BASE+oth});
+   A=[css,js];let s=s0;
+   s=sub(s,'<body>','<body class="is-solo">');s=sub(s,'<h2 class="solo-t" id="soloT"></h2>','<h1 class="solo-t" id="soloT">'+esc(m.label)+'</h1>');
+   s=sub(s,'<p class="solo-c" id="soloI" hidden></p>','<p class="solo-c" id="soloI">'+esc(m.text)+(m.info?'<br>'+esc(m.info):'')+'</p>');
+   /* 스크립트가 데모를 그리기 전까지 카드 자리를 잡아 둠 */
+   s=fill(s,'<div class="grid" id="grid"></div>','<article class="card on"><div class="thumb"><p class="sr">'+esc(en?m.text:m.alt)+'</p></div></article>');
+   s=sub(s,'<section class="solo" id="solo" hidden','<section class="solo" id="solo"');s=fill(s,'<pre id="soloJ"></pre>',m.json);s=fill(s,'<pre id="soloC"></pre>',m.css);
+   put(f,url,s)}}
+ write('assets/app.css',A[0]);write('assets/app.js',A[1]);
+ for(const[f,r]of ICONS)fs.writeFileSync(path.join(DIR,'assets',f),Buffer.from(src.match(r)[0].match(/base64,([^"]*)/)[1],'base64'));
+ write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+u(SITE)+u(L)+ART.map(a=>u(L+a.s+'/')).join('')+map+'</urlset>\n');
+ await b.close();srv.close();console.log('built',ART.length+1+n,'pages')})().catch(e=>{console.error(e);process.exit(1)});
