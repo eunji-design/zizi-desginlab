@@ -86,6 +86,8 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .brand .lab.x{opacity:0;transform:translateY(-4px)}.brand .lab.e{opacity:0;transform:translateY(4px);transition:none}
 .nr{display:flex;align-items:center;gap:22px}
 .sch{position:relative;display:block;width:20px;height:20px;padding:0;border:0;background:none;color:var(--tx1);transition:color .3s}
+/* 검색은 디자인이 정해질 때까지 숨김(은지 2026-12-28 22:40). 다시 켜려면 #sch 의 hidden 을 지울 것 */
+.sch[hidden]{display:none}
 .sch::before{content:"";position:absolute;inset:-11px}
 .sch svg{display:block;width:20px;height:20px}
 .logo{display:flex;align-items:center;gap:2.5px;height:32px;border:0;background:none;padding:0}
@@ -1335,7 +1337,7 @@ body.is-solo .card.on :is(.snp,.stn){top:46px}body.is-solo .card.on .mdl{inset:5
 <header class="nav" id="nav">
   <div class="bar"><div class="wrap">
     <div class="brand"><button class="logo" id="logo" aria-label="zizi 메인으로"></button><i class="sep" aria-hidden="true"></i><span class="lab">Design Lab</span></div>
-    <div class="nr"><button class="mode" id="mode" aria-label="라이트·다크 모드 전환"></button><button class="sch" id="sch" aria-label="검색" aria-expanded="false"></button></div>
+    <div class="nr"><button class="mode" id="mode" aria-label="라이트·다크 모드 전환"></button><button class="sch" id="sch" aria-label="검색" aria-expanded="false" hidden></button></div>
   </div></div>
   <div class="shade"></div>
   <nav class="tabs" aria-label="메뉴"><div class="wrap"><a class="tab" id="tabI" href="./">인터랙션</a><a class="tab" id="tabC" href="content/">콘텐츠</a><i class="tulw" aria-hidden="true"><i class="tul" id="tul"></i></i></div></nav>
