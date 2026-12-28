@@ -60,7 +60,7 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
  let d=0,q=false,j=i;for(;;j++){const c=src[j];if(q){if(c=='\\')j++;else if(c=='"')q=false}else if(c=='"')q=true;else if(c=='[')d++;else if(c==']'&&!--d)break}
  /* 뉴스 글 + 은지 브런치 글(BRUNCH, 태그 '회고') */
  const BR=JSON.parse(src.match(/^const BRUNCH=(\[.*\]);$/m)[1]),ART=JSON.parse(src.slice(i,j+1)).concat(BR);
- for(const a of BR)if(!a.s||!a.sum||a.img&&!a.alt||a.secs.some(x=>x.b.includes('![|')))throw Error('브런치 글의 주소(s), 요약(sum), 사진 설명(alt)을 채워야 함: '+a.id+' '+a.t);
+ for(const a of BR)if(!a.s||!a.sum||!a.st||!a.kw?.length||a.img&&!a.alt||a.secs.some(x=>x.b.includes('![|')))throw Error('브런치 글의 주소(s), 요약(sum), 검색 제목에 붙일 주제(st), 키워드(kw), 사진 설명(alt)을 채워야 함: '+a.id+' '+a.t);
  if(new Set(ART.map(a=>a.s)).size!=ART.length)throw Error('글 주소(s)가 겹침');
  for(const a of ART)if(a.img&&!fs.existsSync(path.join(DIR,a.img.replace('img/','img/t/'))))throw Error('목록용 작은 사진이 없음 (짧은 변 282px): '+a.img.replace('img/','img/t/'));
  fs.rmSync(path.join(DIR,'content'),{recursive:true,force:true});
@@ -70,12 +70,13 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
   await p.goto(at+'content/'+a.s+'/',{waitUntil:'load'});
   const[tit,tags,date,min,body,rel]=await html('atit','atags','adate','amin','abody','arelL');
   const[w,h]=!a.img?[]:await p.evaluate(async()=>{const v=document.getElementById('acv');await v.decode();return[v.naturalWidth,v.naturalHeight]});
-  const br=a.id[0]=='b',img=a.img&&{url:SITE+a.img,w,h,alt:a.alt},ds=desc(a.sum);
-  let s=page({title:a.t+' · '+NAME,og:a.t,desc:ds,url,keywords:a.tags.join(', '),img,
-   head:'<meta property="article:published_time" content="'+a.d+'">\n'+a.tags.map(t=>'<meta property="article:tag" content="'+esc(t)+'">\n').join('')+(a.img?'<link rel="preload" as="image" href="'+BASE+a.img+'" fetchpriority="high">\n':''),
-   ld:{'@context':'https://schema.org','@graph':[{'@type':'BlogPosting',headline:a.t,description:ds,url,mainEntityOfPage:url,inLanguage:'ko-KR',datePublished:a.d,keywords:a.tags,articleSection:a.tags[0],author:br?{'@type':'Person',name:'믕디',url:'https://brunch.co.kr/@keg775'}:org,publisher:org,
+  const br=a.id[0]=='b',img=a.img&&{url:SITE+a.img,w,h,alt:a.alt},ds=desc(a.sum),kw=[...a.tags,...(a.kw||[])];
+  let s=page({title:a.t+(a.st?' - '+a.st:'')+' · '+NAME,og:a.t,desc:ds,url,keywords:kw.join(', '),img,
+   head:'<meta property="article:published_time" content="'+a.d+'">\n'+kw.map(t=>'<meta property="article:tag" content="'+esc(t)+'">\n').join('')+(a.img?'<link rel="preload" as="image" href="'+BASE+a.img+'" fetchpriority="high">\n':''),
+   ld:{'@context':'https://schema.org','@graph':[{'@type':'BlogPosting',headline:a.t,description:ds,url,mainEntityOfPage:url,inLanguage:'ko-KR',datePublished:a.d,keywords:kw,articleSection:a.tags[0],author:br?{'@type':'Person',name:'믕디',url:'https://brunch.co.kr/@keg775'}:org,publisher:org,
     image:!a.img?SITE+'og-image.png':{'@type':'ImageObject',url:img.url,width:w,height:h,caption:a.alt,...(a.by?{creditText:a.by[0]+' / Pixabay',license:'https://pixabay.com/service/license-summary/',acquireLicensePage:a.by[1]}:a.ai?{creditText:a.ai+' (AI 생성 이미지)'}:{})}},
     crumb([NAME,SITE],['콘텐츠',SITE+'content/'],[a.t,url])]}});
+  if(br)s=meta(s,'author','믕디');
   s=sub(s,'<body>','<body class="is-art'+(a.lt?' is-lt':'')+'">');if(a.img)s=sub(s,'<header class="ahero">','<header class="ahero img">');
   if(a.img)s=sub(s,/<img class="acv"[^>]*>/,'<img class="acv" id="acv" src="'+BASE+a.img+'" alt="'+esc(a.alt)+'" width="'+w+'" height="'+h+'" style="object-position:50% 50%">');
   s=fill(s,'<div class="atags" id="atags"></div>',tags);s=fill(s,'<h1 id="atit"></h1>',tit);
