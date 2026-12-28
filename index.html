@@ -1245,7 +1245,7 @@ html{word-break:keep-all;overflow-wrap:break-word}
 /* 페이지 넘버(피그마 366:3670, 363:11282): 한 쪽에 9개(359:5828) */
 .pgn{display:flex;align-items:center;gap:8px;margin-top:52px}.pgn[hidden]{display:none}
 .pgn ol{display:flex;align-items:center;gap:4px;margin:0;padding:0;list-style:none}
-.pgn :is(a,.dots){display:flex;align-items:center;justify-content:center;position:relative;height:24px;padding:0 8px;border-radius:6px;font-size:13px;line-height:18px;letter-spacing:-.3px;font-weight:calc(400 + var(--fw));color:var(--tx1);text-decoration:none;transition:background-color .3s ease}
+.pgn :is(a,.dots){display:flex;align-items:center;justify-content:center;position:relative;height:24px;padding:0 8px;border-radius:6px;font-size:14px;line-height:20px;letter-spacing:-.3px;font-weight:calc(400 + var(--fw));color:var(--tx1);text-decoration:none;transition:background-color .3s ease}
 .pgn .ar,.pgn .dots{padding:0 4px}.pgn .dots{color:var(--tx3)}.pgn a::before{content:'';position:absolute;inset:-8px -2px}
 .pgn a[aria-current]{background:var(--line2)}.pgn a:not([href]){color:var(--tx-dis);cursor:default}
 .pgn a:focus-visible{outline:2px solid var(--blue)}
@@ -1277,8 +1277,8 @@ body.is-art .arel{margin-top:56px;padding-top:56px}body.is-art .arel>h2{font-siz
 .chips{gap:6px}
 /* 오른쪽에 칩이 더 있으면 흐려짐. 끝까지 밀면(.end) 사라짐 */
 .chips:not(.end){-webkit-mask-image:linear-gradient(to left,transparent,#000 60px);mask-image:linear-gradient(to left,transparent,#000 60px)}
-.cbar{margin:18px 0 16px}.pgn{margin-top:32px}
-.crec{margin-bottom:32px;padding-bottom:32px;position:relative}.crec::after{content:"";position:absolute;left:-20px;right:-20px;bottom:-6px;height:6px;background:var(--line2)}.crec:not([hidden])+#ctit{padding-top:6px}
+.cbar{margin:18px 0 16px}.pgn{margin-top:42px;justify-content:center}
+.crec{margin-bottom:32px;padding-bottom:32px;position:relative}.crec::after{content:"";position:absolute;left:-20px;right:-20px;bottom:-6px;height:6px;background:#f6f8fa}:root[data-mode=dark] .crec::after{background:#000}.crec:not([hidden])+#ctit{padding-top:6px}
 .crec .citems{margin-top:20px}
 body:not(.is-art) .foot{margin-top:44px;margin-bottom:72px}body.is-cnt .foot{margin-top:40px}body.is-solo .foot{margin-top:56px}
 .tf{height:44px}.tf-row{height:42px}
