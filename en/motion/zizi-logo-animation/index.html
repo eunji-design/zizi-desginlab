@@ -34,7 +34,7 @@ if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('a
 <meta name="twitter:image" content="https://eunji-design.github.io/zizi-desginlab/og-image.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"zizi Logo Animation: Animated Character Logo","description":"The zizi character floats, blinks, spins and follows the pointer with its eyes. Free animated character logo example: try the live demo and copy the CSS or JSON.","url":"https://eunji-design.github.io/zizi-desginlab/en/motion/zizi-logo-animation/","mainEntityOfPage":"https://eunji-design.github.io/zizi-desginlab/en/motion/zizi-logo-animation/","inLanguage":"en-US","image":"https://eunji-design.github.io/zizi-desginlab/og-image.png","author":{"@type":"Organization","name":"zizi Design Lab","url":"https://eunji-design.github.io/zizi-desginlab/","logo":{"@type":"ImageObject","url":"https://eunji-design.github.io/zizi-desginlab/og-image.png"}},"publisher":{"@type":"Organization","name":"zizi Design Lab","url":"https://eunji-design.github.io/zizi-desginlab/","logo":{"@type":"ImageObject","url":"https://eunji-design.github.io/zizi-desginlab/og-image.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"zizi Design Lab","item":"https://eunji-design.github.io/zizi-desginlab/en/"},{"@type":"ListItem","position":2,"name":"zizi Logo Animation","item":"https://eunji-design.github.io/zizi-desginlab/en/motion/zizi-logo-animation/"}]}]}</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="/zizi-desginlab/assets/app.css?v=fec02905">
+<link rel="stylesheet" href="/zizi-desginlab/assets/app.css?v=d49d09c9">
 </head>
 <body class="is-solo">
 <header class="nav" id="nav">
@@ -70,6 +70,10 @@ if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('a
   <span class="k">animation</span>: zShadow <span class="n">2.6s</span> ease-in-out infinite alternate;
 }
 
+<span class="sel">.zlogo .mk.play .st3 </span>{
+  <span class="k">animation-name</span>: zIn;
+}
+
 <span class="at">@keyframes zFloat</span> {
 <span class="sel">  0% </span>{ <span class="k">transform</span>: translateY(<span class="n">0px</span>); }
 <span class="sel">  100% </span>{ <span class="k">transform</span>: translateY(<span class="n">-5px</span>); }
@@ -78,6 +82,14 @@ if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('a
 <span class="at">@keyframes zShadow</span> {
 <span class="sel">  0% </span>{ <span class="k">transform</span>: scale(<span class="n">1</span>); <span class="k">opacity</span>: <span class="n">1</span>; }
 <span class="sel">  100% </span>{ <span class="k">transform</span>: scale(<span class="n">0.78</span>); <span class="k">opacity</span>: <span class="n">0.6</span>; }
+}
+
+<span class="at">@keyframes zIn</span> {
+<span class="sel">  0% </span>{ <span class="k">transform</span>: scale(<span class="n">0</span>); }
+<span class="sel">  55% </span>{ <span class="k">transform</span>: scale(<span class="n">1.15</span>); }
+<span class="sel">  72% </span>{ <span class="k">transform</span>: scale(<span class="n">0.94</span>); }
+<span class="sel">  86% </span>{ <span class="k">transform</span>: scale(<span class="n">1.03</span>); }
+<span class="sel">  100% </span>{ <span class="k">transform</span>: scale(<span class="n">1</span>); }
 }</pre></div></section>
 </main>
 
