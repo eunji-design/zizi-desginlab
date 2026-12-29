@@ -755,7 +755,7 @@ const SR=(()=>{const esc=CNT.esc,M=$('smain'),B=document.body.classList,MAX=4,SI
   const a=show('i',I,'인터랙션'),b=show('c',C,'콘텐츠');
   if(a){$('sgrid').append(gr);const V=one?I:I.slice(0,MAX);gr.querySelectorAll('.card').forEach(c=>{const o=V.indexOf(+c.dataset.i);c.hidden=o<0;c.style.order=o<0?'':o});const e=$('empty');if(e)e.hidden=true}else gridBack();
   if(b)$('slist').innerHTML=(one?C:C.slice(0,MAX)).map(x=>CNT.item(x,'search')).join('');
-  $('snone').hidden=!!(a||b);$('snone').innerHTML='<b>'+LG('‘'+esc(k)+'’에 맞는 '+(t=='i'?'인터랙션이':t=='c'?'콘텐츠가':'결과가')+' 없어요','No results for “'+esc(k)+'”')+'</b>'+LG('다른 검색어로 찾아보세요.','Try another word.')};
+  M.style.setProperty('--srh',$('sright').offsetHeight+'px');$('snone').hidden=!!(a||b);$('snone').innerHTML='<b>'+LG('‘'+esc(k)+'’에 맞는 '+(t=='i'?'인터랙션이':t=='c'?'콘텐츠가':'결과가')+' 없어요','No results for “'+esc(k)+'”')+'</b>'+LG('다른 검색어로 찾아보세요.','Try another word.')};
  const drawRight=()=>{if($('sright').firstChild)return;$('sright').innerHTML=(EN?'':'<section><h2 class="ch2">인기 콘텐츠</h2><ol>'+CNT.popL(5)+'</ol></section>')+'<section><h2 class="ch2">'+LG('인기 인터랙션','Popular interactions')+'</h2><ol>'+popM(5).map(i=>'<li><div class="pi">'+th(i)+'<div class="px">'+mrow(i,'pt')+'</div></div></li>').join('')+'</ol></section>'};
  setInterval(()=>{if(B.contains('is-sch'))M.querySelectorAll('.sth .bmk').forEach(b=>{if(b.offsetParent)bmTog(b,b.getAttribute('aria-pressed')!='true')})},2000);
  /* 입력칸 */
@@ -792,7 +792,7 @@ const SR=(()=>{const esc=CNT.esc,M=$('smain'),B=document.body.classList,MAX=4,SI
  /* 열고 닫기: X 는 검색을 열기 전 화면의 보던 자리로 */
  const exit=()=>{const f=from;bk=f?f.y:0;go(f?f.u:REAL?HOME:location.pathname+location.search,true)};
  $('sch').addEventListener('click',()=>{if(B.contains('is-sch')&&!B.contains('sch-res')){exit();return}
-  if(!B.contains('is-sch'))from={u:location.href,y:scrollY};go(url());q.focus({preventScroll:true})});
+  if(!B.contains('is-sch'))from={u:location.href,y:scrollY};go(url());/* 휴대폰에서는 키패드가 바로 올라오지 않게, 입력칸을 눌렀을 때만(은지 2026-12-29) */if(matchMedia('(hover:hover) and (pointer:fine)').matches)q.focus({preventScroll:true})});
  const ks=()=>location.hash;
  /* 상세를 검색에서 열었는지 기억: 방문 기록에 적어 새로고침해도 남음. n 은 검색에서 몇 번째로 연 상세인지 */
  let pend=null,rt=null;M.addEventListener('click',e=>{if(e.target.closest('a.cl,.card,.citem,.pi')){pend=location.href;setTimeout(()=>pend=null,500)}},true);
@@ -804,7 +804,7 @@ const SR=(()=>{const esc=CNT.esc,M=$('smain'),B=document.body.classList,MAX=4,SI
    if(!s){if(was){lstop();B.remove('is-sch','sch-res');gridBack();shut();if(bk==null)bk=from&&from.u==location.href?from.y:null;if(bk==null&&!cloc()&&midx()<0)bk=0;$('sch').setAttribute('aria-label',LG('검색','Search'))}key='';fwd=false;return false}
    B.remove('is-cnt','is-art','is-solo','is-lt');$('aside').classList.remove('on');solo.hidden=true;gr.querySelectorAll('.card.on').forEach(c=>c.classList.remove('on'));
    B.add('is-sch');B.toggle('sch-res',!!s.q);if(!was||!st||st.q!=s.q)logo();st=s;q.value=s.q;has();shut();home.hidden=!!s.q;res.hidden=!s.q;home.style.display=s.q?'none':'';
-   if(s.q){draw();drawRight()}else{gridBack();drawHome()}
+   if(s.q){drawRight();draw()}else{gridBack();drawHome()}
    $('sch').setAttribute('aria-label',s.q?LG('검색','Search'):LG('검색 닫기','Close search'));
    document.title=(s.q?LG('‘'+s.q+'’ 검색 결과','Results for “'+s.q+'”'):LG('검색','Search'))+' · zizi Design Lab';
    key=ks();scrollTo(0,fwd?0:sY[key]||0);fwd=false;onS();return true}}})();

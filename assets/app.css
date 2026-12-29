@@ -1335,7 +1335,7 @@ body.sch-res .sf{width:min(656px,100%);margin:10px 0 18px}
 :root[data-mode=dark] .smore{background:#242b34}
 @media (hover:hover) and (pointer:fine){.smore:hover,:root[data-mode=dark] .smore:hover{background:var(--chip)}}
 .snone{padding:72px 20px;text-align:center;font-size:14px;line-height:20px;letter-spacing:-.3px;color:var(--tx2)}.snone b{display:block;margin-bottom:6px;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));color:var(--tx1);overflow-wrap:anywhere}
-.cpop.sright{position:static;flex:0 0 316px;display:flex;flex-direction:column;gap:48px}
+.cpop.sright{top:min(218px,calc(100vh - var(--srh,836px) - 24px));flex:0 0 316px;display:flex;flex-direction:column;gap:48px}
 .sright .pi .px{gap:4px}.sright .cmeta.one{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 인터랙션 썸네일: 실제 데모를 작게 */
 .sth{position:relative;flex:none;width:58px;height:58px;box-sizing:border-box;border:1px solid var(--line);border-radius:10px;background:var(--card-p);overflow:hidden;pointer-events:none}
@@ -1370,4 +1370,13 @@ body.sch-res::before{height:165px}html[lang=en] body.sch-res::before{height:122p
 .smore{margin-top:28px;padding:20px 10px;font-size:14px;line-height:20px}
 body.sch-res .foot{margin-top:72px}
 }
+/* 검색 결과: 검색창·탭·인기 영역은 스티키(은지 2026-12-29 20:11). 글래스는 헤더의 한 장(.nav::before)을 탭 줄까지 늘려 씀. 화면이 아주 낮으면(휴대폰 가로) 고정하지 않음 */
+body.sch-res{--sh:140px}html[lang=en] body.sch-res{--sh:86px}
+@media (max-width:720px){body.sch-res{--sh:109px}html[lang=en] body.sch-res{--sh:66px}}
+@media (min-height:640px),(max-width:720px) and (min-height:530px){
+body.sch-res .sf{position:sticky;top:66px;z-index:23}
+body.sch-res .stabs{position:sticky;top:142px;z-index:22}
+body.sch-res .nav::before{bottom:calc(-1*var(--sh))}body.sch-res .nav .shade{transform:translateY(var(--sh))}
+}
+@media (max-width:720px) and (min-height:530px){body.sch-res .sf{top:65px}body.sch-res .stabs{top:122px}}
 /* 아이폰은 입력칸 글자가 16px보다 작으면 누를 때 화면을 확대함 → 검색 글자는 16px 유지 (은지 2026-12-24) */
