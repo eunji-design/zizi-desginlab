@@ -720,7 +720,7 @@ const SR=(()=>{const esc=CNT.esc,M=$('smain'),B=document.body.classList,MAX=4,SI
  const csort=k=>'<div class="csort" data-k="'+k+'"><button type="button" aria-haspopup="listbox" aria-expanded="false"><span>'+LG('최신 순','Newest')+'</span>'+$('csort').querySelector('svg').outerHTML+'</button><ul role="listbox"><li role="option" data-v="new" aria-selected="true">'+LG('최신 순','Newest')+'</li><li role="option" data-v="pop" aria-selected="false">'+LG('인기 순','Popular')+'</li></ul></div>';
  const box=(k,t,body)=>'<section class="sbx" id="sb'+k+'"><h2>'+t+'</h2><div class="cbar"><span class="n"></span>'+csort(k)+'</div>'+body+'<button type="button" class="smore" data-t="'+k+'"></button></section>';
  M.innerHTML='<h1 class="sr sh">'+LG('검색','Search')+'</h1><div class="sf" id="sf" role="search"><div class="sf-box"><div class="sf-row">'+A.mark.replace(/id="/g,'id="s_').replace(/url\(#/g,'url(#s_').replace(/href="#/g,'href="#s_')+'<input id="sq" type="text" enterkeyhint="search" autocomplete="off" maxlength="60" role="combobox" aria-expanded="false" aria-controls="sac" aria-label="'+LG('검색어','Search')+'" placeholder="'+LG('검색어를 입력해 주세요.','Search interactions')+'"><button type="button" class="clr" aria-label="'+LG('검색어 지우기','Clear search')+'">'+A.sx+'</button><button type="button" class="go" aria-label="'+LG('검색','Search')+'">'+A.search('currentColor')+'</button></div><ul class="sac" id="sac" role="listbox"></ul></div></div>'
-  +'<div class="shome" id="shome"></div><div id="sresult"><div class="stabs" role="tablist"'+(EN?' hidden style="display:none"':'')+'>'+[['','전체'],['i','인터랙션'],['c','콘텐츠']].map(x=>'<button type="button" role="tab" data-t="'+x[0]+'">'+x[1]+'</button>').join('')+'</div><div class="sres"><div class="sleft">'+box('i',LG('인터랙션','Interactions'),'<div id="sgrid"></div>')+(EN?'':box('c','콘텐츠','<ul class="citems" id="slist"></ul>'))+'<div class="sbx snone" id="snone"></div></div><aside class="cpop sright" id="sright"></aside></div></div>';
+  +'<div class="shome" id="shome"></div><div id="sresult"><div class="stabs" role="tablist"'+(EN?' hidden style="display:none"':'')+'>'+[['','전체'],['i','인터랙션'],['c','콘텐츠']].map(x=>'<button type="button" role="tab" data-t="'+x[0]+'">'+x[1]+'</button>').join('')+'<i class="tulw" aria-hidden="true"><i class="tul" id="stul"></i></i></div><div class="sres"><div class="sleft">'+box('i',LG('인터랙션','Interactions'),'<div id="sgrid"></div>')+(EN?'':box('c','콘텐츠','<ul class="citems" id="slist"></ul>'))+'<div class="sbx snone" id="snone"></div></div><span class="cdiv" aria-hidden="true"></span><aside class="cpop sright" id="sright"></aside></div></div>';
  const sf=$('sf'),q=$('sq'),ac=$('sac'),home=$('shome'),res=$('sresult'),gr=$('grid'),mark=document.createComment('grid');
  gr.before(mark);
  /* 인터랙션을 작게 보여 주는 그림: 카드의 데모를 복사(id 는 겹치지 않게 바꿈) */
@@ -732,6 +732,16 @@ const SR=(()=>{const esc=CNT.esc,M=$('smain'),B=document.body.classList,MAX=4,SI
  const fadeR=()=>{const r=home.querySelector('.srec');if(!r)return;const f=()=>r.classList.toggle('end',r.scrollLeft+r.clientWidth>=r.scrollWidth-4);r.addEventListener('scroll',f,{passive:true});f()};
  const drawHome=()=>{home.innerHTML=recs()+'<section class="ssec"><h2>'+LG('인기 콘텐츠','Popular searches')+'</h2><ol class="skw">'+TOPK.map((k,i)=>'<li><button type="button" data-q="'+k+'"><i>'+(i+1)+'</i>'+k+'</button></li>').join('')+'</ol></section><section class="ssec p"><h2>'+LG('추천 콘텐츠','Popular interactions')+'</h2><ul class="spk">'
    +(EN?popM(6).map(i=>'<li><div class="citem"><div class="tx">'+mrow(i)+'</div>'+th(i)+'</div></li>').join(''):BRUNCH.slice(0,6).map(a=>CNT.item(a,'recommend')).join(''))+'</ul></section>';fadeR()};
+ /* 탭 밑줄: 목록 탭(tabUl)과 같은 움직임. 결과가 처음 보일 때와 글꼴·크기가 바뀔 때는 바로 제자리 */
+ let ut=null,uk='';const ul=()=>{const u=$('stul'),t=res.querySelector('.stabs [aria-selected=true]'),w=t?t.offsetWidth:0;if(!w){ut=null;uk='';return}
+  const x=t.offsetLeft,n=x+'/'+w;if(n==uk&&t==ut)return;u.className='tul'+(ut&&ut!=t?(x>ut.offsetLeft?' r':' l'):'');u.style.left=x+'px';u.style.right=(320-x-w)+'px';ut=t;uk=n};
+ if(window.ResizeObserver){const o=new ResizeObserver(ul);res.querySelectorAll('.stabs button').forEach(b=>o.observe(b))}
+ /* 검색창 로고: zizi Logo Animation 과 같은 순서(통 튀어나오며 등장 → 눈 깜박 → 폴짝 돌기 → 반복). 검색을 열 때와 새로 검색할 때 처음부터(은지 2026-12-29) */
+ const lm=sf.querySelector('.mk');let lt=[];eyeSets.push(lm.querySelector('.eyes'));
+ const lset=c=>{lm.classList.remove('play','blink','z-rot');void lm.getBoundingClientRect();lm.classList.add(c)};
+ lm.addEventListener('animationend',e=>{const c={mB:'play',mBlink:'blink',zRot:'z-rot'}[e.animationName];if(c)lm.classList.remove(c)});
+ const lstop=()=>{lt.forEach(clearTimeout);lt=[];lm.classList.remove('play','blink','z-rot')};
+ const logo=()=>{lstop();if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;lset('play');for(let i=0;i<4;i++)lt.push(setTimeout(()=>lset('blink'),1800+i*3000),setTimeout(()=>lset('z-rot'),2900+i*3000));lt.push(setTimeout(logo,14400))};
  /* 찾기 */
  const raw=d=>(d.label+' '+d.c+' '+(KW[d.n]||'')+' '+(MO[d.n]||[]).slice(0,2).join(' ')).toLowerCase();
  const findI=k=>D.map((d,i)=>i).filter(i=>hasW(raw(D[i]),k)||norm(k).length>3&&D[i].key.includes(norm(k)));
@@ -740,7 +750,7 @@ const SR=(()=>{const esc=CNT.esc,M=$('smain'),B=document.body.classList,MAX=4,SI
  /* 결과의 인터랙션은 목록 카드(#grid)를 그대로 옮겨 와서 움직임·메뉴가 똑같이 동작함. 나가면 제자리로 */
  const gridBack=()=>{if(gr.parentNode==mark.parentNode)return;mark.after(gr);gr.querySelectorAll('.card').forEach(c=>{c.style.order='';c.hidden=false});render()};
  const draw=()=>{const{q:k,t}=st,I=sortI(findI(k)),C=EN?[]:ART.filter(a=>CNT.has(a,k)).sort(sort.c=='pop'?CNT.byPop:CNT.byNew),one=EN||t;
-  res.querySelectorAll('.stabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==t));
+  res.querySelectorAll('.stabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==t));ul();
   const show=(k2,X,n)=>{const s=$('sb'+k2);if(!s)return 0;const on=X.length>0&&(!t||t==k2),m=s.querySelector('.smore');s.hidden=!on;s.querySelector('.n').textContent=EN?X.length+' result'+(X.length==1?'':'s'):'총 '+numK(X.length)+'건';m.style.display=!one&&X.length>MAX?'':'none';m.textContent=n+' '+numK(X.length)+'건 모두 보기';return on?1:0};
   const a=show('i',I,'인터랙션'),b=show('c',C,'콘텐츠');
   if(a){$('sgrid').append(gr);const V=one?I:I.slice(0,MAX);gr.querySelectorAll('.card').forEach(c=>{const o=V.indexOf(+c.dataset.i);c.hidden=o<0;c.style.order=o<0?'':o});const e=$('empty');if(e)e.hidden=true}else gridBack();
@@ -786,9 +796,9 @@ const SR=(()=>{const esc=CNT.esc,M=$('smain'),B=document.body.classList,MAX=4,SI
  const ks=()=>location.hash;
  return{at:()=>!!loc(),back:()=>{const y=bk;bk=null;return y},
   route:()=>{const s=loc(),was=B.contains('is-sch');if(was&&key)sY[key]=scrollY;
-   if(!s){if(was){B.remove('is-sch','sch-res');gridBack();shut();if(bk==null)bk=from&&from.u==location.href?from.y:null;if(bk==null&&!cloc()&&midx()<0)bk=0;$('sch').setAttribute('aria-label',LG('검색','Search'))}key='';fwd=false;return false}
+   if(!s){if(was){lstop();B.remove('is-sch','sch-res');gridBack();shut();if(bk==null)bk=from&&from.u==location.href?from.y:null;if(bk==null&&!cloc()&&midx()<0)bk=0;$('sch').setAttribute('aria-label',LG('검색','Search'))}key='';fwd=false;return false}
    B.remove('is-cnt','is-art','is-solo','is-lt');$('aside').classList.remove('on');solo.hidden=true;gr.querySelectorAll('.card.on').forEach(c=>c.classList.remove('on'));
-   B.add('is-sch');B.toggle('sch-res',!!s.q);st=s;q.value=s.q;has();shut();home.hidden=!!s.q;res.hidden=!s.q;home.style.display=s.q?'none':'';
+   B.add('is-sch');B.toggle('sch-res',!!s.q);if(!was||!st||st.q!=s.q)logo();st=s;q.value=s.q;has();shut();home.hidden=!!s.q;res.hidden=!s.q;home.style.display=s.q?'none':'';
    if(s.q){draw();drawRight()}else{gridBack();drawHome()}
    $('sch').setAttribute('aria-label',s.q?LG('검색','Search'):LG('검색 닫기','Close search'));
    document.title=(s.q?LG('‘'+s.q+'’ 검색 결과','Results for “'+s.q+'”'):LG('검색','Search'))+' · zizi Design Lab';
