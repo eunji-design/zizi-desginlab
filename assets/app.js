@@ -833,7 +833,7 @@ const route0=()=>{if(CNT.route()){lang(-1);return}const i=midx();lang(i);
 
 $('soloCopy').innerHTML=A.copy+'JSON';$('soloCssCopy').innerHTML=A.copy+'CSS';$('soloCssCopy').addEventListener('click',()=>copyText(cssOf(solo.dataset.i)));$('soloCopy').addEventListener('click',()=>copyText(jsonOf(solo.dataset.i)));
 /* 모바일에서는 전체 보기 줄이 헤더 안(탭 자리)에 붙음 */
-{const m=matchMedia('(max-width:720px)'),b=$('soloBack'),k=$('aback'),w=k.parentElement,f=()=>{if(m.matches)nav.append(b,k);else{$('soloT').before(b);w.prepend(k)}onS()};f();m.addEventListener('change',f)}
+{const m=matchMedia('(max-width:720px)'),b=$('soloBack'),f=()=>{if(m.matches)nav.append(b);else $('soloT').before(b);onS()};f();m.addEventListener('change',f)}
 $('soloBack').addEventListener('click',e=>{e.preventDefault();history.pushState('',document.title,REAL?HOME:location.pathname+location.search);dispatchEvent(new Event('zzurl'));route()});
 grid.addEventListener('click',e=>{if(document.body.classList.contains('is-solo')||e.target.closest('.acts,.ctl,.inf,.pop'))return;const c=e.target.closest('.card');if(!c)return;const a=e.target.closest('h3 a');if(a&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;if(a)e.preventDefault();
  const d=D[+c.dataset.i];if(REAL){history.pushState('','',murl(d));dispatchEvent(new Event('hashchange'))}else location.hash='#/'+d.n},true);
@@ -1062,7 +1062,7 @@ grid.addEventListener('pointerout',e=>{const b=e.target.closest('.hbtn');if(b&&!
 hvRun('.hwrap:not(.prs)');setInterval(()=>hvRun('.hwrap:not(.prs)'),2000);hvRun('.hwrap.prs');setInterval(()=>hvRun('.hwrap.prs'),3000);
 const closePops=x=>grid.querySelectorAll('.ctl.open').forEach(w=>{if(w!==x){w.classList.remove('open');w.querySelector('.clb').setAttribute('aria-expanded','false')}});
 grid.addEventListener('click',e=>{const w=e.target.closest('.ctl');if(!w)return;const i=w.dataset.i,c=CFG[i];
- if(e.target.closest('.clb')){const o=!w.classList.contains('open');closePops(w);w.classList.toggle('open',o);w.querySelector('.clb').setAttribute('aria-expanded',o);if(o){const hx=w.querySelector('.pop input[type=text][data-k=a]');setTimeout(()=>{hx.focus();hx.select()})}return}
+ if(e.target.closest('.clb')){const o=!w.classList.contains('open');closePops(w);w.classList.toggle('open',o);w.querySelector('.clb').setAttribute('aria-expanded',o);if(o){const hx=w.querySelector('.pop input[type=text][data-k=a]');setTimeout(()=>{hx.focus({preventScroll:true});hx.select();if(document.body.classList.contains('is-solo'))w.querySelector('.pop').scrollIntoView({block:'nearest',behavior:'smooth'})})}return}
  const sb=e.target.closest('.seg button');if(sb){c.mode=sb.dataset.m;c.touched=1;/* 텍스트 카드(cfg.g): 기본 색 그대로 Gradient를 고르면 블루→보라로 시작, 다시 Solid를 고르면 기본 색(다크 모드 대응)으로 */
   const d0=D[i].cfg;if(d0.g){if(c.mode=='gradient'){if(c.a==d0.a&&c.b==d0.b)[c.a,c.b]=d0.g}else if(c.a==d0.g[0]&&c.b==d0.g[1]){c.a=d0.a;c.b=d0.b}
    if(c.a==d0.a&&c.b==d0.b&&(c.mode=='solid'||c.mode==d0.mode)&&(c.ao==null||c.ao>=100)&&(c.bo==null||c.bo>=100))c.touched=0}
