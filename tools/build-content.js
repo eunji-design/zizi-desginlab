@@ -31,7 +31,7 @@ const page=(o)=>{let s=src;
 const ENHTML=[['aria-label="zizi 메인으로"','aria-label="zizi home"'],['aria-label="라이트·다크 모드 전환"','aria-label="Switch light and dark mode"'],['id="sch" aria-label="검색"','id="sch" aria-label="Search"'],
  ['aria-label="메뉴"','aria-label="Menu"'],['>인터랙션</a>','>Interactions</a>'],['>콘텐츠</a>',' hreflang="ko">Articles (Korean)</a>'],['id="chips" role="group" aria-label="종류"','id="chips" role="group" aria-label="Type"'],
  ['id="smain" aria-label="검색"','id="smain" aria-label="Search"'],
- [/전체 보기<\/a>\s*(?=<h[12] class="solo-t")/,'View all</a>\n  '],['aria-label="JSON 스펙"','aria-label="JSON spec"'],
+ [/전체 보기<\/a>\s*(?=<\/header>)/,'View all</a>\n  '],['aria-label="JSON 스펙"','aria-label="JSON spec"'],
  ['파란 배경의 motion 값만 구현에 쓰고, 나머지는 참고용이에요. <br class="mbr">{ } 안의 값은 서비스에 맞게 바꿔 주세요.','Use the motion values on the blue background to build it. The rest is for reference. Replace the values in { } with your own.'],
  ['움직임만 담긴 코드예요. <br class="mbr">클래스 이름을 원하는 요소에 붙여서 쓰세요.','Motion only. Add the class names to your own elements.'],
  ['반복은 줄이고, <br class="mbr">사용자 문제 해결에 집중하기 위한 디자인 실험실','Less repetition, <br class="mbr">more focus on solving user problems'],
