@@ -901,6 +901,8 @@ body.is-solo .card.on .ctl .szb input{width:30px}
 body.is-solo .card.on .ctl .sw{width:18px;height:18px}
 body.is-solo .card.on .ctl{left:50%;right:auto;transform:translateX(-50%);gap:8px}
 body.is-solo .card.on .ctl .rst{margin:0 0 0 4px}
+/* 상세의 컬러 팝오버: 컬러 필드 바로 아래에 같은 폭으로(은지 2026-12-29) */
+body.is-solo .card.on .pop{left:98px;right:32px;top:52px;width:auto}
 .solo{margin:38px 0 0;display:flex;flex-direction:column;gap:14px}
 .solo[hidden]{display:none}
 .solo .sh2{margin-top:24px}
@@ -930,7 +932,7 @@ body.is-solo .card.on .ctl .rst{margin:0 0 0 4px}
 .ctl .rst{transform-origin:48% 50%;margin-left:auto;margin-right:0;flex:none;display:grid;place-items:center;width:18px;height:18px;padding:0;border:0;background:none;color:var(--tx1)}
 .ctl .rst svg{display:block}
 /* 컬러 팝오버: 단색/그라데이션 */
-.pop{position:absolute;left:86px;top:44px;width:217px;padding:10px;border-radius:16px;background:var(--cb);box-shadow:0 4px 16px rgba(0,0,0,.12);display:none;flex-direction:column;gap:8px;font-size:12px;line-height:16px;font-weight:calc(500 + var(--fw));color:var(--tx1)}
+.pop{scroll-margin:24px;position:absolute;left:86px;top:44px;width:217px;padding:10px;border-radius:16px;background:var(--cb);box-shadow:0 4px 16px rgba(0,0,0,.12);display:none;flex-direction:column;gap:8px;font-size:12px;line-height:16px;font-weight:calc(500 + var(--fw));color:var(--tx1)}
 .ctl.open .pop{display:flex}
 .card:has(.ctl.open){position:relative;z-index:20}
 /* Safari: 애니메이션 중인 dim(inset -1000px)이 overflow hidden + 둥근 모서리를 뚫고 화면 전체를 덮는 문제 → clip-path로 확실히 자름 */
@@ -1047,7 +1049,7 @@ body.is-art .nav .shade{display:none}
 .ahero::after{inset:auto 0 0 0;height:191px;border-radius:0;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.4))}
 .ahero .wv{position:absolute;width:1700px;height:700px;right:-380px;top:-420px;border-radius:50%;background:rgba(255,255,255,.1)}
 .ahero .wrap{position:relative;z-index:1;height:100%}
-.aback{position:absolute;left:0;top:74px;display:flex;align-items:center;gap:4px;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:inherit;text-decoration:none}
+.aback{display:none;align-items:center;gap:4px;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:inherit;text-decoration:none}
 .aacts{position:absolute;right:0;top:76px;display:flex;align-items:center;gap:14px}
 .aacts button,.aside button{display:flex;align-items:center;gap:4px;border:0;background:none;padding:0;font:inherit;color:inherit}
 .aacts button{font-size:14px;line-height:20px;letter-spacing:-.3px}
@@ -1120,12 +1122,15 @@ body.is-art.is-lt .nav:not(.scrolled,.fd) .logo .wm-d{display:block}body.is-art.
 .abody,.arel{position:relative;z-index:1}
 body.is-art .abody{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(-68px -100vmax -70px)}
 body.is-art .arel{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
-.nav .aback{display:none}
+/* 전체 보기 줄은 PC도 헤더에 붙어 스크롤해도 남음(은지 2026-12-29 21:31). 글래스는 헤더의 한 장(.nav::before)이 같이 덮음 */
+body.is-art .nav .aback{display:flex;align-self:flex-start;box-sizing:border-box;height:62px;padding:19px 0;margin-left:max(20px,calc(50% - 558px));color:var(--tx2);pointer-events:auto;transition:color .3s ease}
+@media (hover:hover) and (pointer:fine){body.is-art .nav:is(.scrolled,.fd) .aback:hover{color:var(--tx1)}}
+body.is-art .nav:not(.scrolled,.fd) .aback{color:#FBFCFD;text-shadow:0 0 10px rgba(59,68,83,.6),0 0 2px rgba(59,68,83,.45)}body.is-art.is-lt .nav:not(.scrolled,.fd) .aback{color:#3B4453;text-shadow:0 0 8px #fff}
+body.is-art .ahero{margin-top:-118px}body.is-art .aprog{top:118px}
 /* 모바일 상세 시안 (350:7993): 전체 보기 줄은 헤더 안에 붙고(52), 제목 24/36 */
 @media (max-width:720px){
 /* 글 상세에서는 전체 보기 아래 선 없음 (은지 2026-12-25) */
-body.is-art .nav .aback{display:flex;align-self:flex-start;position:relative;left:0;top:0;height:52px;padding:14px 20px;box-sizing:border-box;color:var(--tx2);pointer-events:auto;transition:color .3s ease}
-body.is-art .nav:not(.scrolled,.fd) .aback{color:#FBFCFD;text-shadow:0 0 10px rgba(59,68,83,.6),0 0 2px rgba(59,68,83,.45)}body.is-art.is-lt .nav:not(.scrolled,.fd) .aback{color:#3B4453;text-shadow:0 0 8px #fff}
+body.is-art .nav .aback{height:52px;padding:14px 20px;margin-left:0}
 body.is-art .ahero{margin-top:-108px}
 /* 좋아요·공유는 스크롤하면 바닥에서 올라오는 바 (350:8954) */
 .aacts{display:none}
@@ -1250,7 +1255,7 @@ body.is-solo .card.on .ctl .szb input{flex:1;width:0;font-size:14px}
 body.is-solo .card.on .ctl .rst{display:flex;align-items:center;gap:4px;align-self:center;width:auto;height:36px;white-space:nowrap;margin:0;padding:8px;font-size:14px;line-height:20px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px}
 body.is-solo .card.on .ctl .rst::after{content:"새로고침"}
 html[lang=en] body.is-solo .card.on .ctl .rst::after{content:"Reset"}
-body.is-solo .card.on .pop{left:0;right:0;top:auto;bottom:calc(100% + 8px);width:auto}
+body.is-solo .card.on .pop{left:0;right:0;top:112px}
 body.is-solo .card.on :is(.aic,.nrm){--z:1.1}
 body.is-solo .card.on :is(.snp,.stn){top:46px}body.is-solo .card.on .mdl{inset:50px 24px 187px}body.is-solo .card.on .swv i{height:calc(240px*var(--s))}
 .solo{margin-top:36px;gap:16px}.solo .sh2{margin-top:20px}.solo .sg{margin-top:-12px;font-size:13px;line-height:18px}
