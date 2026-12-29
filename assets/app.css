@@ -1319,7 +1319,7 @@ body.sch-res::before{content:"";position:absolute;z-index:-1;top:0;left:0;right:
 html[lang=en] body.sch-res::before{height:142px}html[lang=en] .sres{margin-top:40px}
 /* 검색 후: 입력칸 보더는 linePrimary(은지 2026-12-29) */
 body.sch-res .sf .sf-box{border-color:var(--line);background:var(--sfb)}
-body.sch-res .sf{width:min(656px,100%);margin:10px 0 18px}
+body.sch-res .sf{width:min(720px,100%);margin:10px 0 18px}
 .stabs{position:relative;display:flex;gap:28px;height:53px;padding-top:6px;box-sizing:border-box}
 .stabs::after{content:"";position:absolute;bottom:-1px;left:50%;width:100vw;margin-left:-50vw;height:1px;background:var(--line2)}
 .stabs button{position:relative;height:38px;padding:4px 0 10px;border:0;background:none;font:inherit;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:var(--tx1)}
@@ -1327,7 +1327,7 @@ body.sch-res .sf{width:min(656px,100%);margin:10px 0 18px}
 .stabs .tulw{bottom:9px}
 .sres{display:flex;gap:80px;align-items:flex-start;margin-top:23px}
 .sleft{flex:1 1 720px;min-width:0;display:flex;flex-direction:column;gap:20px}
-.sbx{border:1px solid var(--line);background:var(--card-p);transition:background-color .3s;border-radius:28px;padding:28px}.sbx[hidden]{display:none}
+.sbx{border:1px solid var(--line);background:var(--bg);box-shadow:0 4px 28px rgba(35,51,85,.08);transition:background-color .3s;border-radius:28px;padding:28px}.sbx[hidden]{display:none}
 .sbx>h2{margin:0;font-size:20px;line-height:30px;font-weight:calc(600 + var(--fw));letter-spacing:-.3px;color:var(--tx1);width:fit-content}
 .sbx .cbar{margin:8px 0 24px;padding-bottom:20px;border-bottom:1px solid var(--line2)}
 .sbx .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
@@ -1362,7 +1362,7 @@ body.is-sch:not(.sch-res)::before{top:0;left:0;right:0;width:auto;height:190px;m
 body.sch-res .sf{height:48px;margin:9px 0}body.sch-res .sf-row{height:46px}
 .stabs{height:43px;padding-top:4px}.stabs .tulw{bottom:1px}
 .sres{display:block;margin-top:20px}.sleft{gap:40px}
-.sbx{border:0;border-radius:0;padding:0;position:relative;background:none}
+.sbx{border:0;border-radius:0;padding:0;position:relative;background:none;box-shadow:none}
 body.sch-res::before{height:165px}html[lang=en] body.sch-res::before{height:122px}html[lang=en] .sres{margin-top:29px}
 .sbx:not([hidden])~.sbx:not([hidden]){padding-top:46px}.sbx:not([hidden])~.sbx:not([hidden])::before{content:"";position:absolute;top:0;left:-20px;right:-20px;height:6px;background:#f6f8fa}:root[data-mode=dark] .sbx::before{background:#000!important}
 .sbx>h2{font-size:18px;line-height:26px}.sbx .cbar{margin:6px 0 20px;padding-bottom:16px}
