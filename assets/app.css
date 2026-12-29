@@ -1006,13 +1006,13 @@ body.is-art #art{display:block}
 .cdiv{flex:none;align-self:stretch;width:1px;background:var(--line);margin:0 -.5px}
 .cpop{flex:0 0 340px;position:sticky;top:min(136px,calc(100vh - var(--ph,0px) - 24px))}
 .ch2{margin:0;font-size:18px;line-height:26px;font-weight:calc(600 + var(--fw));letter-spacing:-.3px;color:var(--tx1)}
-.cbar{display:flex;align-items:center;justify-content:space-between;margin:20px 0 18px;font-size:14px;line-height:20px;letter-spacing:-.3px;color:var(--tx1)}
+.cbar{display:flex;align-items:center;justify-content:space-between;margin:20px 0 18px;font-size:14px;line-height:20px;letter-spacing:-.3px;color:var(--tx2)}
 .csort{position:relative}
 .csort>button{display:flex;align-items:center;gap:2px;border:0;background:none;padding:0;font:inherit;color:inherit}
 .csort>button svg{transition:transform .3s ease}.csort.open>button svg{transform:rotate(180deg)}
 .csort ul{position:absolute;right:0;top:28px;margin:0;padding:6px;list-style:none;min-width:96px;background:var(--card-p);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,.08);z-index:5;display:none}
 .csort.open ul{display:block}
-.csort li{padding:7px 10px;border-radius:8px;white-space:nowrap;transition:background-color .3s ease}
+.csort li{color:var(--tx1);padding:7px 10px;border-radius:8px;white-space:nowrap;transition:background-color .3s ease}
 @media (hover:hover) and (pointer:fine){.csort li:hover{background:var(--line2)}}.csort li[aria-selected=true]{font-weight:calc(600 + var(--fw))}
 .citems{display:flex;flex-direction:column;gap:24px;margin:0;padding:0;list-style:none}
 .citem{display:flex;gap:16px;align-items:center;text-decoration:none;color:inherit}
@@ -1311,7 +1311,7 @@ body.is-sch:not(.sch-res)::before{content:"";position:absolute;z-index:-1;top:-7
 .spk .citem :is(.cth,.sth){order:-1;width:64px;height:64px;border-radius:14px}
 /* 검색 후: 입력칸 보더는 linePrimary(은지 2026-12-29) */
 body.sch-res .sf .sf-box{border-color:var(--line);background:var(--sfb)}
-body.sch-res .sf{width:min(738px,100%);margin:10px 0 18px}
+body.sch-res .sf{width:min(656px,100%);margin:10px 0 18px}
 .stabs{position:relative;display:flex;gap:28px;height:53px;padding-top:6px;box-sizing:border-box}
 .stabs::after{content:"";position:absolute;bottom:-1px;left:50%;width:100vw;margin-left:-50vw;height:1px;background:var(--line2)}
 .stabs button{position:relative;height:38px;padding:4px 0 10px;border:0;background:none;font:inherit;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:var(--tx1)}
@@ -1319,11 +1319,11 @@ body.sch-res .sf{width:min(738px,100%);margin:10px 0 18px}
 .stabs .tulw{bottom:9px}
 .sres{display:flex;gap:60px;align-items:flex-start;margin-top:23px}
 .sleft{flex:1 1 656px;min-width:0;display:flex;flex-direction:column;gap:20px}
-.sbx{border:1px solid var(--line);border-radius:32px;padding:28px}.sbx[hidden]{display:none}
+.sbx{border:1px solid var(--line);border-radius:28px;padding:28px}.sbx[hidden]{display:none}
 .sbx>h2{margin:0;font-size:20px;line-height:30px;font-weight:calc(600 + var(--fw));letter-spacing:-.3px;color:var(--tx1);width:fit-content}
 .sbx .cbar{margin:8px 0 24px;padding-bottom:20px;border-bottom:1px solid var(--line2)}
 .sbx .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 16px}
-.smore{display:block;width:100%;margin-top:40px;padding:22px 10px;border:0;border-radius:14px;background:var(--card-3);font:inherit;font-size:15px;line-height:22px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:var(--tx1);transition:background-color .3s ease}
+.smore{display:block;width:100%;margin-top:40px;padding:20px 10px;border:0;border-radius:14px;background:var(--card-3);font:inherit;font-size:15px;line-height:22px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:var(--tx1);transition:background-color .3s ease}
 @media (hover:hover) and (pointer:fine){.smore:hover{background:var(--line2)}}
 .snone{padding:72px 20px;text-align:center;font-size:14px;line-height:20px;letter-spacing:-.3px;color:var(--tx2)}.snone b{display:block;margin-bottom:6px;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));color:var(--tx1);overflow-wrap:anywhere}
 .cpop.sright{position:static;flex:0 0 340px;display:flex;flex-direction:column;gap:48px}
