@@ -3,7 +3,7 @@
 --bg:#fff;--line:#e6e9ef;--card-t:#fbfcfd;--card-3:#f6f8fa;--card-p:#fff;--tx1:#3b4453;--tx2:#697383;--tx-dis:#b4bcc7;
 --snack:#2f3742;--track:#e6e9ef;
 --chip-on:#2f3742;--btn:#3b4453;--btn-h:#2f3742;--btn-tx:#fbfcfd;--chip-on-h:#3b4453;--chip-on-tx:#f1f3f7;--chip:#f1f3f7;--chip-h:#e6e9ef;--chip-tx:#495363;
---line2:#f1f3f7;--tx3:#a4adbb;--blue:#0084ff;--lkh:#0561ca;--sky:#63beff;--dim:#3b4453;--card-w:#fff;--card-h:#f6f8fa;--act:#2f3742;--act-h:#3b4453;--cir:#e6e9ef;--mdim:rgba(59,68,83,.4);--k:1;--cur:auto}
+--line2:#f1f3f7;--tx3:#a4adbb;--blue:#0084ff;--lkh:#0561ca;--sky:#63beff;--dim:#3b4453;--card-w:#fff;--card-h:#f6f8fa;--act:#3b4453;--act-h:#495363;--cir:#e6e9ef;--mdim:rgba(59,68,83,.4);--k:1;--cur:auto}
 :root[data-mode=dark]{color-scheme:dark;--mdim:rgba(30,35,42,.9);
 --bg:#13171c;--line:#2f3742;--card-t:#20272f;--card-3:#20272f;--card-p:#20272f;--tx1:#f1f3f7;--tx2:#b4bcc7;--tx-dis:#495363;
 --snack:#3b4453;--track:#2f3742;--line2:#242b34;--tx3:#697383;--blue:#56adff;--lkh:#2795fb;--card-w:#20272f;--card-h:#262e37;--act:#3b4453;--act-h:#495363;--cir:#3b4453;
@@ -933,7 +933,8 @@ body.is-solo .card.on .pop{left:98px;right:32px;top:52px;width:auto}
 .ctl .rst{transform-origin:48% 50%;margin-left:auto;margin-right:0;flex:none;display:grid;place-items:center;width:18px;height:18px;padding:0;border:0;background:none;color:var(--tx1)}
 .ctl .rst svg{display:block}
 /* 컬러 팝오버: 단색/그라데이션 */
-.pop{scroll-margin:24px;position:absolute;left:86px;top:44px;width:217px;padding:10px;border-radius:16px;background:var(--cb);box-shadow:0 4px 16px rgba(0,0,0,.12);display:none;flex-direction:column;gap:8px;font-size:12px;line-height:16px;font-weight:calc(500 + var(--fw));color:var(--tx1)}
+/* 바탕은 cardPrimary, 라인은 linePrimary(은지 2026-12-29 21:41) */
+.pop{--cb:var(--card-w);border:1px solid var(--line);scroll-margin:24px;position:absolute;left:86px;top:44px;width:217px;padding:10px;border-radius:16px;background:var(--cb);box-shadow:0 4px 16px rgba(0,0,0,.12);display:none;flex-direction:column;gap:8px;font-size:12px;line-height:16px;font-weight:calc(500 + var(--fw));color:var(--tx1)}
 .ctl.open .pop{display:flex}
 .card:has(.ctl.open){position:relative;z-index:20}
 /* Safari: 애니메이션 중인 dim(inset -1000px)이 overflow hidden + 둥근 모서리를 뚫고 화면 전체를 덮는 문제 → clip-path로 확실히 자름 */
@@ -947,10 +948,7 @@ body.is-solo .card.on .thumb:has(.alt,.mdl){clip-path:inset(0 round 40px)}
 .pop .seg{display:flex;padding:2px;border-radius:8px;background:var(--track)}
 .pop .seg button{flex:1;height:26px;border:0;border-radius:6px;background:none;font:inherit;color:var(--tx2);transition:background-color .3s ease,color .3s ease}
 .pop .seg button[aria-pressed=true]{background:var(--cb);color:var(--tx1);box-shadow:0 1px 3px rgba(0,0,0,.1)}
-/* 다크: 팝오버 배경(#2F3742)과 트랙·테두리 색이 같아 안 보이던 문제 → 트랙은 더 어둡게, 선택 탭·입력 테두리는 더 밝게 */
-:root[data-mode=dark] .pop .seg{background:#20272F}
 :root[data-mode=dark] .pop .seg button[aria-pressed=true]{background:#3B4453;box-shadow:none}
-:root[data-mode=dark] .pop .hxi,:root[data-mode=dark] .pop .hxi .op{border-color:#3B4453}
 .pop .row{display:flex;align-items:center;gap:8px}
 .pop .row[hidden]{display:none}
 .pop.mc .row .k{width:42px;white-space:nowrap}
