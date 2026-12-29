@@ -833,7 +833,7 @@ const route0=()=>{if(CNT.route()){lang(-1);return}const i=midx();lang(i);
 
 $('soloCopy').innerHTML=A.copy+'JSON';$('soloCssCopy').innerHTML=A.copy+'CSS';$('soloCssCopy').addEventListener('click',()=>copyText(cssOf(solo.dataset.i)));$('soloCopy').addEventListener('click',()=>copyText(jsonOf(solo.dataset.i)));
 /* 모바일에서는 전체 보기 줄이 헤더 안(탭 자리)에 붙음 */
-{const m=matchMedia('(max-width:720px)'),b=$('soloBack'),f=()=>{if(m.matches)nav.append(b);else $('soloT').before(b);onS()};f();m.addEventListener('change',f)}
+{const m=matchMedia('(max-width:720px)'),k=$('aback'),w=k.parentElement,f=()=>{if(m.matches)nav.append(k);else w.prepend(k);onS()};f();m.addEventListener('change',f)}
 $('soloBack').addEventListener('click',e=>{e.preventDefault();history.pushState('',document.title,REAL?HOME:location.pathname+location.search);dispatchEvent(new Event('zzurl'));route()});
 grid.addEventListener('click',e=>{if(document.body.classList.contains('is-solo')||e.target.closest('.acts,.ctl,.inf,.pop'))return;const c=e.target.closest('.card');if(!c)return;const a=e.target.closest('h3 a');if(a&&(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey))return;if(a)e.preventDefault();
  const d=D[+c.dataset.i];if(REAL){history.pushState('','',murl(d));dispatchEvent(new Event('hashchange'))}else location.hash='#/'+d.n},true);
