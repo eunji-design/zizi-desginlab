@@ -89,7 +89,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 
 /* ===== card (hover=false / true) ===== */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}
-.card{display:flex;flex-direction:column;gap:10px}
+.card{display:flex;flex-direction:column;gap:12px}
 .card[hidden]{display:none}
 .thumb{position:relative;height:220px;border-radius:20px;border:1px solid var(--line);--tb:var(--card-w);--card-p:var(--tb);background:var(--tb);transition:--tb .3s ease;overflow:hidden;display:grid;place-items:center}
 /* 카드 배경은 모두 cardPrimary(은지 2026-12-28) */
@@ -109,6 +109,8 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .meta{display:flex;align-items:center;gap:12px;padding:0 8px}
 /* 테스트: 호버 시 컴포넌트명 메인 컬러 */
 .meta h3{transition:color .3s ease}
+/* 이름 아래 한 줄 설명 (은지 2026-12-30 16:02, 피그마 435:6884·57:6846): 13/18 Regular textSecondary, 이름과 4 간격. 넘치면 … */
+.card .ds{margin:-8px 0 0;padding:0 8px;font-size:13px;line-height:18px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (hover:hover) and (pointer:fine){.card:hover .meta h3,.card:focus-within .meta h3{color:var(--blue)}}
 .meta h3{flex:1;margin:0;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));color:var(--tx1)}
 .views{display:flex;align-items:center;gap:4px;font-size:14px;line-height:20px;font-weight:calc(400 + var(--fw));letter-spacing:-.3px;color:var(--tx3)}
@@ -296,6 +298,21 @@ html:not(.ios) :is(#ashr,#ashr2) .s-i{display:none}html:not(.ios) :is(#ashr,#ash
 @keyframes tswIn{from{opacity:0;transform:translateY(.45em);filter:blur(calc(5px*var(--s)))}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes tswOut{to{opacity:0;transform:translateY(-.7em);filter:blur(calc(3px*var(--s)))}}
 @media (prefers-reduced-motion:reduce){.txa *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* TextSlot (은지 2026-12-30 15:56, 슬롯머신): 칸마다 글자 띠가 돌다가 왼쪽부터 .35s 간격으로 멈춰 단어가 됨. 살짝 지나쳤다가 돌아옴 */
+.tsm{--s:1;--a:#0084FF;--b:var(--a);display:flex;gap:calc(6px*var(--s));border:0;background:none;padding:0;font-family:inherit;font-weight:calc(800 + var(--fw));font-size:calc(30px*var(--s));line-height:calc(48px*var(--s));color:var(--a)}
+:root[data-mode=dark] .tsm:not(.cu){--a:#56ADFF}
+.tsm .ce{display:block;width:calc(40px*var(--s));height:calc(48px*var(--s));overflow:hidden;border-radius:calc(10px*var(--s));background:#F1F3F7;text-align:center}
+:root[data-mode=dark] .tsm .ce{background:#2F3742}
+.tsm .rl,.tsm .rl b{display:block;font-weight:inherit}.tsm .rl b{height:calc(48px*var(--s))}
+.tsm.gr .ce{color:color-mix(in srgb,var(--b) calc(var(--j)*33.33%),var(--a))}
+/* TextRolling (은지 2026-12-30 15:56, 텍스트 롤링): 문구가 통째로 위로 밀려 나가고 다음 문구가 아래에서 올라옴. TextSwap과 달리 흐림·글자별 움직임 없이 줄 단위 */
+.trl{--s:1;--a:#3B4453;--b:var(--a);display:grid;justify-items:center;height:calc(30px*var(--s));overflow:hidden;border:0;background:none;padding:0;font-family:inherit;font-weight:calc(700 + var(--fw));font-size:calc(22px*var(--s));line-height:calc(30px*var(--s));letter-spacing:-.4px;color:var(--a);white-space:pre}
+:root[data-mode=dark] .trl:not(.cu){--a:#F1F3F7}
+.trl .w{grid-area:1/1;opacity:0;transform:translateY(100%)}
+.trl .w.in,.trl .w.go{transition:transform calc(.55s*var(--k)) cubic-bezier(.3,.9,.3,1),opacity calc(.4s*var(--k)) ease}
+.trl .w.in{opacity:1;transform:none}.trl .w.go{transform:translateY(-100%)}
+.trl.gr .w{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:reduce){.trl .w.in,.trl .w.go{transition:none}}
 /* RadialDotLoader (Figma 114:12763 "방사형 원", type=Loading): 60 프레임, 6px 점 8개. 한 점으로 모여 있다가 반지름 18로 퍼지며 방사형 원이 되고, 한 바퀴 굴러간 뒤 다시 모임 (2.4s 루프) */
 .rdl{--s:1;--a:#0084FF;--b:var(--a);width:calc(60px*var(--s));height:calc(60px*var(--s));display:block;overflow:visible}
 :root[data-mode=dark] .rdl:not(.cu){--a:#56ADFF}
@@ -842,6 +859,24 @@ body.is-solo .card.on .snp,body.is-solo .card.on .stn{inset:auto;left:calc(50% -
 .slot b,.slot .cm{display:block;height:calc(30px*var(--s));font-weight:inherit}
 .slot .cm{margin-right:.4px}
 :root[data-mode=dark] .slot:not(.cu){--a:var(--card-p);--b:var(--tx1)}
+/* DrumRolling (은지 2026-12-30 16:21, 피그마 435:7235): 면 14개를 원통으로 세우고 1.3s마다 한 칸(25.714deg)씩 위로 굴림. 가운데는 진하고 멀어질수록 면·숫자가 함께 옅어짐(16:27, 고정 마스크 × 면별 투명도) */
+.drm{--s:1;--n:0;--a:#0084FF;--b:var(--a);display:block;position:relative;width:calc(103px*var(--s));height:calc(154px*var(--s));-webkit-mask-image:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.5) 10%,#000 35%,#000 65%,rgba(0,0,0,.5) 90%,rgba(0,0,0,.22));mask-image:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.5) 10%,#000 35%,#000 65%,rgba(0,0,0,.5) 90%,rgba(0,0,0,.22));border:0;background:none;padding:0;font-family:inherit;font-weight:calc(500 + var(--fw));font-size:calc(20px*var(--s));line-height:calc(46px*var(--s));letter-spacing:-.4px;font-variant-numeric:tabular-nums;color:#fff;perspective:calc(189px*var(--s))}
+:root[data-mode=dark] .drm:not(.cu){--a:#56ADFF}
+.drm .dr{position:absolute;inset:calc(54px*var(--s)) 0;transform-style:preserve-3d;transform:translateZ(calc(-110.5px*var(--s))) rotateX(calc(var(--n)*25.7143deg));transition:transform calc(.8s*var(--k)) cubic-bezier(.34,1.3,.5,1)}
+.drm .f{position:absolute;inset:0;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateX(calc(var(--i)*-25.7143deg)) translateZ(calc(110.5px*var(--s)))}
+.drm .f::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:calc(8px*var(--s));background:var(--a);opacity:0;transition:opacity calc(.8s*var(--k)) ease}
+.drm .f.d0::before{opacity:1}.drm .f.d1::before{opacity:.55}.drm .f.d2::before{opacity:.35}
+.drm .f b{position:relative;font-weight:inherit}
+.drm.gr .f::before{background:linear-gradient(90deg,var(--a),var(--b))}
+@media (prefers-reduced-motion:reduce){.drm .dr,.drm .f::before{transition:none}}
+/* NumberTicker (은지 2026-12-30 15:56, 롤링 넘버): 값이 바뀌면 바뀐 자릿수만 그 숫자까지 굴러감. 오른쪽부터 .06s씩 늦게. NumberSlot(여러 바퀴 도는 잭팟)과 달리 짧게 한 번만 */
+.ntk{--s:1;--a:#3B4453;--b:var(--a);display:flex;border:0;background:none;padding:0;font-family:inherit;font-weight:calc(800 + var(--fw));font-size:calc(22px*var(--s));line-height:calc(30px*var(--s));letter-spacing:-.4px;font-variant-numeric:tabular-nums;color:var(--a)}
+:root[data-mode=dark] .ntk:not(.cu){--a:#F1F3F7}
+.ntk .dg{display:block;height:calc(30px*var(--s));overflow:hidden}
+.ntk .rl{display:block;transform:translateY(calc(var(--v)*-10%));transition:transform calc(.9s*var(--k)) cubic-bezier(.2,.8,.2,1) calc(var(--d)*.06s*var(--k))}
+.ntk .rl b{display:block;height:calc(30px*var(--s));font-weight:inherit}
+.ntk.gr>*{color:color-mix(in srgb,var(--b) calc(var(--j)*20%),var(--a))}
+@media (prefers-reduced-motion:reduce){.ntk .rl{transition:none}}
 /* ButtonLoader (Figma 104:12118): 260x56 r14 #0084FF 버튼 안에 44px DotLoader(흰 점) */
 .bload{--s:.7333;--a:#0084FF;--b:var(--a);width:260px;height:56px;border:0;border-radius:14px;padding:16px 10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,var(--a),var(--b));transition:background .3s ease}
 :root[data-mode=dark] .bload:not(.cu){--a:#56ADFF}
@@ -880,15 +915,17 @@ body.is-solo .grid{display:block;margin:0}
 body.is-solo .card.on{cursor:auto}
 body.is-solo .card.on .thumb{height:400px;border-radius:40px}
 body.is-solo .card.on .thumb .dimL{border-radius:0 0 40px 40px}
-body.is-solo .card.on .meta{display:none}
+body.is-solo .card.on :is(.meta,.ds){display:none}
 body.is-solo .card.on .ctl,body.is-solo .card.on .inf{opacity:1;visibility:visible}
 body.is-solo .card.on .dimL{opacity:.2}
 .solo-back *,body:not(.is-solo) .grid .card,body:not(.is-solo) .grid .card *{cursor:pointer}
 body:not(.is-solo) .grid .card .ctl input,body:not(.is-solo) .grid .card .pop input[type=text]{cursor:text}
-body.is-solo .solo-c{display:block;margin:0 0 14px;font-size:14px;line-height:20px;font-weight:calc(400 + var(--fw));letter-spacing:-.3px;color:var(--tx2)}
+body.is-solo .solo-c{display:block;margin:0 0 14px;font-size:14px;line-height:20px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px;color:var(--tx2)}
 body.is-solo .solo-c[hidden]{display:none}
 body.is-solo .solo-t:has(+ .solo-c:not([hidden])){margin-bottom:4px}
-body.is-solo .card.on .dimL,body.is-solo .card.on .inf{display:none}
+body.is-solo .card.on .dimL{display:none}
+/* 상세의 i (피그마 359:4818, 은지 2026-12-30 16:29): 아이콘 20, PC 32·모바일 20 */
+body.is-solo .card.on .inf{top:27px;left:27px;width:28px;height:28px}body.is-solo .card.on .inf svg{width:20px;height:20px}body.is-solo .card.on .inf .tip{left:4px;top:34px}
 body.is-solo .card.on .acts{top:31px;right:31px}
 body.is-solo .mbtn{display:none}
 body.is-solo .card.on .mnu{position:static;flex-direction:row;gap:6px;padding:0;border:0;background:none;opacity:1;visibility:visible;transform:none}
@@ -907,7 +944,7 @@ body.is-solo .card.on .pop{left:98px;right:32px;top:52px;width:auto}
 .solo{margin:38px 0 0;display:flex;flex-direction:column;gap:14px}
 .solo[hidden]{display:none}
 .solo .sh2{margin-top:24px}
-.solo .sg{margin:-10px 0 0;font-size:14px;line-height:20px;letter-spacing:-.3px;color:var(--tx2)}
+.solo .sg{margin:-10px 0 0;font-size:14px;line-height:20px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px;color:var(--tx2)}
 .solo h2{margin:0;font-size:18px;line-height:26px;font-weight:calc(600 + var(--fw));letter-spacing:-.3px;color:var(--tx1)}
 .solo .sj{position:relative;border:1px solid var(--line);border-radius:32px;background:var(--card-p);overflow:hidden}
 .solo .scp{position:absolute;top:32px;right:32px;display:inline-flex;align-items:center;gap:2px;padding:5px 8px 5px 6px;border:0;border-radius:6px;background:var(--act);color:var(--btn-tx);font:inherit;font-size:12px;line-height:16px;font-weight:calc(400 + var(--fw));cursor:pointer;transition:background-color .3s ease}
@@ -1241,10 +1278,10 @@ body:not(.is-art) .foot{margin-top:44px;margin-bottom:72px}body.is-cnt .foot{mar
 .nav .solo-back{pointer-events:auto}
 body.is-solo .nav .solo-back{display:flex;width:auto;height:52px;margin:0;padding:14px 20px 13px;border-bottom:1px solid var(--line);box-sizing:border-box}
 body.is-solo .solo-t{margin:28px 0 16px}
-body.is-solo .solo-c{margin-bottom:16px}
+body.is-solo .solo-c{margin-bottom:16px;font-size:13px;line-height:18px}
 body.is-solo .card.on .thumb{height:445px;padding:46px 0 175px;border-radius:24px}
 body.is-solo .card.on .thumb:has(.alt,.mdl){clip-path:inset(0 round 24px)}body.is-solo .card.on:has(.ctl.open) .thumb:has(.alt,.mdl){clip-path:none}
-body.is-solo .card.on .acts{top:19px;right:19px}
+body.is-solo .card.on .acts{top:19px;right:19px}body.is-solo .card.on .inf{top:15px;left:15px}
 body.is-solo .card.on .ctl{left:19px;right:19px;bottom:19px;transform:none;flex-direction:column;align-items:stretch;gap:8px}
 body.is-solo .card.on .ctl .bx{width:auto;height:48px;padding:14px 16px;border-radius:12px}
 body.is-solo .card.on .ctl .szb input{flex:1;width:0;font-size:14px}
