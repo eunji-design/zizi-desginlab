@@ -125,4 +125,4 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
  write('assets/app.css',A[0]);write('assets/app.js',A[1]);
  for(const[f,r]of ICONS)fs.writeFileSync(path.join(DIR,'assets',f),Buffer.from(src.match(r)[0].match(/base64,([^"]*)/)[1],'base64'));
  write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+u(SITE)+u(L)+ART.map(a=>u(L+a.s+'/')).join('')+map+'</urlset>\n');
- await b.close();srv.close();console.log('built',ART.length+1+n,'pages')})().catch(e=>{console.error(e);process.exit(1)});
+ await b.close();srv.close();console.log('built',ART.length+1+n,'pages');require('./build-chat.js')})().catch(e=>{console.error(e);process.exit(1)});
