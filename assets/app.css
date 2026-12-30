@@ -910,7 +910,7 @@ body.is-solo .card.on .ctl,body.is-solo .card.on .inf{opacity:1;visibility:visib
 body.is-solo .card.on .dimL{opacity:.2}
 .solo-back *,body:not(.is-solo) .grid .card,body:not(.is-solo) .grid .card *{cursor:pointer}
 body:not(.is-solo) .grid .card .ctl input,body:not(.is-solo) .grid .card .pop input[type=text]{cursor:text}
-body.is-solo .solo-c{display:block;margin:0 0 14px;font-size:14px;line-height:20px;font-weight:calc(400 + var(--fw));letter-spacing:-.3px;color:var(--tx2)}
+body.is-solo .solo-c{display:block;margin:0 0 14px;font-size:14px;line-height:20px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px;color:var(--tx2)}
 body.is-solo .solo-c[hidden]{display:none}
 body.is-solo .solo-t:has(+ .solo-c:not([hidden])){margin-bottom:4px}
 body.is-solo .card.on .dimL,body.is-solo .card.on .inf{display:none}
@@ -932,7 +932,7 @@ body.is-solo .card.on .pop{left:98px;right:32px;top:52px;width:auto}
 .solo{margin:38px 0 0;display:flex;flex-direction:column;gap:14px}
 .solo[hidden]{display:none}
 .solo .sh2{margin-top:24px}
-.solo .sg{margin:-10px 0 0;font-size:14px;line-height:20px;letter-spacing:-.3px;color:var(--tx2)}
+.solo .sg{margin:-10px 0 0;font-size:14px;line-height:20px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px;color:var(--tx2)}
 .solo h2{margin:0;font-size:18px;line-height:26px;font-weight:calc(600 + var(--fw));letter-spacing:-.3px;color:var(--tx1)}
 .solo .sj{position:relative;border:1px solid var(--line);border-radius:32px;background:var(--card-p);overflow:hidden}
 .solo .scp{position:absolute;top:32px;right:32px;display:inline-flex;align-items:center;gap:2px;padding:5px 8px 5px 6px;border:0;border-radius:6px;background:var(--act);color:var(--btn-tx);font:inherit;font-size:12px;line-height:16px;font-weight:calc(400 + var(--fw));cursor:pointer;transition:background-color .3s ease}
@@ -1266,7 +1266,7 @@ body:not(.is-art) .foot{margin-top:44px;margin-bottom:72px}body.is-cnt .foot{mar
 .nav .solo-back{pointer-events:auto}
 body.is-solo .nav .solo-back{display:flex;width:auto;height:52px;margin:0;padding:14px 20px 13px;border-bottom:1px solid var(--line);box-sizing:border-box}
 body.is-solo .solo-t{margin:28px 0 16px}
-body.is-solo .solo-c{margin-bottom:16px}
+body.is-solo .solo-c{margin-bottom:16px;font-size:13px;line-height:18px}
 body.is-solo .card.on .thumb{height:445px;padding:46px 0 175px;border-radius:24px}
 body.is-solo .card.on .thumb:has(.alt,.mdl){clip-path:inset(0 round 24px)}body.is-solo .card.on:has(.ctl.open) .thumb:has(.alt,.mdl){clip-path:none}
 body.is-solo .card.on .acts{top:19px;right:19px}
