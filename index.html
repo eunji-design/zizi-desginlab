@@ -6,7 +6,7 @@
 <script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
 if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)){document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';document.documentElement.classList.add('ios')}
 if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('aos')</script>
-<title>마이크로 인터랙션·UI 애니메이션 예제 모음 · zizi Design Lab</title>
+<title>zizi Design Lab</title>
 <meta name="description" content="버튼, 로딩, 카드, 텍스트까지 UI 애니메이션과 마이크로 인터랙션 예제를 직접 만져 보고 CSS와 JSON으로 복사하세요. Free UI animation &amp; micro-interaction examples with copy-paste CSS.">
 <meta name="keywords" content="인터랙션 디자인, UI 애니메이션, 마이크로 인터랙션, 프로덕트 디자인, 디자인 시스템, CSS 애니메이션, 모션 디자인, 버튼 애니메이션, 로딩 애니메이션, 스크롤 애니메이션, UI animation, micro-interaction, CSS animation examples, loading animation, button animation">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -2563,7 +2563,7 @@ const SR=(()=>{const esc=CNT.esc,M=$('smain'),B=document.body.classList,MAX=4,SI
    key=ks();scrollTo(0,fwd?0:sY[key]||0);fwd=false;onS();return true}}})();
 /* 상세 화면: 주소가 motion/이름/ (미리보기는 #/이름)이면 그 카드만 크게 + JSON. 카드 클릭·공유 링크로 들어옴 */
 const solo=$('solo');let soloY=0;
-const BASE_T=LG('마이크로 인터랙션·UI 애니메이션 예제 모음 · zizi Design Lab','UI Animation & Micro-interaction Examples with CSS · zizi Design Lab'),moTitle=d=>{const m=MO[d.n],e=EN&&m&&m[1].toLowerCase().includes(d.label.toLowerCase());return (e?m[1]:d.label+(m?LG(', ',': ')+LG(m[0],m[1]):''))+' · zizi Design Lab'};
+const BASE_T=LG('zizi Design Lab','UI Animation & Micro-interaction Examples with CSS · zizi Design Lab'),moTitle=d=>{const m=MO[d.n],e=EN&&m&&m[1].toLowerCase().includes(d.label.toLowerCase());return (e?m[1]:d.label+(m?LG(', ',': ')+LG(m[0],m[1]):''))+' · zizi Design Lab'};
 /* 아래 배너의 언어 링크: 같은 인터랙션의 다른 언어 페이지로 */
 /* 영어 페이지에만 있는 '한국어' 링크. 한국어 화면에는 English 링크를 두지 않음(은지 2026-12-28) */
 const lang=i=>{const l=$('lang');if(l)l.href=REAL?ROOT+(i>=0?'motion/'+D[i].s+'/':''):'../index.html'+(i>=0?'#/'+D[i].n:'')};
