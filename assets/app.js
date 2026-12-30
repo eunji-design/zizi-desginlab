@@ -995,7 +995,7 @@ const SR=(()=>{const esc=CNT.esc,M=$('smain'),B=document.body.classList,MAX=4,SI
    key=ks();scrollTo(0,fwd?0:sY[key]||0);fwd=false;onS();return true}}})();
 /* 상세 화면: 주소가 motion/이름/ (미리보기는 #/이름)이면 그 카드만 크게 + JSON. 카드 클릭·공유 링크로 들어옴 */
 const solo=$('solo');let soloY=0;
-const BASE_T=LG('zizi Design Lab','UI Animation & Micro-interaction Examples with CSS · zizi Design Lab'),moTitle=d=>{const m=MO[d.n],e=EN&&m&&m[1].toLowerCase().includes(d.label.toLowerCase());return (e?m[1]:d.label+(m?LG(', ',': ')+LG(m[0],m[1]):''))+' · zizi Design Lab'};
+const BASE_T=LG('마이크로 인터랙션·UI 애니메이션 예제 모음 · zizi Design Lab','UI Animation & Micro-interaction Examples with CSS · zizi Design Lab'),moTitle=d=>{const m=MO[d.n],e=EN&&m&&m[1].toLowerCase().includes(d.label.toLowerCase());return (e?m[1]:d.label+(m?LG(', ',': ')+LG(m[0],m[1]):''))+' · zizi Design Lab'};
 /* 아래 배너의 언어 링크: 같은 인터랙션의 다른 언어 페이지로 */
 /* 영어 페이지에만 있는 '한국어' 링크. 한국어 화면에는 English 링크를 두지 않음(은지 2026-12-28) */
 const lang=i=>{const l=$('lang');if(l)l.href=REAL?ROOT+(i>=0?'motion/'+D[i].s+'/':''):'../index.html'+(i>=0?'#/'+D[i].n:'')};
