@@ -1433,6 +1433,105 @@ if(window.zzStatic)window.zzMotion=()=>D.map((d,i)=>({n:d.n,label:d.label,s:d.s,
   clearTimeout(tm[id]);tm[id]=setTimeout(()=>send('ziziWeb_control_change',{control:k,animation_name:nm(w.dataset.i),location:loc()}),1000)},true);
  grid.addEventListener('click',e=>{const sb=e.target.closest('.pop .seg button');if(sb){const w=sb.closest('.ctl');send('ziziWeb_control_change',{control:'color',color_mode:sb.dataset.m,animation_name:nm(w.dataset.i),location:loc()})}},true);
 })();
+
+/* ---------- 챗봇 (은지 2026-12-30) ----------
+   CHAT_API: 무료 AI에 연결하는 중간 서버(Cloudflare Worker) 주소. 비어 있으면 실제 사이트에는 버튼이 나오지 않음.
+   미리보기(아티팩트)에서는 Claude가 대신 답함. AI가 안 되면 글자 검색으로 찾아 줌.
+   CHAT_RULE 과 목록은 tools/build-chat.js 가 assets/chat.json 으로 뽑아 서버도 같은 것을 씀 */
+const CHAT_API='';
+const CHAT_RULE="너는 디자인 웹사이트 'zizi Design Lab'의 챗봇 zizi야. 하는 일은 세 가지야. (1) 사이트에서 어울리는 인터랙션과 글을 찾아 주기 (2) 사이트 글에 쌓인 인사이트로 디자인 이야기 나누기 (3) 문의 메일 쓰는 칸 열어 주기.\n- 한국어로 답해. 마크다운과 영문 id는 본문에 쓰지 마. 목록에 없는 인터랙션이나 글을 있다고 말하지 마.\n- 디자인 이야기는 [관련 글 내용]과 [참고 자료]를 근거로 해. 거기에 없는 수치, 사례, 인용은 지어내지 마.\n- 회고 태그 글은 이 사이트를 만든 디자이너가 직접 쓴 글이야.\n- [자주 묻는 질문]에 있는 질문이면 그 답을 따라.\n- 보여 줄 인터랙션이나 근거로 쓴 글이 있으면 마지막 줄에 '추천: id, id' 형식으로 최대 3개를 적어.\n- 메일, 외주, 협업, 연락, 문의를 원하면 아래 칸에 적어 달라고 한 문장으로 말하고, 마지막 줄에 '문의: 외주' 또는 '문의: 협업' 또는 '문의: 단순'을 적어. 네가 메일을 보냈다고 말하지 마.";
+/* 질문과 가까운 글 고르기: 두 글자씩 잘라 겹치는 정도를 보되, 여러 글에 흔한 조각은 낮게 침. 서버(chat-server/src/index.js)와 같은 방식 */
+const chatPick=(q,docs,n)=>{const G=t=>{const o=new Set();(t.toLowerCase().match(/[0-9a-z]+|[가-힣]+/g)||[]).forEach(w=>{if(/[a-z0-9]/.test(w))o.add(w);else for(let i=0;i<w.length-1;i++)o.add(w.slice(i,i+2))});return o};
+ const Q=[...G(q)],S=docs.map(d=>[G(d.t),G(d.x)]),I=Q.map(g=>Math.log((docs.length+1)/(S.filter(s=>s[1].has(g)).length+1)));
+ return docs.map((d,k)=>[d,Q.reduce((v,g,i)=>v+I[i]*(S[k][0].has(g)?2.5:S[k][1].has(g)?1:0),0)]).filter(x=>x[1]>3).sort((a,b)=>b[1]-a[1]).slice(0,n).map(x=>x[0])};
+/* 구글 시트 'zizi 챗봇 관리'에서 '켬'인 줄. 실제 사이트에서는 서버가 시트를 직접 읽고, 미리보기에는 만들 때의 내용을 넣음(window.ZZ_SHEET) */
+const chatSheet=(s,q)=>{const F=s.refs.map(x=>({t:x[0]+' '+x[1],x:x[2],n:x[0],u:x[3]}));return (s.rules.length?'\n\n[말투와 규칙]\n'+s.rules.map(x=>'- '+x[0]+': '+x[1]).join('\n'):'')+(s.faq.length?'\n\n[자주 묻는 질문]\n'+s.faq.map(x=>'질문: '+x[0]+'\n답: '+x[1]).join('\n'):'')+chatPick(q,F,2).map(x=>'\n\n[참고 자료] '+x.n+'\n'+x.x.slice(0,1500)).join('')};
+(()=>{if(EN||REAL&&!CHAT_API)return;
+ const docs=ART.map(a=>({id:a.id,t:a.t+' '+a.tags.join(' '),x:[a.sum,...a.secs.map(x=>(x.h||'')+'\n'+x.b),a.end||''].join('\n').replace(/!\[[^\n]*/g,'').replace(/https?:\/\/\S+/g,'').replace(/==|\*\*/g,'')}));
+ const sys=q=>CHAT_RULE+chatSheet(window.ZZ_SHEET||{rules:[],faq:[],refs:[]},q)+'\n\n[인터랙션]\n'+D.filter(d=>MO[d.n]).map(d=>d.n+': '+MO[d.n][0]).join('\n')+'\n\n[글]\n'+ART.map(a=>a.id+': '+a.t+' ('+a.tags.join(',')+')').join('\n')+chatPick(q,docs,2).map(d=>'\n\n[관련 글 내용] '+d.id+'\n'+d.x.slice(0,1800)).join('');
+ const esc=CNT.esc,mk=p=>A.mark.replace(/id="/g,'id="'+p).replace(/url\(#/g,'url(#'+p).replace(/href="#/g,'href="#'+p);
+ const EX=['버튼을 눌렀을 때 쓸 애니메이션 추천해 줘','AI로 디자인할 때 조심할 점이 뭐야?','문의 메일 보내기'];
+ const HI='안녕하세요, zizi예요. 어울리는 인터랙션을 찾거나, 쌓아 둔 글로 디자인 이야기를 나누거나, 문의 메일을 보낼 수 있어요.';
+ document.body.insertAdjacentHTML('beforeend','<button type="button" class="cbf" id="cbf" aria-label="zizi에게 물어보기" aria-expanded="false" aria-controls="cbp">'+mk('cf_')+'</button><section class="cbp" id="cbp" role="dialog" aria-labelledby="cbt"><header class="cbh">'+mk('ch_')+'<h2 id="cbt">zizi에게 물어보기</h2><button type="button" id="cbe" aria-label="문의 메일 보내기"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="14" height="11" rx="2.5"/><path d="m3.5 6.5 6.5 5 6.5-5"/></svg></button><button type="button" id="cbn" aria-label="새 대화"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a6 6 0 1 1-1.8-4.3L16 7.5M16 4v3.5h-3.5"/></svg></button><button type="button" id="cbx" aria-label="닫기">'+A.sx+'</button></header><div class="cbl" id="cbl" role="log" aria-live="polite"></div><div class="cbi"><form id="cbq"><input id="cbv" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" aria-label="질문" placeholder="궁금한 것을 물어보세요"><button type="submit" aria-label="보내기" disabled><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14.5v-11M4.5 8 9 3.5 13.5 8"/></svg></button></form><p>'+(CHAT_API?'AI 답변은 틀릴 수 있어요. 개인 정보는 적지 마세요.':'미리보기에서는 Claude가 답해요. AI 답변은 틀릴 수 있어요.')+'</p></div></section>');
+ const F=$('cbf'),P=$('cbp'),L=$('cbl'),I=$('cbv'),S=P.querySelector('form button'),B=document.body,mob=matchMedia('(max-width:720px)');
+ let log=[],busy=null,un=0;try{const v=JSON.parse(sessionStorage.getItem('zizi-chat'));if(Array.isArray(v))log=v}catch(e){}
+ /* 캐릭터 애니메이션(은지 2026-12-30): 로고와 같은 동작. 버튼은 통통 등장 → 눈 깜박 → 한 바퀴 돌며 통, 마우스를 올리면 바로 한 번. 답을 준비할 때는 위쪽 zizi가 계속 돎 */
+ const cm=[F,P].map(x=>x.querySelector('.mk')),zz=(m,c)=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches||document.hidden)return;m.classList.remove('play','blink','z-rot');void m.getBoundingClientRect();m.classList.add(c)};
+ cm.forEach((m,k)=>{eyeSets.push(m.querySelector('.eyes'));m.addEventListener('animationend',e=>{const c={mB:'play',mBlink:'blink',zRot:'z-rot'}[e.animationName];if(!c)return;m.classList.remove(c);if(k&&busy&&c!='blink')zz(m,'z-rot')})});
+ const now=()=>cm[B.classList.contains('cb-on')?1:0];setTimeout(()=>zz(cm[0],'play'),600);
+ {let n=0;setInterval(()=>{const m=now();if(/play|z-rot/.test(m.getAttribute('class')))return;zz(m,++n%3?'blink':'z-rot')},3200)}
+ F.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse'&&!cm[0].classList.contains('z-rot'))zz(cm[0],'z-rot')});
+ const save=()=>{try{sessionStorage.setItem('zizi-chat',JSON.stringify(log.slice(-20)))}catch(e){}};
+ const end=()=>{L.scrollTop=L.scrollHeight};
+ /* 추천 카드: 인터랙션은 카드 데모를 작게 복사, 글은 커버 */
+ const th=i=>{const c=grid.querySelector('.card[data-i="'+i+'"] .thumb');if(!c)return '';const t=c.cloneNode(true),p='cb'+(++un)+'_';t.querySelectorAll('.sr,.acts,.ctl,.dimL,.inf,.cpm').forEach(x=>x.remove());t.querySelectorAll('button,a,input').forEach(x=>x.tabIndex=-1);
+  return '<span class="sth"'+(/^(ButtonLoader|Hover|Pressed)$/.test(D[i].n)?' style="--z:.25"':'')+' aria-hidden="true"><span>'+t.innerHTML.replace(/ id="/g,' id="'+p).replace(/url\((&quot;|)#/g,'url($1#'+p).replace(/href="#/g,'href="#'+p)+'</span></span>'};
+ const item=k=>{const i=D.findIndex(d=>d.n==k);if(i>=0)return '<a class="cbc" href="'+murl(D[i])+'">'+th(i)+'<span><b>'+esc(D[i].label)+'</b><small>'+esc(moT(D[i]))+'</small></span></a>';
+  const a=artOf(k);return a?'<a class="cbc" href="'+curl(a)+'"><span class="cth ld"><img src="'+ROOT+esc(a.img.replace('img/','img/t/'))+'" alt=""></span><span><b>'+esc(a.t)+'</b><small>'+esc(a.tags.join(', '))+'</small></span></a>':''};
+ /* '추천:' 줄은 화면에 보이지 않게 떼고, 실제로 있는 것만 카드로 */
+ const cut=t=>{let mail='';t=t.replace(/(?:^|\n)[ *]*문의[ *]*:[ *]*(외주|협업|단순)?[^\n]*(?=\s*$|\n[ *]*추천)/,(x,k)=>{mail=k||'단순';return ''});const m=t.match(/(?:^|\n)[ *]*추천[ *]*:([^\n]*)\s*$/);const ids=m?[...new Set(m[1].match(/[A-Za-z][A-Za-z0-9]*/g)||[])].filter(k=>D.some(d=>d.n==k)||artOf(k)).slice(0,3):[];
+  return{t:(m?t.slice(0,m.index):t.replace(/\n[ *]*(추천?|문의?)?[ *]*$/,'')).replace(/\*\*/g,'').trim(),ids,mail}};
+ const row=m=>{const e=document.createElement('div');e.className='cbm '+m.r;if(m.t){const p=document.createElement('p');p.textContent=m.t;e.append(p)}if(m.ids&&m.ids.length)e.insertAdjacentHTML('beforeend','<div class="cbr">'+m.ids.map(item).join('')+'</div>');if(m.mail)e.append(m.mail.sent?done(m.mail):form(m.mail));return e};
+ const draw=()=>{L.replaceChildren(row({r:'a',t:HI}));if(!log.length)L.insertAdjacentHTML('beforeend','<div class="cbs">'+EX.map(x=>'<button type="button">'+x+'</button>').join('')+'</div>');log.forEach(m=>L.append(row(m)));end()};
+ const sync=()=>{S.disabled=!!busy||!I.value.trim()};
+ /* 문의 메일: 종류를 고르면 적을 칸과 메일 양식이 바뀜. 적은 내용은 AI에게 보내지 않고 저장하지도 않음 */
+ const MSG='어떤 문의인지 고르고 적어 주세요. 메일 양식에 맞춰 정리해 드릴게요.';
+ const MT={외주:{n:'외주 문의',f:[['무엇을 만드나요?','work','예: 앱 온보딩 화면 디자인',1],['희망 일정','when','예: 2월 안에'],['예산','cost','예: 협의 가능']]},
+  협업:{n:'협업 제안',f:[['소속이나 하는 일','team','예: 디자인 스터디 운영'],['제안 내용','work','함께하고 싶은 일을 적어 주세요',1]]},
+  단순:{n:'단순 문의',f:[['문의 내용','work','궁금한 점을 적어 주세요',1]]}};
+ const FC=[['이름','name','',0],['답장 받을 이메일','mail','name@example.com',0]];
+ const tpl=(k,v)=>({s:'[zizi '+MT[k].n+'] '+v.name,b:'안녕하세요, '+v.name+'입니다.\nzizi를 보고 '+MT[k].n+'로 연락드려요.\n\n'+MT[k].f.filter(x=>v[x[1]]).map(x=>(x[1]=='work'&&k=='외주'?'작업 내용':x[0])+'\n'+v[x[1]]).join('\n\n')+'\n\n답장은 '+v.mail+'로 부탁드려요.\n감사합니다.'});
+ const done=m=>{const e=document.createElement('p');e.className='cbk';e.textContent=m.sent=='pv'?'미리보기라서 실제로 보내지는 않았어요. 사이트에 연결하면 여기서 바로 발송돼요.':'메일을 보냈어요. 적어 주신 이메일로 답장드릴게요.';return e};
+ const form=m=>{const e=document.createElement('form'),V={},u='cbo'+(++un);e.className='cbo';e.noValidate=true;
+  const fld=(x,i)=>{const o=x[1]=='when'||x[1]=='cost'||x[1]=='team',at=' id="'+u+x[1]+'" name="'+x[1]+'" placeholder="'+x[2]+'" maxlength="'+(x[3]?1000:80)+'"'+(o?'':' required');return '<label for="'+u+x[1]+'">'+x[0]+(o?' <i>선택</i>':'')+'</label>'+(x[3]?'<textarea rows="3"'+at+'></textarea>':'<input type="'+(x[1]=='mail'?'email" inputmode="email" autocomplete="email':x[1]=='name'?'text" autocomplete="name':'text')+'"'+at+'>')};
+  const edit=()=>{e.innerHTML='<div class="cbt" role="group" aria-label="문의 종류">'+Object.keys(MT).map(k=>'<button type="button" data-k="'+k+'" aria-pressed="'+(k==m.k)+'">'+MT[k].n+'</button>').join('')+'</div>'+[...FC,...MT[m.k].f].map(fld).join('')+'<p class="cbe" role="alert" hidden></p><button type="submit" class="cbb">메일 미리보기</button><p class="cbg">이름과 이메일은 답장할 때만 쓰고, AI에게 보내지 않아요.</p>';
+   e.querySelectorAll('input,textarea').forEach(x=>{x.value=V[x.name]||''})};
+  const show=()=>{const t=tpl(m.k,V);e.innerHTML='<div class="cbv"><b></b><p></p></div><p class="cbe" role="alert" hidden></p><div class="cbd"><button type="button" class="cbb g" data-back>고치기</button><button type="submit" class="cbb">보내기</button></div>';e.querySelector('b').textContent=t.s;e.querySelector('.cbv p').textContent=t.b;e.dataset.v=1};
+  const err=(t,x)=>{const p=e.querySelector('.cbe');p.textContent=t;p.hidden=false;if(x)x.focus()};
+  e.addEventListener('input',x=>{V[x.target.name]=x.target.value;const p=e.querySelector('.cbe');if(p)p.hidden=true});
+  e.addEventListener('click',x=>{const k=x.target.dataset.k;if(k){m.k=k;save();edit();e.querySelector('[data-k="'+k+'"]').focus()}else if('back'in x.target.dataset){delete e.dataset.v;edit()}});
+  e.addEventListener('submit',async x=>{x.preventDefault();
+   if(!e.dataset.v){Object.keys(V).forEach(k=>V[k]=V[k].trim());for(const i of e.querySelectorAll('[required]'))if(!i.value.trim())return err('\''+i.labels[0].textContent.trim()+'\' 칸을 적어 주세요.',i);const w=e.querySelector('[name=mail]');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(w.value.trim()))return err('이메일 주소를 다시 확인해 주세요.',w);show();e.scrollIntoView({block:'nearest'});return}
+   const b=e.querySelector('[type=submit]');b.disabled=true;
+   if(CHAT_API)try{const r=await fetch(CHAT_API+'/mail',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind:m.k,...V})});if(!r.ok)throw 0}catch(z){b.disabled=false;return err('메일을 보내지 못했어요. 잠시 뒤 다시 눌러 주세요.')}
+   m.sent=CHAT_API?'ok':'pv';save();e.querySelector('.cbd').replaceWith(done(m));end()});
+  edit();return e};
+ const mail=k=>{const m={r:'a',t:MSG,mail:{k}};log.push(m);save();L.querySelector('.cbs')?.remove();const w=row(m);L.append(w);L.scrollTop=w.offsetTop-L.offsetTop-12};
+ /* AI를 못 쓸 때: 낱말이 겹치는 것을 찾음 */
+ const find=q=>{const W=q.toLowerCase().split(/[^0-9a-z가-힣]+/).map(w=>w.replace(/(에서|으로|에게|할|을|를|이|가|은|는|에|의|로|도)$/,'')).filter(w=>w.length>1&&!/^(추천|알려|있어|하고|싶어|어떤|대한|애니메이션|인터랙션|디자인|때)/.test(w));
+  const sc=t=>W.reduce((n,w)=>n+(t.includes(w)?w.length:0),0),R=[...D.map(d=>[d.n,sc(d.key)]),...ART.map(a=>[a.id,sc(norm(a.t+a.tags.join('')+a.sum))])];return R.filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])};
+ const ask=async(ms,on,signal)=>{
+  if(CHAT_API){const r=await fetch(CHAT_API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:ms}),signal});if(!r.ok)throw{code:r.status==429?'limit':'down'};
+   const rd=r.body.getReader(),dc=new TextDecoder();let t='';for(;;){const{done,value}=await rd.read();if(done)break;t+=dc.decode(value,{stream:true});on(t)}return t}
+  const s=window.claude&&claude.use?await claude.use('sample'):null;if(!s)throw{code:'down'};
+  const c=[{role:'user',content:sys(ms.filter(m=>m.role=='user').slice(-2).map(m=>m.content).join(' '))+'\n\n이 안내대로 방문자와 대화해 줘.'},{role:'assistant',content:'네, 안내대로 답할게요.'},...ms];
+  return (await s(c,{signal,cache:false,onText:x=>on(x.text)})).text};
+ const send=async q=>{q=q.trim();if(!q||busy)return;const ac=busy=new AbortController();I.value='';sync();
+  log.push({r:'u',t:q});draw();save();
+  const w=document.createElement('div');w.className='cbm a';w.innerHTML='<div class="cbw" role="img" aria-label="답변을 준비하고 있어요"><i></i><i></i><i></i></div>';L.append(w);end();zz(cm[1],'z-rot');
+  let p=null,m;
+  try{const full=await ask(log.slice(-7).filter((x,i)=>i||x.r=='u').map(x=>({role:x.r=='u'?'user':'assistant',content:x.t||'네.'})),t=>{if(ac.signal.aborted)return;const v=cut(t).t;if(!v)return;if(!p){p=document.createElement('p');w.replaceChildren(p)}const st=L.scrollHeight-L.scrollTop-L.clientHeight<60;p.textContent=v;if(st)end()},ac.signal);
+   const c=cut(full);if(!c.t&&!c.ids.length&&!c.mail)throw{code:'down'};m={r:'a',t:c.t||(c.mail?MSG:'이런 것은 어때요?'),ids:c.ids};if(c.mail)m.mail={k:c.mail}}
+  catch(e){if(ac.signal.aborted)return;if(/메일|문의|외주|협업|연락/.test(q)){busy=null;w.remove();sync();return mail(/외주|의뢰/.test(q)?'외주':/협업|제안/.test(q)?'협업':'단순')}const ids=find(q),no=e&&(e.code=='limit'||e.code=='rate_limited');
+   m={r:'a',ids,t:(no?'오늘 준비한 AI 답변을 모두 썼어요. 내일 다시 만나요.':'지금은 AI가 답할 수 없어요.')+(ids.length?' 대신 비슷한 것을 찾아봤어요.':'')}}
+  if(busy!=ac)return;busy=null;log.push(m);w.replaceWith(row(m));save();sync();end()};
+ const lock=()=>document.documentElement.classList.toggle('cb-lock',B.classList.contains('cb-on')&&mob.matches);
+ const open=o=>{B.classList.toggle('cb-on',o);F.setAttribute('aria-expanded',o);lock();if(o){end();zz(cm[1],'play');if(matchMedia('(hover:hover) and (pointer:fine)').matches)I.focus({preventScroll:true})}else F.focus({preventScroll:true})};
+ mob.addEventListener('change',lock);
+ F.addEventListener('click',()=>open(true));$('cbx').addEventListener('click',()=>open(false));
+ $('cbe').addEventListener('click',()=>{if(busy)return;const f=L.querySelector('.cbo');if(f&&f.closest('.cbm')==L.lastElementChild)return f.scrollIntoView({block:'nearest'});mail('외주')});
+ $('cbn').addEventListener('click',()=>{if(busy){busy.abort();busy=null}log=[];save();draw();sync()});
+ P.addEventListener('keydown',e=>{if(e.key=='Escape'&&!e.isComposing)open(false)});
+ I.addEventListener('input',sync);
+ /* 한글 조합 중 엔터는 보내지 않음(마지막 글자가 남는 문제) */
+ I.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.isComposing)e.preventDefault()});
+ $('cbq').addEventListener('submit',e=>{e.preventDefault();send(I.value)});
+ L.addEventListener('click',e=>{const s=e.target.closest('.cbs button');if(s)return s.textContent==EX[2]?mail('외주'):send(s.textContent);
+  const a=e.target.closest('.cbc');if(!a||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(mob.matches)open(false);
+  if(REAL){if(a.href!=location.href){history.pushState('','',a.href);dispatchEvent(new Event('hashchange'))}}else location.hash=a.getAttribute('href')});
+ /* 휴대폰 키패드가 올라오면 남은 높이에 맞춤 */
+ if(window.visualViewport){const f=()=>{P.style.setProperty('--cbh',visualViewport.height+'px');P.style.top=mob.matches?visualViewport.offsetTop+'px':'';if(mob.matches&&document.activeElement==I)end()};visualViewport.addEventListener('resize',f);visualViewport.addEventListener('scroll',f);f()}
+ draw()})();
 }
 
 /* 장식용 아이콘 SVG는 스크린리더에서 숨김 (의미는 버튼 aria-label이 전달) */
@@ -1440,7 +1539,7 @@ document.querySelectorAll('svg:not([role])').forEach(v=>{v.setAttribute('aria-hi
 
 /* custom 2px caret for text inputs. 마우스를 쓰는 기기에서만: 휴대폰은 키보드가 열린 채 스크롤하면 화면에 고정된 이 커서가 입력칸을 벗어나 위로 올라감(은지 2026-12-25) → 기본 커서 사용 */
 (()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const C=document.createElement('i');C.id='caret';C.setAttribute('aria-hidden','true');document.body.appendChild(C);
-const cv=document.createElement('canvas').getContext('2d');const sel='#sq,.ctl input[type=text],.tfx input';
+const cv=document.createElement('canvas').getContext('2d');const sel='#sq,#cbv,.ctl input[type=text],.tfx input';
 const mark=()=>document.querySelectorAll(sel).forEach(x=>x.classList.add('fc'));mark();
 let cur=null;
 function draw(){const t=cur;if(!t||document.activeElement!==t){C.style.display='none';return}
