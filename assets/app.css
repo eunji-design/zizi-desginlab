@@ -296,6 +296,21 @@ html:not(.ios) :is(#ashr,#ashr2) .s-i{display:none}html:not(.ios) :is(#ashr,#ash
 @keyframes tswIn{from{opacity:0;transform:translateY(.45em);filter:blur(calc(5px*var(--s)))}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes tswOut{to{opacity:0;transform:translateY(-.7em);filter:blur(calc(3px*var(--s)))}}
 @media (prefers-reduced-motion:reduce){.txa *{animation-duration:.01s!important;animation-delay:0s!important}}
+/* TextSlot (은지 2026-12-30 15:56, 슬롯머신): 칸마다 글자 띠가 돌다가 왼쪽부터 .35s 간격으로 멈춰 단어가 됨. 살짝 지나쳤다가 돌아옴 */
+.tsm{--s:1;--a:#0084FF;--b:var(--a);display:flex;gap:calc(6px*var(--s));border:0;background:none;padding:0;font-family:inherit;font-weight:calc(800 + var(--fw));font-size:calc(30px*var(--s));line-height:calc(48px*var(--s));color:var(--a)}
+:root[data-mode=dark] .tsm:not(.cu){--a:#56ADFF}
+.tsm .ce{display:block;width:calc(40px*var(--s));height:calc(48px*var(--s));overflow:hidden;border-radius:calc(10px*var(--s));background:#F1F3F7;text-align:center}
+:root[data-mode=dark] .tsm .ce{background:#2F3742}
+.tsm .rl,.tsm .rl b{display:block;font-weight:inherit}.tsm .rl b{height:calc(48px*var(--s))}
+.tsm.gr .ce{color:color-mix(in srgb,var(--b) calc(var(--j)*33.33%),var(--a))}
+/* TextRolling (은지 2026-12-30 15:56, 텍스트 롤링): 문구가 통째로 위로 밀려 나가고 다음 문구가 아래에서 올라옴. TextSwap과 달리 흐림·글자별 움직임 없이 줄 단위 */
+.trl{--s:1;--a:#3B4453;--b:var(--a);display:grid;justify-items:center;height:calc(30px*var(--s));overflow:hidden;border:0;background:none;padding:0;font-family:inherit;font-weight:calc(700 + var(--fw));font-size:calc(22px*var(--s));line-height:calc(30px*var(--s));letter-spacing:-.4px;color:var(--a);white-space:pre}
+:root[data-mode=dark] .trl:not(.cu){--a:#F1F3F7}
+.trl .w{grid-area:1/1;opacity:0;transform:translateY(100%)}
+.trl .w.in,.trl .w.go{transition:transform calc(.55s*var(--k)) cubic-bezier(.3,.9,.3,1),opacity calc(.4s*var(--k)) ease}
+.trl .w.in{opacity:1;transform:none}.trl .w.go{transform:translateY(-100%)}
+.trl.gr .w{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:reduce){.trl .w.in,.trl .w.go{transition:none}}
 /* RadialDotLoader (Figma 114:12763 "방사형 원", type=Loading): 60 프레임, 6px 점 8개. 한 점으로 모여 있다가 반지름 18로 퍼지며 방사형 원이 되고, 한 바퀴 굴러간 뒤 다시 모임 (2.4s 루프) */
 .rdl{--s:1;--a:#0084FF;--b:var(--a);width:calc(60px*var(--s));height:calc(60px*var(--s));display:block;overflow:visible}
 :root[data-mode=dark] .rdl:not(.cu){--a:#56ADFF}
@@ -842,6 +857,14 @@ body.is-solo .card.on .snp,body.is-solo .card.on .stn{inset:auto;left:calc(50% -
 .slot b,.slot .cm{display:block;height:calc(30px*var(--s));font-weight:inherit}
 .slot .cm{margin-right:.4px}
 :root[data-mode=dark] .slot:not(.cu){--a:var(--card-p);--b:var(--tx1)}
+/* NumberTicker (은지 2026-12-30 15:56, 롤링 넘버): 값이 바뀌면 바뀐 자릿수만 그 숫자까지 굴러감. 오른쪽부터 .06s씩 늦게. NumberSlot(여러 바퀴 도는 잭팟)과 달리 짧게 한 번만 */
+.ntk{--s:1;--a:#3B4453;--b:var(--a);display:flex;border:0;background:none;padding:0;font-family:inherit;font-weight:calc(800 + var(--fw));font-size:calc(22px*var(--s));line-height:calc(30px*var(--s));letter-spacing:-.4px;font-variant-numeric:tabular-nums;color:var(--a)}
+:root[data-mode=dark] .ntk:not(.cu){--a:#F1F3F7}
+.ntk .dg{display:block;height:calc(30px*var(--s));overflow:hidden}
+.ntk .rl{display:block;transform:translateY(calc(var(--v)*-10%));transition:transform calc(.9s*var(--k)) cubic-bezier(.2,.8,.2,1) calc(var(--d)*.06s*var(--k))}
+.ntk .rl b{display:block;height:calc(30px*var(--s));font-weight:inherit}
+.ntk.gr>*{color:color-mix(in srgb,var(--b) calc(var(--j)*20%),var(--a))}
+@media (prefers-reduced-motion:reduce){.ntk .rl{transition:none}}
 /* ButtonLoader (Figma 104:12118): 260x56 r14 #0084FF 버튼 안에 44px DotLoader(흰 점) */
 .bload{--s:.7333;--a:#0084FF;--b:var(--a);width:260px;height:56px;border:0;border-radius:14px;padding:16px 10px;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,var(--a),var(--b));transition:background .3s ease}
 :root[data-mode=dark] .bload:not(.cu){--a:#56ADFF}
