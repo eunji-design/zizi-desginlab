@@ -1145,7 +1145,7 @@ body.is-art.is-lt .nav:not(.scrolled,.fd) .logo .wm-d{display:block}body.is-art.
 .ahero.img::before{display:none}
 /* 타이틀 사진을 20% 어둡게 (은지 2026-12-28) */
 .ahero.img .acv{filter:brightness(.8)}
-.ahd{top:auto;bottom:40px;gap:8px}
+.ahd{top:auto;bottom:40px;gap:10px}.amt{margin-top:12px}
 .ahd h1{font-size:30px;line-height:40px;font-weight:calc(700 + var(--fw));letter-spacing:-.4px}
 .atags{gap:8px}.atags i{opacity:.4}
 .abody{font-size:16px;line-height:26px}.abody .abox{font-size:15px}.abody .asec h2{margin-bottom:20px}.atx>:last-child{margin-bottom:18px}
@@ -1177,7 +1177,7 @@ body.is-art .ahero{margin-top:-108px}
 .aside #ashr2{font-size:0;gap:0}
 /* 사진 높이 296(시안 356에서 상태바 60 제외), 글자는 아래 여백 32 기준이라 제목이 두 줄이면 위로 올라감 (은지 2026-12-28) */
 .ahero .wrap{min-height:296px;box-sizing:border-box;padding-top:122px;padding-bottom:32px;display:flex;flex-direction:column;justify-content:flex-end}
-.ahd{width:100%;gap:10px}.amt{margin-top:8px}.atags{height:18px}.ahd h1{margin-right:0;font-size:min(24px,6.66vw);line-height:1.5}
+.ahd{width:100%;gap:16px}.amt{margin-top:12px}.atags{height:18px}.ahd h1{margin-right:0;font-size:min(24px,6.66vw);line-height:1.5}
 .abody{margin-top:28px}body.is-art .abody{clip-path:inset(-28px -100vmax -70px)}
 .abody>.abox:first-of-type{margin-bottom:32px}
 body.is-art .aprog{top:108px}
