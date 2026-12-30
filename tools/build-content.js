@@ -4,7 +4,7 @@
    인터랙션 페이지 motion/<이름>/, 영어 페이지 en/, en/motion/<이름>/ 을 만든다.
    index.html 말고는 모두 CSS·JS·아이콘을 assets/ 로 빼서 같이 쓴다. */
 const fs=require('fs'),path=require('path'),http=require('http'),{chromium}=require('playwright');
-const DIR=path.resolve(__dirname,'..'),SITE='https://eunji-design.github.io/zizi-desginlab/',BASE='/zizi-desginlab/',NAME='zizi Design Lab';
+const DIR=path.resolve(__dirname,'..'),SITE='https://eunji-design.github.io/zizi-designlab/',BASE='/zizi-designlab/',NAME='zizi Design Lab';
 const src=fs.readFileSync(path.join(DIR,'index.html'),'utf8');
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const plain=t=>t.replace(/\*\*|==/g,'').replace(/\s+/g,' ').trim();
