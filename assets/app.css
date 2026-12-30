@@ -89,7 +89,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 
 /* ===== card (hover=false / true) ===== */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 18px}
-.card{display:flex;flex-direction:column;gap:10px}
+.card{display:flex;flex-direction:column;gap:12px}
 .card[hidden]{display:none}
 .thumb{position:relative;height:220px;border-radius:20px;border:1px solid var(--line);--tb:var(--card-w);--card-p:var(--tb);background:var(--tb);transition:--tb .3s ease;overflow:hidden;display:grid;place-items:center}
 /* 카드 배경은 모두 cardPrimary(은지 2026-12-28) */
@@ -110,7 +110,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 /* 테스트: 호버 시 컴포넌트명 메인 컬러 */
 .meta h3{transition:color .3s ease}
 /* 이름 아래 한 줄 설명 (은지 2026-12-30 16:02, 피그마 435:6884·57:6846): 13/18 Regular textSecondary, 이름과 4 간격. 넘치면 … */
-.card .ds{margin:-6px 0 0;padding:0 8px;font-size:13px;line-height:18px;font-weight:calc(400 + var(--fw));letter-spacing:-.3px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .ds{margin:-8px 0 0;padding:0 8px;font-size:13px;line-height:18px;font-weight:calc(400 + var(--fw));letter-spacing:-.3px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (hover:hover) and (pointer:fine){.card:hover .meta h3,.card:focus-within .meta h3{color:var(--blue)}}
 .meta h3{flex:1;margin:0;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));color:var(--tx1)}
 .views{display:flex;align-items:center;gap:4px;font-size:14px;line-height:20px;font-weight:calc(400 + var(--fw));letter-spacing:-.3px;color:var(--tx3)}
