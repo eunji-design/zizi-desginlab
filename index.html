@@ -1483,7 +1483,7 @@ body:not(.cb-on) .cbp{opacity:0;visibility:hidden;transform:scale(.6)}
 .cbc *{cursor:pointer}.cbc .sth,.cbc .cth{width:58px;height:58px;border-radius:10px}
 .cbc b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:20px;font-weight:calc(500 + var(--fw))}
 .cbc small{display:block;margin-top:2px;font-size:13px;line-height:18px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cbw{display:flex;gap:5px;padding:8px 2px}.cbw i{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:cbw 1s ease-in-out infinite}.cbw i:nth-child(2){animation-delay:.14s}.cbw i:nth-child(3){animation-delay:.28s}
+.cbw{display:flex;align-items:center;gap:5px;padding:0 2px}.cbw span{margin-left:5px;font-size:14px;color:var(--tx2)}.cbw i{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:cbw 1s ease-in-out infinite}.cbw i:nth-child(2){animation-delay:.14s}.cbw i:nth-child(3){animation-delay:.28s}
 @keyframes cbw{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-5px);opacity:1}}
 .cbo{display:flex;flex-direction:column;padding:14px;border:1px solid var(--line);border-radius:18px}
 .cbt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}.cbt button{padding:7px 12px;border:0;border-radius:18px;background:var(--chip);color:var(--chip-tx);font:inherit;font-size:14px;line-height:20px;font-weight:calc(500 + var(--fw));transition:background-color .3s ease}.cbt button[aria-pressed=true]{background:var(--chip-on);color:var(--bg)}
@@ -3019,7 +3019,7 @@ const chatSheet=(s,q)=>{const F=s.refs.map(x=>({t:x[0]+' '+x[1],x:x[2],n:x[0],u:
  const sys=q=>CHAT_RULE+chatSheet(window.ZZ_SHEET||{rules:[],faq:[],refs:[]},q)+'\n\n[인터랙션]\n'+D.filter(d=>MO[d.n]).map(d=>d.n+': '+MO[d.n][0]).join('\n')+'\n\n[글]\n'+ART.map(a=>a.id+': '+a.t+' ('+a.tags.join(',')+')').join('\n')+chatPick(q,docs,2).map(d=>'\n\n[관련 글 내용] '+d.id+'\n'+d.x.slice(0,1800)).join('');
  const esc=CNT.esc,mk=p=>A.mark.replace(/id="/g,'id="'+p).replace(/url\(#/g,'url(#'+p).replace(/href="#/g,'href="#'+p);
  const EX=['버튼을 눌렀을 때 쓸 애니메이션 추천해 줘','AI로 디자인할 때 조심할 점이 뭐야?','문의 메일 보내기'];
- const HI='안녕하세요, zizi예요. 어울리는 인터랙션을 찾거나, 쌓아 둔 글로 디자인 이야기를 나누거나, 문의 메일을 보낼 수 있어요.';
+ const HI='안녕하세요, 디자이너의 반복을 줄여 주는 zizi예요. 어떤 화면을 만들고 계세요? 어울리는 인터랙션을 찾아 드리고, 디자인 고민도 같이 이야기해요.';
  document.body.insertAdjacentHTML('beforeend','<button type="button" class="cbf" id="cbf" aria-label="zizi에게 물어보기" aria-expanded="false" aria-controls="cbp">'+mk('cf_')+'</button><section class="cbp" id="cbp" role="dialog" aria-labelledby="cbt"><header class="cbh">'+mk('ch_')+'<h2 id="cbt">zizi에게 물어보기</h2><button type="button" id="cbe" aria-label="문의 메일 보내기"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="14" height="11" rx="2.5"/><path d="m3.5 6.5 6.5 5 6.5-5"/></svg></button><button type="button" id="cbn" aria-label="새 대화"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a6 6 0 1 1-1.8-4.3L16 7.5M16 4v3.5h-3.5"/></svg></button><button type="button" id="cbx" aria-label="닫기">'+A.sx+'</button></header><div class="cbl" id="cbl" role="log" aria-live="polite"></div><div class="cbi"><form id="cbq"><input id="cbv" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" aria-label="질문" placeholder="궁금한 것을 물어보세요"><button type="submit" aria-label="보내기" disabled><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14.5v-11M4.5 8 9 3.5 13.5 8"/></svg></button></form><p>'+(CHAT_API?'AI 답변은 틀릴 수 있어요. 개인 정보는 적지 마세요.':'미리보기에서는 Claude가 답해요. AI 답변은 틀릴 수 있어요.')+'</p></div></section>');
  const F=$('cbf'),P=$('cbp'),L=$('cbl'),I=$('cbv'),S=P.querySelector('form button'),B=document.body,mob=matchMedia('(max-width:720px)');
  let log=[],busy=null,un=0;try{const v=JSON.parse(sessionStorage.getItem('zizi-chat'));if(Array.isArray(v))log=v}catch(e){}
@@ -3043,13 +3043,13 @@ const chatSheet=(s,q)=>{const F=s.refs.map(x=>({t:x[0]+' '+x[1],x:x[2],n:x[0],u:
  const draw=()=>{L.replaceChildren(row({r:'a',t:HI}));if(!log.length)L.insertAdjacentHTML('beforeend','<div class="cbs">'+EX.map(x=>'<button type="button">'+x+'</button>').join('')+'</div>');log.forEach(m=>L.append(row(m)));end()};
  const sync=()=>{S.disabled=!!busy||!I.value.trim()};
  /* 문의 메일: 종류를 고르면 적을 칸과 메일 양식이 바뀜. 적은 내용은 AI에게 보내지 않고 저장하지도 않음 */
- const MSG='어떤 문의인지 고르고 적어 주세요. 메일 양식에 맞춰 정리해 드릴게요.';
+ const MSG='어떤 문의인지 고르고 편하게 적어 주세요. 메일은 제가 정리해 드릴게요.';
  const MT={외주:{n:'외주 문의',f:[['무엇을 만드나요?','work','예: 앱 온보딩 화면 디자인',1],['희망 일정','when','예: 2월 안에'],['예산','cost','예: 협의 가능']]},
   협업:{n:'협업 제안',f:[['소속이나 하는 일','team','예: 디자인 스터디 운영'],['제안 내용','work','함께하고 싶은 일을 적어 주세요',1]]},
   단순:{n:'단순 문의',f:[['문의 내용','work','궁금한 점을 적어 주세요',1]]}};
  const FC=[['이름','name','',0],['답장 받을 이메일','mail','name@example.com',0]];
  const tpl=(k,v)=>({s:'[zizi '+MT[k].n+'] '+v.name,b:'안녕하세요, '+v.name+'입니다.\nzizi를 보고 '+MT[k].n+'로 연락드려요.\n\n'+MT[k].f.filter(x=>v[x[1]]).map(x=>(x[1]=='work'&&k=='외주'?'작업 내용':x[0])+'\n'+v[x[1]]).join('\n\n')+'\n\n답장은 '+v.mail+'로 부탁드려요.\n감사합니다.'});
- const done=m=>{const e=document.createElement('p');e.className='cbk';e.textContent=m.sent=='pv'?'미리보기라서 실제로 보내지는 않았어요. 사이트에 연결하면 여기서 바로 발송돼요.':'메일을 보냈어요. 적어 주신 이메일로 답장드릴게요.';return e};
+ const done=m=>{const e=document.createElement('p');e.className='cbk';e.textContent=m.sent=='pv'?'미리보기라서 실제로 보내지는 않았어요. 사이트에 연결하면 여기서 바로 발송돼요.':'메일을 잘 보냈어요. 적어 주신 이메일로 답장드릴게요. 연락 주셔서 고마워요.';return e};
  const form=m=>{const e=document.createElement('form'),V={},u='cbo'+(++un);e.className='cbo';e.noValidate=true;
   const fld=(x,i)=>{const o=x[1]=='when'||x[1]=='cost'||x[1]=='team',at=' id="'+u+x[1]+'" name="'+x[1]+'" placeholder="'+x[2]+'" maxlength="'+(x[3]?1000:80)+'"'+(o?'':' required');return '<label for="'+u+x[1]+'">'+x[0]+(o?' <i>선택</i>':'')+'</label>'+(x[3]?'<textarea rows="3"'+at+'></textarea>':'<input type="'+(x[1]=='mail'?'email" inputmode="email" autocomplete="email':x[1]=='name'?'text" autocomplete="name':'text')+'"'+at+'>')};
   const edit=()=>{e.innerHTML='<div class="cbt" role="group" aria-label="문의 종류">'+Object.keys(MT).map(k=>'<button type="button" data-k="'+k+'" aria-pressed="'+(k==m.k)+'">'+MT[k].n+'</button>').join('')+'</div>'+[...FC,...MT[m.k].f].map(fld).join('')+'<p class="cbe" role="alert" hidden></p><button type="submit" class="cbb">메일 미리보기</button><p class="cbg">이름과 이메일은 답장할 때만 쓰고, AI에게 보내지 않아요.</p>';
@@ -3076,12 +3076,12 @@ const chatSheet=(s,q)=>{const F=s.refs.map(x=>({t:x[0]+' '+x[1],x:x[2],n:x[0],u:
   return (await s(c,{signal,cache:false,onText:x=>on(x.text)})).text};
  const send=async q=>{q=q.trim();if(!q||busy)return;const ac=busy=new AbortController();I.value='';sync();
   log.push({r:'u',t:q});draw();save();
-  const w=document.createElement('div');w.className='cbm a';w.innerHTML='<div class="cbw" role="img" aria-label="답변을 준비하고 있어요"><i></i><i></i><i></i></div>';L.append(w);end();zz(cm[1],'z-rot');
+  const w=document.createElement('div');w.className='cbm a';w.innerHTML='<div class="cbw" role="img" aria-label="답변을 준비하고 있어요"><i></i><i></i><i></i><span aria-hidden="true">어울리는 걸 찾고 있어요</span></div>';L.append(w);end();zz(cm[1],'z-rot');
   let p=null,m;
   try{const full=await ask(log.slice(-7).filter((x,i)=>i||x.r=='u').map(x=>({role:x.r=='u'?'user':'assistant',content:x.t||'네.'})),t=>{if(ac.signal.aborted)return;const v=cut(t).t;if(!v)return;if(!p){p=document.createElement('p');w.replaceChildren(p)}const st=L.scrollHeight-L.scrollTop-L.clientHeight<60;p.textContent=v;if(st)end()},ac.signal);
-   const c=cut(full);if(!c.t&&!c.ids.length&&!c.mail)throw{code:'down'};m={r:'a',t:c.t||(c.mail?MSG:'이런 것은 어때요?'),ids:c.ids};if(c.mail)m.mail={k:c.mail}}
+   const c=cut(full);if(!c.t&&!c.ids.length&&!c.mail)throw{code:'down'};m={r:'a',t:c.t||(c.mail?MSG:'이런 것은 어떠세요?'),ids:c.ids};if(c.mail)m.mail={k:c.mail}}
   catch(e){if(ac.signal.aborted)return;if(/메일|문의|외주|협업|연락/.test(q)){busy=null;w.remove();sync();return mail(/외주|의뢰/.test(q)?'외주':/협업|제안/.test(q)?'협업':'단순')}const ids=find(q),no=e&&(e.code=='limit'||e.code=='rate_limited');
-   m={r:'a',ids,t:(no?'오늘 준비한 AI 답변을 모두 썼어요. 내일 다시 만나요.':'지금은 AI가 답할 수 없어요.')+(ids.length?' 대신 비슷한 것을 찾아봤어요.':'')}}
+   m={r:'a',ids,t:(no?'오늘 답할 수 있는 만큼 모두 답했어요. 내일 다시 찾아와 주세요.':'미안해요, 지금은 답하기 어려워요. 잠시 뒤에 다시 물어봐 주세요.')+(ids.length?' 그동안 볼 만한 것을 찾아봤어요.':'')}}
   if(busy!=ac)return;busy=null;log.push(m);w.replaceWith(row(m));save();sync();end()};
  const lock=()=>document.documentElement.classList.toggle('cb-lock',B.classList.contains('cb-on')&&mob.matches);
  const open=o=>{B.classList.toggle('cb-on',o);F.setAttribute('aria-expanded',o);lock();if(o){end();zz(cm[1],'play');if(matchMedia('(hover:hover) and (pointer:fine)').matches)I.focus({preventScroll:true})}else F.focus({preventScroll:true})};
