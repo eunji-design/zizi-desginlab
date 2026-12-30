@@ -117,7 +117,7 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
     ld:{'@context':'https://schema.org','@graph':[{'@type':'TechArticle',headline:m.title.replace(' · '+NAME,''),description:d,url,mainEntityOfPage:url,inLanguage:LC,image:SITE+'og-image.png',author:org,publisher:org},crumb([NAME,H],[m.label,url])]}}),{en,other:BASE+oth});
    A=[css,js];let s=s0;
    s=sub(s,'<body>','<body class="is-solo">');s=sub(s,'<h2 class="solo-t" id="soloT"></h2>','<h1 class="solo-t" id="soloT">'+esc(m.label)+'</h1>');
-   s=sub(s,'<p class="solo-c" id="soloI" hidden></p>','<p class="solo-c" id="soloI">'+esc(m.text)+(m.info?'<br>'+esc(m.info):'')+'</p>');
+   s=sub(s,'<p class="solo-c" id="soloI" hidden></p>','<p class="solo-c" id="soloI">'+esc(m.text)+'</p>');
    /* 스크립트가 데모를 그리기 전까지 카드 자리를 잡아 둠 */
    s=fill(s,'<div class="grid" id="grid"></div>','<article class="card on"><div class="thumb"><p class="sr">'+esc(en?m.text:m.alt)+'</p></div></article>');
    s=sub(s,'<section class="solo" id="solo" hidden','<section class="solo" id="solo"');s=fill(s,'<pre id="soloJ"></pre>',m.json);s=fill(s,'<pre id="soloC"></pre>',m.css);

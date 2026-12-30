@@ -859,13 +859,13 @@ body.is-solo .card.on .snp,body.is-solo .card.on .stn{inset:auto;left:calc(50% -
 .slot b,.slot .cm{display:block;height:calc(30px*var(--s));font-weight:inherit}
 .slot .cm{margin-right:.4px}
 :root[data-mode=dark] .slot:not(.cu){--a:var(--card-p);--b:var(--tx1)}
-/* DrumRolling (은지 2026-12-30 16:21, 피그마 435:7235): 면 14개를 원통으로 세우고 1.3s마다 한 칸(25.714deg)씩 위로 굴림. 가운데 100%, 옆 40%, 그다음 20% */
-.drm{--s:1;--n:0;--a:#0084FF;--b:var(--a);display:block;position:relative;width:calc(103px*var(--s));height:calc(46px*var(--s));border:0;background:none;padding:0;font-family:inherit;font-weight:calc(500 + var(--fw));font-size:calc(20px*var(--s));line-height:calc(46px*var(--s));letter-spacing:-.4px;font-variant-numeric:tabular-nums;color:#fff;perspective:calc(189px*var(--s))}
+/* DrumRolling (은지 2026-12-30 16:21, 피그마 435:7235): 면 14개를 원통으로 세우고 1.3s마다 한 칸(25.714deg)씩 위로 굴림. 가운데는 진하고 멀어질수록 면·숫자가 함께 옅어짐(16:27, 고정 마스크 × 면별 투명도) */
+.drm{--s:1;--n:0;--a:#0084FF;--b:var(--a);display:block;position:relative;width:calc(103px*var(--s));height:calc(154px*var(--s));-webkit-mask-image:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.5) 10%,#000 35%,#000 65%,rgba(0,0,0,.5) 90%,rgba(0,0,0,.22));mask-image:linear-gradient(rgba(0,0,0,.22),rgba(0,0,0,.5) 10%,#000 35%,#000 65%,rgba(0,0,0,.5) 90%,rgba(0,0,0,.22));border:0;background:none;padding:0;font-family:inherit;font-weight:calc(500 + var(--fw));font-size:calc(20px*var(--s));line-height:calc(46px*var(--s));letter-spacing:-.4px;font-variant-numeric:tabular-nums;color:#fff;perspective:calc(189px*var(--s))}
 :root[data-mode=dark] .drm:not(.cu){--a:#56ADFF}
-.drm .dr{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(-110.5px*var(--s))) rotateX(calc(var(--n)*25.7143deg));transition:transform calc(.8s*var(--k)) cubic-bezier(.34,1.3,.5,1)}
+.drm .dr{position:absolute;inset:calc(54px*var(--s)) 0;transform-style:preserve-3d;transform:translateZ(calc(-110.5px*var(--s))) rotateX(calc(var(--n)*25.7143deg));transition:transform calc(.8s*var(--k)) cubic-bezier(.34,1.3,.5,1)}
 .drm .f{position:absolute;inset:0;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateX(calc(var(--i)*-25.7143deg)) translateZ(calc(110.5px*var(--s)))}
 .drm .f::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:calc(8px*var(--s));background:var(--a);opacity:0;transition:opacity calc(.8s*var(--k)) ease}
-.drm .f.d0::before{opacity:1}.drm .f.d1::before{opacity:.4}.drm .f.d2::before{opacity:.2}
+.drm .f.d0::before{opacity:1}.drm .f.d1::before{opacity:.55}.drm .f.d2::before{opacity:.35}
 .drm .f b{position:relative;font-weight:inherit}
 .drm.gr .f::before{background:linear-gradient(90deg,var(--a),var(--b))}
 @media (prefers-reduced-motion:reduce){.drm .dr,.drm .f::before{transition:none}}
@@ -923,7 +923,9 @@ body:not(.is-solo) .grid .card .ctl input,body:not(.is-solo) .grid .card .pop in
 body.is-solo .solo-c{display:block;margin:0 0 14px;font-size:14px;line-height:20px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px;color:var(--tx2)}
 body.is-solo .solo-c[hidden]{display:none}
 body.is-solo .solo-t:has(+ .solo-c:not([hidden])){margin-bottom:4px}
-body.is-solo .card.on .dimL,body.is-solo .card.on .inf{display:none}
+body.is-solo .card.on .dimL{display:none}
+/* 상세의 i (피그마 359:4818, 은지 2026-12-30 16:29): 아이콘 20, PC 32·모바일 20 */
+body.is-solo .card.on .inf{top:27px;left:27px;width:28px;height:28px}body.is-solo .card.on .inf svg{width:20px;height:20px}body.is-solo .card.on .inf .tip{left:4px;top:34px}
 body.is-solo .card.on .acts{top:31px;right:31px}
 body.is-solo .mbtn{display:none}
 body.is-solo .card.on .mnu{position:static;flex-direction:row;gap:6px;padding:0;border:0;background:none;opacity:1;visibility:visible;transform:none}
@@ -1279,7 +1281,7 @@ body.is-solo .solo-t{margin:28px 0 16px}
 body.is-solo .solo-c{margin-bottom:16px;font-size:13px;line-height:18px}
 body.is-solo .card.on .thumb{height:445px;padding:46px 0 175px;border-radius:24px}
 body.is-solo .card.on .thumb:has(.alt,.mdl){clip-path:inset(0 round 24px)}body.is-solo .card.on:has(.ctl.open) .thumb:has(.alt,.mdl){clip-path:none}
-body.is-solo .card.on .acts{top:19px;right:19px}
+body.is-solo .card.on .acts{top:19px;right:19px}body.is-solo .card.on .inf{top:15px;left:15px}
 body.is-solo .card.on .ctl{left:19px;right:19px;bottom:19px;transform:none;flex-direction:column;align-items:stretch;gap:8px}
 body.is-solo .card.on .ctl .bx{width:auto;height:48px;padding:14px 16px;border-radius:12px}
 body.is-solo .card.on .ctl .szb input{flex:1;width:0;font-size:14px}
