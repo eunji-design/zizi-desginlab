@@ -22,7 +22,6 @@ button,a,label,[role=option],.ac li,#footLogo,#footLogo *{cursor:pointer}
 button *,label *{cursor:pointer}
 ::selection{background:#e8f4ff}
 :root[data-mode=dark] ::selection{background:rgba(0,132,255,.3)}
-:root[data-mode=dark] .foot ::selection{background:#cfe6ff}
 html,body{margin:0}
 /* 카드가 적을 때 배너를 화면 아래에 붙임 (피그마 114:12487): 배너 위 최소 110, 아래 160 유지 */
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
@@ -132,16 +131,21 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* ===== footer banner ===== */
 /* 피그마 63:8779 배경 그대로(은지 2026-12-25). 각도는 배너 비율에 따라 달라서 모바일은 따로 */
-.foot{margin:110px auto 160px;border-radius:28px;padding:40px;background:linear-gradient(104.4deg,#f4f3ff 11.5%,#e7f2fe 53.2%,#ecf8f2 91.9%);position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+/* 다크 색: 피그마 420:21793(은지 2026-12-29) */
+.foot{--fb1:#f4f3ff;--fb2:#e7f2fe;--fb3:#ecf8f2;--ft:#3b4453;--fm:#697383;--fl:#d7dce4}:root[data-mode=dark] .foot{--fb1:#20272f;--fb2:#20272f;--fb3:#20272f;--ft:#f1f3f7;--fm:#b4bcc7;--fl:rgba(255,255,255,.16)}
+/* 다크: 위쪽 가운데 흐린 파란 원(피그마 444:7641, 모바일 444:7647, 은지 2026-12-30) */
+:root[data-mode=dark] .foot::before{content:"";position:absolute;z-index:-1;left:50%;top:-513px;width:599px;height:599px;margin-left:-301px;border-radius:50%;background:#144278;filter:blur(60px);pointer-events:none}
+@media (max-width:720px){:root[data-mode=dark] .foot::before{top:-160px;width:208px;height:208px;margin-left:-103px;filter:blur(40px)}}
+.foot{margin:110px auto 160px;border-radius:28px;padding:40px;background:linear-gradient(104.4deg,var(--fb1) 11.5%,var(--fb2) 53.2%,var(--fb3) 91.9%);position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
 .foot .in{display:flex;flex-direction:column;align-items:center;gap:8px}
 .foot svg{display:block}
 .foot p{margin:0}
-.foot .t{font-size:15px;line-height:22px;font-weight:calc(600 + var(--fw));color:#3b4453}
-.foot .m{font-size:13px;line-height:18px;color:#697383;border:0;background:none;padding:0;text-underline-offset:2px;text-decoration:underline;text-decoration-color:transparent;transition:text-decoration-color .3s ease}
+.foot .t{font-size:15px;line-height:22px;font-weight:calc(600 + var(--fw));color:var(--ft)}
+.foot .m{font-size:13px;line-height:18px;color:var(--fm);border:0;background:none;padding:0;text-underline-offset:2px;text-decoration:underline;text-decoration-color:transparent;transition:text-decoration-color .3s ease}
 .foot .m:focus-visible{text-decoration-color:currentColor}@media (hover:hover) and (pointer:fine){.foot .m:hover{text-decoration-color:currentColor}}
 
-.foot .fl{display:flex;align-items:center;gap:10px}.foot .fl i{width:1px;height:12px;background:#d7dce4}
-a.m{color:inherit}.foot a.m{color:#697383;text-decoration-color:transparent}
+.foot .fl{display:flex;align-items:center;gap:10px}.foot .fl i{width:1px;height:12px;background:var(--fl)}
+a.m{color:inherit}.foot a.m{color:var(--fm);text-decoration-color:transparent}
 .meta h3 a{color:inherit;text-decoration:none}
 
 /* ===== TopSnackbar ===== */
@@ -1251,7 +1255,7 @@ body{font-weight:calc(400 + var(--fw))}
 :root{--fw:100}
 .mbr{display:inline}/* 모바일에서만 줄바꿈 */
 /* 배너 모바일 시안(350:8632): r18, 안쪽 위아래 40. 문구 두 번째 줄이 한 줄에 들어가도록 좌우 여백은 14 */
-.foot{padding:40px 14px;border-radius:18px;background:linear-gradient(93.7deg,#f4f3ff 11.5%,#e7f2fe 53.2%,#ecf8f2 91.9%)}.foot .t{font-size:min(15px,4.17vw)}
+.foot{padding:40px 14px;border-radius:18px;background:linear-gradient(93.7deg,var(--fb1) 11.5%,var(--fb2) 53.2%,var(--fb3) 91.9%)}.foot .t{font-size:min(15px,4.17vw)}
 body.is-art .foot{margin-top:60px;margin-bottom:140px}
 body.is-art .arel{margin-top:44px}.arel::before{width:100vw;height:6px;margin:0 calc(50% - 50vw) 44px;background:#f6f8fa}:root[data-mode=dark] .arel::before{background:#000}body.is-art .arel>h2{font-size:20px;line-height:30px}
 /* 탭 아래 칩: 한 줄로 두고 좌우 스크롤. 화면 끝까지 이어지도록 좌우 여백만큼 넓힘 */
