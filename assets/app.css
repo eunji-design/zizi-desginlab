@@ -56,6 +56,14 @@ button{font:inherit;color:inherit;letter-spacing:inherit}
 .eyes{transition:transform .12s ease-out}
 .mk{overflow:visible}
 .mk g:not(.t),.mk rect{transform-box:fill-box;transform-origin:center}
+.zo,.zo g{transform-box:view-box!important;transform-origin:0 0!important}
+.zo{animation:zoR calc(6s*var(--k)) linear infinite}
+.zo1{animation:zoY calc(3s*var(--k)) ease-in-out infinite alternate}.zo2{animation:zoY calc(2s*var(--k)) ease-in-out infinite alternate-reverse}
+.zo3{animation:zoX calc(1.5s*var(--k)) ease-in-out infinite alternate}.zo4{animation:zoX calc(1.5s*var(--k)) ease-in-out infinite alternate-reverse}
+@keyframes zoR{to{transform:rotate(360deg)}}
+@keyframes zoY{from{transform:translateY(-2.2px) scale(1,.85)}to{transform:translateY(2.2px) scale(1.06,1.1)}}
+@keyframes zoX{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.zo,.zo g{animation:none}}
 .mk.play .st3{animation:mB 1.1s ease-in-out both}
 .mk.play .er{animation:mE 1.1s ease-out both}
 @keyframes mB{0%{transform:scale(0) rotate(0)}55%{transform:scale(1.15) rotate(340deg)}72%{transform:scale(.94) rotate(365deg)}86%{transform:scale(1.03) rotate(359deg)}100%{transform:scale(1) rotate(360deg)}}
@@ -840,8 +848,8 @@ body.is-solo .card.on .snp,body.is-solo .card.on .stn{inset:auto;left:calc(50% -
 .mk.z-rot .st3>.bd{transform-box:fill-box;transform-origin:center;animation:zRot calc(.8s*var(--k)) cubic-bezier(.65,0,.35,1) both}
 @keyframes zRot{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 /* 회전할 때 통통 뛰기(은지 요청): 몸+눈 그룹이 웅크렸다 튀어올라 회전 후 착지, 그림자는 뛰는 동안 작아짐 */
-.mk.z-rot .st3{transform-box:fill-box;transform-origin:50% 100%;animation:zHop calc(.8s*var(--k)) cubic-bezier(.45,0,.3,1) both}
-@keyframes zHop{0%{transform:none}14%{transform:scale(1.08,.9)}48%{transform:translateY(-22%) scale(.96,1.05)}80%{transform:translateY(0) scale(1.07,.92)}92%{transform:scale(.98,1.02)}100%{transform:none}}
+.mk.z-rot .st3{transform-box:fill-box;transform-origin:50% 87.5%;animation:zHop calc(.8s*var(--k)) cubic-bezier(.45,0,.3,1) both}
+@keyframes zHop{0%{transform:none}14%{transform:scale(1.08,.9)}48%{transform:translateY(-16.5%) scale(.96,1.05)}80%{transform:translateY(0) scale(1.07,.92)}92%{transform:scale(.98,1.02)}100%{transform:none}}
 .zlogo:has(.mk.z-rot) .zsh{animation:zShadow calc(2.6s*var(--k)) ease-in-out infinite alternate,zHopSh calc(.8s*var(--k)) cubic-bezier(.45,0,.3,1) both}
 @keyframes zHopSh{0%,14%,80%,100%{scale:1}48%{scale:.6}}
 /* CheckPop: 원이 0 -> 100% 스케일로 커지고 -> 체크 그리기 */
