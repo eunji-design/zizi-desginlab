@@ -1,0 +1,27 @@
+{
+  "name": "zizi-chat",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "RESEND_KEY": {
+        "description": "Resend에서 만든 API 키 (re_ 로 시작)"
+      },
+      "MAIL_TO": {
+        "description": "문의 메일을 받을 주소 (Resend에 가입한 주소와 같아야 해요)"
+      },
+      "SHEET_ID": {
+        "description": "챗봇 관리 시트 주소에서 /d/ 와 /edit 사이의 글자"
+      },
+      "KV": {
+        "description": "한 사람이 하루에 쓴 횟수를 세는 곳"
+      }
+    }
+  }
+}
