@@ -2580,7 +2580,8 @@ const route=()=>{if(SR.route()){lang(-1);return}const y=SR.back();route0();SR.ma
 /* 검색에서 연 상세의 뒤로 버튼(전체 보기)은 검색 결과의 보던 자리로(은지 2026-12-29) */
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#soloBack,#aback')||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!SR.ret())return;e.preventDefault();e.stopPropagation()},true);
 /* 상세의 JSON·CSS 수정, 복사, 초기화(은지 2026-12-31). 고친 내용은 새로고침 전까지 인터랙션마다 남음.
-   고친 뒤에 색·크기를 바꾸면, 바뀐 줄만 고친 코드에 반영하고 직접 고친 줄은 그대로 둠 */
+   고친 뒤에 색·크기를 바꾸면, 바뀐 줄만 고친 코드에 반영하고 직접 고친 줄은 그대로 둠.
+   반대로 JSON 의 props 에서 size·color 를 고치면 위 데모와 조절 칸에도 바로 적용(은지 21:17). motion 값은 데모마다 만든 방식이 달라 적용하지 않음 */
 const CD=[['J',jsonOf,hlJson],['C',cssOf,hlCss]].map(([k,of,hl])=>{const pre=$('solo'+k),ta=$('solo'+k+'E'),rs=$('solo'+k+'R'),js=k=='J',base={},mine={};let I=-1;
  const isO=x=>x&&typeof x=='object'&&!Array.isArray(x),
   merge=(o,n,e)=>{if(!isO(e))return e;for(const p in n)if(isO(o[p])&&isO(n[p]))merge(o[p],n[p],e[p]);else if(JSON.stringify(o[p])!=JSON.stringify(n[p]))e[p]=n[p];for(const p in o)if(!(p in n))delete e[p];return e},
@@ -2589,10 +2590,16 @@ const CD=[['J',jsonOf,hlJson],['C',cssOf,hlCss]].map(([k,of,hl])=>{const pre=$('
    if(js)try{return JSON.stringify(merge(JSON.parse(o),JSON.parse(n),JSON.parse(e)),null,2)}catch(x){}
    return e},
   draw=()=>{const t=ta.value;pre.innerHTML=hl(t)+(!js&&(!t||t.endsWith('\n'))?'\u200b':'')},
-  load=()=>{const n=of(I),o=base[I];if(mine[I]!=null&&o!=null&&o!=n)mine[I]=follow(o,n,mine[I]);base[I]=n;if(mine[I]==n)delete mine[I];ta.value=mine[I]??n;draw()};
+  load=()=>{const n=of(I),o=base[I];if(mine[I]!=null&&o!=null&&o!=n)mine[I]=follow(o,n,mine[I]);base[I]=n;if(mine[I]==n)delete mine[I];const v=mine[I]??n;if(ta.value!=v)ta.value=v;draw()},
+  live=()=>{const c=CFG[I];if(!js||!c)return;let P,Q;try{P=JSON.parse(ta.value).props;Q=JSON.parse(base[I]).props}catch(e){return}if(!isO(P))return;
+   let ch=false;if(P.size!==Q.size&&P.size>=12){c.size=Math.min(SZM(c),Math.round(P.size));ch=true}
+   const q=P.color;if(isO(q)&&JSON.stringify(q)!=JSON.stringify(Q.color)){const n={},put=(k,v,o)=>{const h=typeof v=='string'&&okHex(v);if(h){n[k]=h.h;n[k+'o']=o>=0&&o<1?Math.round(o*100):h.o}return h};
+    const ok=c.n?Array.isArray(q.colors)&&q.colors.length==c.n&&CK(c).every((k,i)=>put(k,q.colors[i])):q.mode=='gradient'?put('a',q.from,q.fromOpacity)&&put('b',q.to,q.toOpacity):q.mode=='solid'&&put('a',q.value,q.opacity);
+    if(ok){Object.assign(c,n,{touched:1},c.n?{}:{mode:q.mode});ch=true}}
+   if(ch){applyCfg(I);base[I]=of(I)}};
  rs.innerHTML=A.reset+'Reset';rs.setAttribute('aria-label',js?LG('JSON 초기화','Reset JSON'):LG('CSS 초기화','Reset CSS'));ta.setAttribute('aria-label',js?LG('JSON 코드 수정','Edit JSON code'):LG('CSS 코드 수정','Edit CSS code'));
- ta.addEventListener('input',()=>{if(ta.value==base[I])delete mine[I];else mine[I]=ta.value;draw()});
- rs.addEventListener('click',()=>{delete mine[I];load();toast(LG('초기화 완료','Reset'))});
+ ta.addEventListener('input',()=>{live();if(ta.value==base[I])delete mine[I];else mine[I]=ta.value;draw()});
+ rs.addEventListener('click',()=>{delete mine[I];if(js&&CFG[I]){CFG[I]=def(D[I]);applyCfg(I)}load();toast(LG('초기화 완료','Reset'))});
  return{open:i=>{I=i;load()},sync:i=>{if(i==I)load()},copy:()=>{let m;if(js&&mine[I]!=null)try{JSON.parse(ta.value)}catch(e){m=LG('복사 완료, JSON 형식 확인 필요','Copied. Check the JSON syntax')}copyText(ta.value,m)}}});
 {let t;cdSync=i=>{if(!document.body.classList.contains('is-solo'))return;clearTimeout(t);t=setTimeout(()=>CD.forEach(k=>k.sync(i)),80)}}
 const route0=()=>{if(CNT.route()){lang(-1);return}const i=midx();lang(i);
