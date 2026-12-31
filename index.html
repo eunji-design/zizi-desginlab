@@ -951,7 +951,6 @@ body.is-solo .solo-back{display:flex;width:fit-content;height:62px;box-sizing:bo
 /* 전체 보기 줄 아래 선은 화면 너비 전체 */
 @media (min-width:721px){body.is-solo .nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);pointer-events:none}}
 :root[data-mode=dark] body.is-solo .solo-back{color:var(--tx2)}
-@media (hover:hover) and (pointer:fine){body.is-solo .solo-back:hover{color:var(--tx1)}}
 body.is-solo .solo-t{display:block;margin:44px 0 14px;font-size:18px;line-height:26px;font-weight:calc(600 + var(--fw));letter-spacing:-.3px;color:var(--tx1)}
 body.is-solo .grid{display:block;margin:0}
 body.is-solo .card.on{cursor:auto}
@@ -1136,8 +1135,7 @@ html[lang=en] #tabP{display:none}
 /* 호버 때 제목은 콘텐츠 목록과 같은 파란색(은지 2026-12-31 23:20) */
 @media (hover:hover) and (pointer:fine){.pitem:hover h2{color:var(--blue)}}
 #pdet,.pback{display:none}body.is-pd #pmain>:not(#pdet){display:none}body.is-pd #pdet{display:block}body.is-pd .tabs{display:none}
-body.is-pd .pback{display:flex;width:fit-content;height:62px;box-sizing:border-box;align-items:center;gap:4px;margin:0 0 0 max(20px,calc(50% - 558px));pointer-events:auto;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:var(--tx2);text-decoration:none;transition:color .3s ease}
-@media (hover:hover) and (pointer:fine){body.is-pd .pback:hover{color:var(--tx1)}}
+body.is-pd .pback{display:flex;width:fit-content;height:62px;box-sizing:border-box;align-items:center;gap:4px;margin:0 0 0 max(20px,calc(50% - 558px));pointer-events:auto;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:#495363;text-decoration:none}:root[data-mode=dark] body.is-pd .pback{color:var(--tx2)}
 @media (min-width:721px){body.is-pd .nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);pointer-events:none}}
 #pdet{max-width:680px;margin:48px auto 0;color:var(--tx1);font-size:16px;line-height:26px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px}
 .pdh{display:flex;align-items:center;gap:18px}.pdh>div{min-width:0}
