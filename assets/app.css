@@ -1056,7 +1056,7 @@ html[lang=en] #tabP{display:none}
 .pitem h2{margin:0;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:var(--tx1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pitem .tx p{margin:2px 0 6px;font-size:14px;line-height:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pitem .tx span{display:block;color:var(--tx3);font-size:12px;line-height:16px}
-.pacts{flex:none;display:flex;gap:10px}
+.pacts{flex:none;display:flex;gap:8px}
 .pacts button{display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:#f6f8fa;color:var(--tx1);transition:background-color .3s ease}
 :root[data-mode=dark] .pacts button{background:#3b4453}
 @media (hover:hover) and (pointer:fine){.pacts button:hover{background:#e6e9ef}:root[data-mode=dark] .pacts button:hover{background:#495363}}
@@ -1087,6 +1087,26 @@ html[lang=en] #tabP{display:none}
 }
 @media (prefers-reduced-motion:reduce){.pfd *,.pfd *::after{transition-duration:.01s!important;transition-delay:0s!important}}
 @media (max-width:720px){.plist{max-width:none}.plist .cbar{color:var(--tx1)}.pitems{gap:8px}.pitem{gap:12px;align-items:center;padding:12px;border-radius:16px}.pitem .tx p{margin-bottom:0;white-space:normal;word-break:keep-all}.pitem .tx span,.pacts{display:none}/* 폴더 72 → 50, 모서리는 14 그대로 */.pfd{zoom:.69444;border-radius:20.16px}body.is-prm .foot{margin-top:40px!important}}
+/* 프롬프트 상세 예시(은지 2026-12-31 23:13, 섹션 4개만 정함. 디자인은 2027-01-01 에 정하기로 함) */
+.pitem{cursor:pointer}.pitem h2 a{color:inherit;text-decoration:none}
+#pdet,.pback{display:none}body.is-pd #pmain>:not(#pdet){display:none}body.is-pd #pdet{display:block}body.is-pd .tabs{display:none}
+body.is-pd .pback{display:flex;width:fit-content;height:62px;box-sizing:border-box;align-items:center;gap:4px;margin:0 0 0 max(20px,calc(50% - 558px));pointer-events:auto;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:var(--tx2);text-decoration:none;transition:color .3s ease}
+@media (hover:hover) and (pointer:fine){body.is-pd .pback:hover{color:var(--tx1)}}
+@media (min-width:721px){body.is-pd .nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);pointer-events:none}}
+#pdet{max-width:680px;margin:48px auto 0;color:var(--tx1);font-size:16px;line-height:26px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px}
+.pdh{display:flex;align-items:center;gap:18px}.pdh>div{min-width:0}
+.pdh h1{margin:0;font-size:24px;line-height:34px;font-weight:calc(600 + var(--fw));letter-spacing:-.3px}.pdh p{margin:2px 0 0;font-size:15px;line-height:24px;color:var(--tx2)}
+.pds{margin-top:48px}.pds h2{margin:0 0 14px;font-size:18px;line-height:26px;font-weight:calc(600 + var(--fw));letter-spacing:-.3px}
+.pds p{margin:0 0 12px}.pds>p:last-child{margin:0}.pds ul{margin:0;padding-left:20px}.pds li{margin:0 0 6px}
+.pds .pdn{margin:-8px 0 16px;font-size:14px;line-height:20px;color:var(--tx2)}
+.pdf{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}.pdf label{display:block;min-width:0;font-size:14px;line-height:20px;font-weight:calc(500 + var(--fw))}
+.pdf input{display:block;box-sizing:border-box;width:100%;height:48px;margin-top:6px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--card-p);color:var(--tx1);font:inherit;font-weight:calc(300 + var(--fw));letter-spacing:-.3px;outline:0;text-overflow:ellipsis;transition:border-color .3s ease}.pdf input::placeholder{color:var(--tx3);opacity:1}.pdf input:focus{border-color:var(--blue)}
+.pdx{position:relative;border:1px solid var(--line);border-radius:24px;background:var(--card-p)}
+.pdx pre{margin:0;padding:72px 32px 32px;font:inherit;font-size:14px;line-height:24px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all}
+.pdx mark{padding:1px 4px;border-radius:4px;background:rgba(0,132,255,.1);color:var(--lkh);font-weight:calc(500 + var(--fw))}.pdx mark.f{background:rgba(39,206,114,.14);color:#00804f}:root[data-mode=dark] .pdx mark.f{color:#79e6a8}
+.pdb{position:absolute;top:20px;right:20px;display:flex;gap:6px}.pdb button{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px 0 10px;border:0;border-radius:8px;background:var(--act);color:var(--btn-tx);font:inherit;font-size:13px;font-weight:calc(400 + var(--fw));transition:background-color .3s ease}
+@media (hover:hover) and (pointer:fine){.pdb button:hover{background:var(--act-h)}}
+@media (max-width:720px){body.is-pd .nav .pback{width:auto;height:52px;margin:0;padding:14px 20px 13px;border-bottom:1px solid var(--line)}#pdet{margin-top:28px}.pdh{gap:14px}.pdh h1{font-size:20px;line-height:28px}.pdh p{font-size:14px;line-height:22px}.pds{margin-top:40px}.pdf{grid-template-columns:1fr}.pdf input{font-size:16px}.pdx pre{padding:64px 20px 24px}.pdb{top:16px;right:16px}}
 /* ===== 콘텐츠 목록 (234:7302 / 225:2809) ===== */
 #cmain,#art{display:none}
 body.is-cnt #imain,body.is-art #imain{display:none}
