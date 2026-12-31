@@ -147,11 +147,13 @@ a.m{color:inherit}.foot a.m{color:var(--fm);text-decoration-color:transparent}
 html:not(.ios) :is(#ashr,#ashr2) .s-i{display:none}html:not(.ios) :is(#ashr,#ashr2) .s-a{display:inline}
 .snack{position:fixed;left:50%;top:140px;z-index:50;display:flex;align-items:center;gap:10px;padding:12px 16px 12px 14px;border-radius:32px;background:var(--snack);color:#fff;font-size:15px;line-height:22px;font-weight:calc(500 + var(--fw));box-shadow:0 4px 12.5px rgba(0,0,0,.25);transform:translate(-50%,-8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .snack.on{opacity:1;transform:translate(-50%,0)}
+/* 에러(피그마 480:11498): 스낵바와 반대로 화면 아래에서 위로 올라옴(은지 2026-12-31) */
+.snack.err{top:auto;bottom:60px;width:max-content;max-width:calc(100% - 40px);transform:translate(-50%,8px)}.snack.err.on{transform:translate(-50%,0)}.snack.err svg{flex:none}
 .snack svg{width:24px;height:24px;display:block}
 
 /* ===== responsive (대략) ===== */
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.foot{margin-top:72px;margin-bottom:48px}.snack{top:88px}}
+@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.foot{margin-top:72px;margin-bottom:48px}.snack{top:88px}.snack.err{bottom:calc(32px + env(safe-area-inset-bottom))}}
 
 /* ===== demos (카드 안 인터랙션) ===== */
 .btn{border:0;border-radius:14px;padding:13px 24px;font-weight:calc(600 + var(--fw));font-size:15px;background:var(--blue);color:#fff;position:relative;overflow:hidden}
@@ -960,11 +962,11 @@ body.is-solo .card.on .pop{left:98px;right:32px;top:52px;width:auto}
 .solo .sed{position:relative}
 .solo .sed textarea{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;border:0;border-radius:0;outline:0;resize:none;overflow:hidden;background:none;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--blue);cursor:text;-webkit-appearance:none;appearance:none}
 /* 마우스 기기: 얇은 기본 커서 대신 다른 입력칸처럼 2px 깜빡이는 커서(은지 2026-12-31 "커서가 안보여서 수정 불가능해보여") */
-.solo .cdc{position:absolute;z-index:2;width:2px;height:17px;margin-left:-1px;border-radius:1px;background:var(--blue);pointer-events:none;animation:cblink 1.06s steps(1) infinite}.solo .cdc[hidden],.solo .cdh[hidden]{display:none}
+.solo .cdc{position:absolute;z-index:2;width:2px;height:17px;margin-left:-1px;border-radius:1px;background:var(--blue);pointer-events:none;animation:cblink 1.06s steps(1) infinite}.solo .cdc[hidden],.cdh[hidden]{display:none}
 /* 아이폰처럼 선택한 곳의 처음(원이 위)과 끝(원이 아래)에 핸들. 끌면 범위가 바뀜(은지 2026-12-31) */
-.solo .cdh{position:absolute;z-index:2;width:1px;background:var(--blue);cursor:text;touch-action:none}.solo .cdh.a{margin-left:-1px}
-.solo .cdh::before{content:"";position:absolute;left:-3px;width:7px;height:7px;border-radius:50%;background:inherit}.solo .cdh.a::before{bottom:100%;margin-bottom:-1px}.solo .cdh.b::before{top:100%;margin-top:-1px}
-.solo .cdh::after{content:"";position:absolute;inset:-12px -8px;cursor:text}.solo .sed.dg .cdh{pointer-events:none}
+.cdh{position:absolute;z-index:2;width:1px;background:var(--blue);cursor:text;touch-action:none}.cdh.a{margin-left:-1px}
+.cdh::before{content:"";position:absolute;left:-3px;width:7px;height:7px;border-radius:50%;background:inherit}.cdh.a::before{bottom:100%;margin-bottom:-1px}.cdh.b::before{top:100%;margin-top:-1px}
+.cdh::after{content:"";position:absolute;inset:-12px -8px;cursor:text}.dg .cdh{pointer-events:none}.sels{position:absolute;left:0;top:0;width:0;height:0}
 .solo .sed textarea::selection{background:rgba(0,132,255,.22);color:transparent}
 .solo pre .ln:empty::before{content:"\200b"}
 .solo pre .ln{display:block;margin:0 -32px;padding:0 32px}
@@ -972,7 +974,9 @@ body.is-solo .card.on .pop{left:98px;right:32px;top:52px;width:auto}
 :root[data-mode=dark] .solo pre .ln.hl{background:rgba(86,173,255,.1);box-shadow:inset 2px 0 0 #56ADFF}
 .solo pre .k{color:#3B4453;font-weight:calc(500 + var(--fw))}.solo pre .s{color:#00875A}.solo pre .n{color:#D9480F}.solo pre .p{color:#7048E8}.solo pre .c{color:#949EAD;font-style:italic}.solo pre .sel{color:#0072DB}.solo pre .at{color:#C2255C}
 :root[data-mode=dark] .solo pre .k{color:#F1F3F7}:root[data-mode=dark] .solo pre .s{color:#63E6BE}:root[data-mode=dark] .solo pre .n{color:#FFA94D}:root[data-mode=dark] .solo pre .p{color:#B197FC}:root[data-mode=dark] .solo pre .c{color:#697383}:root[data-mode=dark] .solo pre .sel{color:#74C0FC}:root[data-mode=dark] .solo pre .at{color:#F783AC}
-.solo :is(pre,.sed textarea){box-sizing:border-box;margin:0;padding:32px;font:300 12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:calc(300 + var(--fw));letter-spacing:0;tab-size:2;white-space:pre-wrap;word-break:break-all}.solo pre{color:var(--tx1)}
+/* 코드 글꼴에는 한글이 없음 → 한글은 Pretendard, 굵기는 영문(Menlo 는 400 한 가지)과 같은 400(은지 2026-12-31 "한글만 폰트 굵기가 달라"). 안드로이드는 이름으로 부를 고정폭 글꼴이 없어 monospace 를 앞에 둠 */
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,Pretendard,"Apple SD Gothic Neo",monospace}:root.lnx{--mono:monospace,Pretendard}
+.solo :is(pre,.sed textarea){box-sizing:border-box;margin:0;padding:32px;font:400 12px/1.6 var(--mono);letter-spacing:0;tab-size:2;white-space:pre-wrap;word-break:break-all}.solo pre{color:var(--tx1)}
 .ctl{position:absolute;left:15px;right:15px;bottom:15px;z-index:3;display:flex;align-items:center;gap:6px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;--cb:#fff}
 :root[data-mode=dark] .ctl,:root[data-mode=dark] .inf{--cb:#2f3742}
 @media (hover:hover) and (pointer:fine){.card:hover .ctl,.card:focus-within .ctl{opacity:1;visibility:visible}}

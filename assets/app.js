@@ -436,8 +436,9 @@ grid.querySelectorAll('.card').forEach(c=>c.addEventListener('mouseenter',()=>{c
 
 /* JSON 복사 + TopSnackbar */
 const snack=$('snack');let st;
-const snackTx=snack.lastElementChild;const toast=(t)=>{snackTx.textContent=t||LG('복사 완료','Copied');snack.classList.add('on');clearTimeout(st);st=setTimeout(()=>snack.classList.remove('on'),1800)};
-const copyText=(t,msg)=>{const done=()=>toast(msg);
+const snackTx=snack.lastElementChild;const toast=(t)=>{$('snackE').classList.remove('on');snackTx.textContent=t||LG('복사 완료','Copied');snack.classList.add('on');clearTimeout(st);st=setTimeout(()=>snack.classList.remove('on'),1800)};
+const errToast=t=>{const e=$('snackE');snack.classList.remove('on');e.lastElementChild.textContent=t;e.classList.add('on');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('on'),2400)};
+const copyText=(t,msg,er)=>{const done=()=>er?errToast(msg):toast(msg);
  const fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()};
  try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}};
 $('mail').addEventListener('click',()=>{copyText('keg775design@gmail.com');morph()});
@@ -1018,7 +1019,7 @@ const CD=[['J',jsonOf,hlJson],['C',cssOf,hlCss]].map(([k,of,hl])=>{const pre=$('
   load=()=>{const n=of(I),o=base[I];if(mine[I]!=null&&o!=null&&o!=n)mine[I]=follow(o,n,mine[I]);base[I]=n;if(mine[I]==n)delete mine[I];const v=mine[I]??n;if(ta.value!=v)ta.value=v;draw()},
   /* 범위를 벗어난 크기: 데모는 가장 가까운 크기(12 또는 최대)로 보이고, 입력을 멈추면 알림. 코드에 쓴 숫자는 그대로 둠(은지 2026-12-31). 작은 숫자는 40 을 치는 중의 4 일 수 있어 잠깐 기다림 */
   far=n=>{clearTimeout(tm);const c=CFG[I],i=I,M=SZM(c);if(typeof n!='number'||n>=12&&n<=M){told=null;return}
-   if(n!==told)tm=setTimeout(()=>{if(i!=I)return;told=n;if(n<12){c.size=12;applyCfg(i);base[i]=of(i)}toast(LG('크기는 12부터 '+M+'까지 적용돼요','Size works from 12 to '+M))},700)},
+   if(n!==told)tm=setTimeout(()=>{if(i!=I)return;told=n;if(n<12){c.size=12;applyCfg(i);base[i]=of(i)}errToast(LG('크기는 12부터 '+M+'까지 적용돼요','Size works from 12 to '+M))},700)},
   live=()=>{clearTimeout(tm);const c=CFG[I];if(!js||!c)return;let P,Q;try{P=JSON.parse(ta.value).props;Q=JSON.parse(base[I]).props}catch(e){return}if(!isO(P))return;far(P.size);
    let ch=false;if(P.size!==Q.size&&P.size>=12){c.size=Math.min(SZM(c),Math.round(P.size));ch=true}
    const q=P.color;if(isO(q)&&JSON.stringify(q)!=JSON.stringify(Q.color)){const n={},put=(k,v,o)=>{const h=typeof v=='string'&&okHex(v);if(h){n[k]=h.h;n[k+'o']=o>=0&&o<1?Math.round(o*100):h.o}return h};
@@ -1058,7 +1059,7 @@ const CD=[['J',jsonOf,hlJson],['C',cssOf,hlCss]].map(([k,of,hl])=>{const pre=$('
   let q=0;ct=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(put)};
   for(const v of['focus','blur','input','keydown','keyup','pointerup','select'])ta.addEventListener(v,ct);document.addEventListener('selectionchange',ct);addEventListener('resize',ct)}
  rs.addEventListener('click',()=>{clearTimeout(tm);told=null;delete mine[I];if(js&&CFG[I]){CFG[I]=def(D[I]);applyCfg(I)}load();toast(LG('초기화 완료','Reset'))});
- return{open:i=>{clearTimeout(tm);told=null;I=i;load();ct()},sync:i=>{if(i==I){load();ct()}},copy:()=>{let m;if(js&&mine[I]!=null)try{JSON.parse(ta.value)}catch(e){m=LG('복사 완료, JSON 형식 확인 필요','Copied. Check the JSON syntax')}copyText(ta.value,m)}}});
+ return{open:i=>{clearTimeout(tm);told=null;I=i;load();ct()},sync:i=>{if(i==I){load();ct()}},copy:()=>{let m;if(js&&mine[I]!=null)try{JSON.parse(ta.value)}catch(e){m=LG('복사 완료, JSON 형식 확인 필요','Copied. Check the JSON syntax')}copyText(ta.value,m,m)}}});
 {let t;cdSync=i=>{if(!document.body.classList.contains('is-solo'))return;clearTimeout(t);t=setTimeout(()=>CD.forEach(k=>k.sync(i)),80)}}
 const route0=()=>{if(CNT.route()){lang(-1);return}const i=midx();lang(i);
  /* 예전 #/이름 주소는 새 주소로 */
@@ -1597,7 +1598,7 @@ document.querySelectorAll('svg:not([role])').forEach(v=>{v.setAttribute('aria-hi
 
 /* custom 2px caret for text inputs. 마우스를 쓰는 기기에서만: 휴대폰은 키보드가 열린 채 스크롤하면 화면에 고정된 이 커서가 입력칸을 벗어나 위로 올라감(은지 2026-12-25) → 기본 커서 사용 */
 (()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const C=document.createElement('i');C.id='caret';C.setAttribute('aria-hidden','true');document.body.appendChild(C);
-const cv=document.createElement('canvas').getContext('2d');const sel='#sq,#cbv,.ctl input[type=text],.tfx input';
+const cv=document.createElement('canvas').getContext('2d');const sel='#sq,#cbv,.ctl input[type=text],.tfx input,.pdf input,.cbo input:not([type=email])';
 const mark=()=>document.querySelectorAll(sel).forEach(x=>x.classList.add('fc'));mark();
 let cur=null;
 function draw(){const t=cur;if(!t||document.activeElement!==t){C.style.display='none';return}
@@ -1618,4 +1619,44 @@ document.addEventListener('focusout',()=>{cur=null;setTimeout(upd)});
 ['input','keydown','keyup','pointerup','select','selectionchange'].forEach(ev=>document.addEventListener(ev,()=>{if(cur)upd()}));
 window.addEventListener('scroll',()=>{if(cur)upd()},{passive:true});window.addEventListener('resize',()=>{if(cur)upd()});
 document.addEventListener('transitionend',()=>{if(cur)upd()});
+})();
+
+/* 아이폰식 선택 핸들을 사이트 전체에(은지 2026-12-31 23:35 "웹 서비스 전체에 일괄 적용"): 본문·제목 같은 글자와 입력칸. 마우스 기기에서만(휴대폰은 기기 핸들 사용).
+   JSON·CSS 코드 상자는 CD 안의 핸들을 씀 */
+(()=>{const D=document;if(!matchMedia('(hover:hover) and (pointer:fine)').matches||!D.caretPositionFromPoint&&!D.caretRangeFromPoint)return;
+ const W=D.createElement('div'),mk=k=>{const h=D.createElement('i');h.className='cdh '+k;h.hidden=true;W.append(h);return h},A=mk('a'),B=mk('b'),q=D.createRange();W.className='sels';W.setAttribute('aria-hidden','true');D.body.append(W);
+ const FLD='textarea,input[type=text],input[type=search],input:not([type])';
+ const field=()=>{const t=D.activeElement;return t&&t.matches&&t.matches(FLD)&&!t.closest('.sed')&&t.selectionStart!=null&&t.selectionStart!=t.selectionEnd?t:null};
+ /* 입력칸 안의 글자 자리는 같은 글꼴의 안 보이는 복사본에서 잼 */
+ const mir=(t,f)=>{const c=getComputedStyle(t),r=t.getBoundingClientRect(),d=D.createElement('div'),x=D.createTextNode(t.value+'\u200b'),ml=t.tagName=='TEXTAREA';
+  for(const k of['boxSizing','paddingTop','paddingLeft','paddingRight','paddingBottom','borderLeftWidth','borderTopWidth','borderRightWidth','fontFamily','fontSize','fontWeight','fontStyle','lineHeight','letterSpacing','textTransform','tabSize'])d.style[k]=c[k];
+  d.style.cssText+=';position:fixed;visibility:hidden;pointer-events:none;border-style:solid;overflow-wrap:break-word;margin:0;left:'+(r.left-t.scrollLeft)+'px;top:'+(r.top-t.scrollTop)+'px;'+(ml?'white-space:pre-wrap;width:'+(r.width-(t.offsetWidth-t.clientWidth-parseFloat(c.borderLeftWidth)-parseFloat(c.borderRightWidth)))+'px':'white-space:pre;width:max-content');
+  d.append(x);D.body.append(d);const at=i=>{q.setStart(x,i);q.setEnd(x,i+1);const z=q.getClientRects();return z[z.length-1]||d.getBoundingClientRect()};
+  try{return f({at,ml,r,n:t.value.length,L:Math.max(parseFloat(c.lineHeight)||0,parseFloat(c.fontSize)*1.3)})}finally{d.remove()}};
+ const box=(m,z)=>{const c=m.ml?z.top+z.height/2:m.r.top+m.r.height/2;return[c-m.L/2,c+m.L/2]};
+ /* 글 선택의 처음과 끝 글자 */
+ const edges=r=>{const o=r.commonAncestorContainer,w=D.createTreeWalker(o.nodeType==3?o.parentNode:o,4);
+  const find=(t,back)=>{if(!r.intersectsNode(t))return null;const e=t.parentElement;if(!e||e.closest('.sr'))return null;const a=t==r.startContainer?r.startOffset:0,b=t==r.endContainer?r.endOffset:t.length;if(a>=b||getComputedStyle(e).userSelect=='none')return null;
+   for(let k=0;k<b-a;k++){const i=back?b-1-k:a+k;q.setStart(t,i);q.setEnd(t,i+1);const z=[...q.getClientRects()].filter(v=>v.width);if(z.length)return[z[back?z.length-1:0],e]}return null};
+  let s,e,t;while(!s&&(t=w.nextNode()))s=find(t);w.currentNode=w.root;t=w.lastChild();while(t&&!(e=find(t,1)))t=w.previousNode();return s&&e?[s,e]:null};
+ const line=([z,e])=>{while(e.parentElement&&getComputedStyle(e).display=='inline')e=e.parentElement;const L=Math.max(parseFloat(getComputedStyle(e).lineHeight)||0,z.height),c=z.top+z.height/2;return[c-L/2,c+L/2]};
+ /* 스크롤 영역 밖으로 나간 자리는 숨김 */
+ const seen=(e,x,y)=>{for(;e&&e!=D.body&&e!=D.documentElement;e=e.parentElement){const c=getComputedStyle(e);if(c.overflowX!='visible'||c.overflowY!='visible'){const r=e.getBoundingClientRect();if(x<r.left-2||x>r.right+2||y<r.top||y>r.bottom)return false}}return true};
+ const put=(h,x,[t,b],e)=>{if(!seen(e,x,(t+b)/2)){h.hidden=true;return}const o=W.getBoundingClientRect();t=Math.round(t+scrollY)-scrollY;b=Math.round(b+scrollY)-scrollY;h.style.left=Math.round(x)-o.left+'px';h.style.top=t-o.top+'px';h.style.height=b-t+'px';h.hidden=false};
+ const lay=e=>W.style.zIndex=e.closest('.cbp')?41:e.closest('.nav,#smain .sf')?24:19;
+ let on=false;const draw=()=>{const t=field();on=false;if(t){lay(t);mir(t,m=>{const a=m.at(t.selectionStart),b=m.at(t.selectionEnd-1);put(A,a.left,box(m,a),t);put(B,b.right,box(m,b),t)});on=true;return}
+  const s=getSelection();if(s.rangeCount&&!s.isCollapsed){const r=s.getRangeAt(0),z=edges(r);if(z){lay(z[0][1]);put(A,z[0][0].left,line(z[0]),z[0][1]);put(B,z[1][0].right,line(z[1]),z[1][1]);on=true;return}}A.hidden=B.hidden=true};
+ let f=0;const upd=()=>{cancelAnimationFrame(f);f=requestAnimationFrame(draw)};
+ /* 화면의 점 → 글자 */
+ const hitF=(t,x,y)=>mir(t,m=>{let g=0,G=1e9;for(let i=0;i<=m.n;i++){const z=m.at(i),v=Math.abs(z.left-x)+(m.ml?Math.max(0,Math.abs(z.top+z.height/2-y)-m.L/2)*1e3:0);if(v<G){G=v;g=i}}return g});
+ const hitD=(x,y)=>{let n,o;if(D.caretPositionFromPoint){const c=D.caretPositionFromPoint(x,y);if(c){n=c.offsetNode;o=c.offset}}else{const c=D.caretRangeFromPoint(x,y);if(c){n=c.startContainer;o=c.startOffset}}return n&&n.nodeType==3&&getComputedStyle(n.parentElement).userSelect!='none'?[n,o]:null};
+ for(const h of[A,B]){for(const v of['mousedown','click'])h.addEventListener(v,e=>{e.preventDefault();e.stopPropagation()});
+  h.addEventListener('pointerdown',ev=>{if(ev.button)return;ev.preventDefault();ev.stopPropagation();const t=field(),s=getSelection(),r=!t&&s.rangeCount?s.getRangeAt(0):null;if(!t&&!r)return;
+   const b=h.getBoundingClientRect(),dx=(h==A?b.right:b.left)-ev.clientX,dy=b.top+b.height/2-ev.clientY,fix=t?(h==A?t.selectionEnd:t.selectionStart):h==A?[r.endContainer,r.endOffset]:[r.startContainer,r.startOffset];h.setPointerCapture(ev.pointerId);W.classList.add('dg');
+   const mv=e=>{const x=e.clientX+dx,y=e.clientY+dy;if(t){const n=hitF(t,x,y);if(n!=fix){t.setSelectionRange(Math.min(n,fix),Math.max(n,fix),n<fix?'backward':'forward');upd()}}else{const n=hitD(x,y);if(n&&!(n[0]==fix[0]&&n[1]==fix[1]))s.setBaseAndExtent(fix[0],fix[1],n[0],n[1])}};
+   h.addEventListener('pointermove',mv);h.addEventListener('lostpointercapture',()=>{h.removeEventListener('pointermove',mv);W.classList.remove('dg')},{once:true})})}
+ /* 새로 끄는 동안에는 핸들이 마우스를 가로막지 않게 */
+ addEventListener('pointerdown',e=>{if(!e.target.closest||!e.target.closest('.cdh'))W.classList.add('dg')},true);for(const v of['pointerup','pointercancel','dragend'])addEventListener(v,()=>W.classList.remove('dg'),true);
+ for(const v of['selectionchange','select','input','focusin','focusout'])D.addEventListener(v,upd);
+ addEventListener('scroll',()=>{if(on)upd()},{passive:true,capture:true});addEventListener('resize',()=>{if(on)upd()});D.addEventListener('transitionend',()=>{if(on)upd()});
 })();
