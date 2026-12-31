@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
 if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)){document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';document.documentElement.classList.add('ios')}
+if(/Android|Linux|CrOS/.test(navigator.userAgent))document.documentElement.classList.add('lnx');
 if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('aos')</script>
 <title>디자이너가 바이브코딩을 하면 어떨까? - 바이브코딩 후기 · zizi Design Lab</title>
 <meta name="description" content="행운 카드 뽑기 서비스를 바이브코딩으로 처음부터 끝까지 혼자 만들어 본 기록이에요. 만드는 데는 하루가 걸렸지만 다듬고 확인하는 데 반나절이 더 들었고, 그 시간이 완성도의 차이를 만들었어요.">
@@ -43,7 +44,7 @@ if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('a
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"디자이너가 바이브코딩을 하면 어떨까?","description":"행운 카드 뽑기 서비스를 바이브코딩으로 처음부터 끝까지 혼자 만들어 본 기록이에요. 만드는 데는 하루가 걸렸지만 다듬고 확인하는 데 반나절이 더 들었고, 그 시간이 완성도의 차이를 만들었어요.","url":"https://eunji-design.github.io/zizi-designlab/content/designer-tries-vibe-coding/","mainEntityOfPage":"https://eunji-design.github.io/zizi-designlab/content/designer-tries-vibe-coding/","inLanguage":"ko-KR","datePublished":"2026-12-14","keywords":["회고","바이브코딩","바이브코딩 후기","디자이너 코딩","미드저니","앰플리튜드","사이드 프로젝트"],"articleSection":"회고","author":{"@type":"Person","name":"믕디","url":"https://brunch.co.kr/@keg775"},"publisher":{"@type":"Organization","name":"zizi Design Lab","url":"https://eunji-design.github.io/zizi-designlab/","logo":{"@type":"ImageObject","url":"https://eunji-design.github.io/zizi-designlab/og-image.png"}},"image":{"@type":"ImageObject","url":"https://eunji-design.github.io/zizi-designlab/img/b13.jpg","width":1280,"height":1280,"caption":"바다 풍경을 캔버스에 붓으로 그리는 손"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"zizi Design Lab","item":"https://eunji-design.github.io/zizi-designlab/"},{"@type":"ListItem","position":2,"name":"콘텐츠","item":"https://eunji-design.github.io/zizi-designlab/content/"},{"@type":"ListItem","position":3,"name":"디자이너가 바이브코딩을 하면 어떨까?","item":"https://eunji-design.github.io/zizi-designlab/content/designer-tries-vibe-coding/"}]}]}</script>
 <meta name="claude:search" content="디자인 애니메이션과 인터랙션 데모를 카드 갤러리로 모아 둔 웹사이트입니다. 종류별 칩 필터와 자동완성 검색으로 찾고, 카드 안의 데모를 직접 만져보며, 호버하면 나오는 JSON 버튼으로 애니메이션 값을 복사합니다. 시스템 설정에 따라 라이트와 다크 모드가 바뀌고 전용 마우스 커서를 씁니다. 인터랙션 레퍼런스, 모션 라이브러리, UI 마이크로 인터랙션 모음.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="/zizi-designlab/assets/app.css?v=e99aee5f">
+<link rel="stylesheet" href="/zizi-designlab/assets/app.css?v=fcb0f492">
 </head>
 <body class="is-art">
 <header class="nav" id="nav">
@@ -64,7 +65,7 @@ if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('a
   </div>
   <h2 class="solo-t" id="soloT"></h2><p class="solo-c" id="soloI" hidden></p>
   <div class="grid" id="grid"></div>
-  <section class="solo" id="solo" hidden aria-label="JSON 스펙"><h2>JSON</h2><p class="sg">파란 배경의 motion 값만 구현에 쓰고, 나머지는 참고용이에요. <br class="mbr">코드를 누르면 바로 고칠 수 있고, 고친 그대로 복사돼요.</p><div class="sj"><div class="sbt"><button class="scp" id="soloCopy"></button><button class="scp" id="soloJR"></button></div><div class="sed"><pre id="soloJ"></pre><textarea id="soloJE" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div></div><h2 class="sh2">CSS</h2><p class="sg">움직임만 담긴 코드예요. <br class="mbr">클래스 이름을 원하는 요소에 붙여서 쓰세요.</p><div class="sj"><div class="sbt"><button class="scp" id="soloCssCopy"></button><button class="scp" id="soloCR"></button></div><div class="sed"><pre id="soloC"></pre><textarea id="soloCE" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div></div></section>
+  <section class="solo" id="solo" hidden aria-label="JSON 스펙"><h2>JSON</h2><p class="sg">파란 배경의 motion 값만 구현에 쓰고, 나머지는 참고용이에요.</p><div class="sj"><div class="sbt"><button class="scp" id="soloCopy"></button><button class="scp" id="soloJR"></button></div><div class="sed"><pre id="soloJ"></pre><textarea id="soloJE" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div></div><h2 class="sh2">CSS</h2><p class="sg">움직임만 담긴 코드예요. <br class="mbr">클래스 이름을 원하는 요소에 붙여서 쓰세요.</p><div class="sj"><div class="sbt"><button class="scp" id="soloCssCopy"></button><button class="scp" id="soloCR"></button></div><div class="sed"><pre id="soloC"></pre><textarea id="soloCE" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div></div></section>
 </main>
 
 <main class="wrap" id="cmain" aria-label="콘텐츠">
@@ -101,7 +102,8 @@ if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('a
 </footer>
 
 <div class="snack" id="snack" role="status" aria-live="polite"><span id="snackIco"></span><span>복사 완료</span></div>
+<div class="snack err" id="snackE" role="alert"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="erg" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#F32C2C"/><stop offset="1" stop-color="#FF8D8D"/></linearGradient></defs><circle cx="12" cy="12" r="10" fill="url(#erg)"/><path transform="translate(10.75 6.5)" d="M1.25 8.5a1.25 1.25 0 1 1 0 2.5a1.25 1.25 0 1 1 0-2.5ZM1.25 0c.552 0 1 .502 1 1.12v4.76C2.25 6.498 1.802 7 1.25 7s-1-.502-1-1.12V1.12C.25.502.698 0 1.25 0Z" fill="#FBFCFD"/></svg></span><span></span></div>
 
-<script src="/zizi-designlab/assets/app.js?v=0692def7"></script>
+<script src="/zizi-designlab/assets/app.js?v=cd2bca62"></script>
 </body>
 </html>

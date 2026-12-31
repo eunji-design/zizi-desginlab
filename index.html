@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
 if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)){document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';document.documentElement.classList.add('ios')}
+if(/Android|Linux|CrOS/.test(navigator.userAgent))document.documentElement.classList.add('lnx');
 if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('aos')</script>
 <title>마이크로 인터랙션·UI 애니메이션 예제 모음 · zizi Design Lab</title>
 <meta name="description" content="버튼, 로딩, 카드, 텍스트까지 UI 애니메이션과 마이크로 인터랙션 예제를 직접 만져 보고 CSS와 JSON으로 복사하세요. Free UI animation &amp; micro-interaction examples with copy-paste CSS.">
@@ -185,11 +186,13 @@ a.m{color:inherit}.foot a.m{color:var(--fm);text-decoration-color:transparent}
 html:not(.ios) :is(#ashr,#ashr2) .s-i{display:none}html:not(.ios) :is(#ashr,#ashr2) .s-a{display:inline}
 .snack{position:fixed;left:50%;top:140px;z-index:50;display:flex;align-items:center;gap:10px;padding:12px 16px 12px 14px;border-radius:32px;background:var(--snack);color:#fff;font-size:15px;line-height:22px;font-weight:calc(500 + var(--fw));box-shadow:0 4px 12.5px rgba(0,0,0,.25);transform:translate(-50%,-8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .snack.on{opacity:1;transform:translate(-50%,0)}
+/* 에러(피그마 480:11498): 스낵바와 반대로 화면 아래에서 위로 올라옴(은지 2026-12-31) */
+.snack.err{top:auto;bottom:60px;width:max-content;max-width:calc(100% - 40px);transform:translate(-50%,8px)}.snack.err.on{transform:translate(-50%,0)}.snack.err svg{flex:none}
 .snack svg{width:24px;height:24px;display:block}
 
 /* ===== responsive (대략) ===== */
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.foot{margin-top:72px;margin-bottom:48px}.snack{top:88px}}
+@media (max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}.foot{margin-top:72px;margin-bottom:48px}.snack{top:88px}.snack.err{bottom:calc(32px + env(safe-area-inset-bottom))}}
 
 /* ===== demos (카드 안 인터랙션) ===== */
 .btn{border:0;border-radius:14px;padding:13px 24px;font-weight:calc(600 + var(--fw));font-size:15px;background:var(--blue);color:#fff;position:relative;overflow:hidden}
@@ -997,11 +1000,11 @@ body.is-solo .card.on .pop{left:98px;right:32px;top:52px;width:auto}
 .solo .sed{position:relative}
 .solo .sed textarea{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;border:0;border-radius:0;outline:0;resize:none;overflow:hidden;background:none;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--blue);cursor:text;-webkit-appearance:none;appearance:none}
 /* 마우스 기기: 얇은 기본 커서 대신 다른 입력칸처럼 2px 깜빡이는 커서(은지 2026-12-31 "커서가 안보여서 수정 불가능해보여") */
-.solo .cdc{position:absolute;z-index:2;width:2px;height:17px;margin-left:-1px;border-radius:1px;background:var(--blue);pointer-events:none;animation:cblink 1.06s steps(1) infinite}.solo .cdc[hidden],.solo .cdh[hidden]{display:none}
+.solo .cdc{position:absolute;z-index:2;width:2px;height:17px;margin-left:-1px;border-radius:1px;background:var(--blue);pointer-events:none;animation:cblink 1.06s steps(1) infinite}.solo .cdc[hidden],.cdh[hidden]{display:none}
 /* 아이폰처럼 선택한 곳의 처음(원이 위)과 끝(원이 아래)에 핸들. 끌면 범위가 바뀜(은지 2026-12-31) */
-.solo .cdh{position:absolute;z-index:2;width:1px;background:var(--blue);cursor:text;touch-action:none}.solo .cdh.a{margin-left:-1px}
-.solo .cdh::before{content:"";position:absolute;left:-3px;width:7px;height:7px;border-radius:50%;background:inherit}.solo .cdh.a::before{bottom:100%;margin-bottom:-1px}.solo .cdh.b::before{top:100%;margin-top:-1px}
-.solo .cdh::after{content:"";position:absolute;inset:-12px -8px;cursor:text}.solo .sed.dg .cdh{pointer-events:none}
+.cdh{position:absolute;z-index:2;width:1px;background:var(--blue);cursor:text;touch-action:none}.cdh.a{margin-left:-1px}
+.cdh::before{content:"";position:absolute;left:-3px;width:7px;height:7px;border-radius:50%;background:inherit}.cdh.a::before{bottom:100%;margin-bottom:-1px}.cdh.b::before{top:100%;margin-top:-1px}
+.cdh::after{content:"";position:absolute;inset:-12px -8px;cursor:text}.dg .cdh{pointer-events:none}.sels{position:absolute;left:0;top:0;width:0;height:0}
 .solo .sed textarea::selection{background:rgba(0,132,255,.22);color:transparent}
 .solo pre .ln:empty::before{content:"\200b"}
 .solo pre .ln{display:block;margin:0 -32px;padding:0 32px}
@@ -1009,7 +1012,9 @@ body.is-solo .card.on .pop{left:98px;right:32px;top:52px;width:auto}
 :root[data-mode=dark] .solo pre .ln.hl{background:rgba(86,173,255,.1);box-shadow:inset 2px 0 0 #56ADFF}
 .solo pre .k{color:#3B4453;font-weight:calc(500 + var(--fw))}.solo pre .s{color:#00875A}.solo pre .n{color:#D9480F}.solo pre .p{color:#7048E8}.solo pre .c{color:#949EAD;font-style:italic}.solo pre .sel{color:#0072DB}.solo pre .at{color:#C2255C}
 :root[data-mode=dark] .solo pre .k{color:#F1F3F7}:root[data-mode=dark] .solo pre .s{color:#63E6BE}:root[data-mode=dark] .solo pre .n{color:#FFA94D}:root[data-mode=dark] .solo pre .p{color:#B197FC}:root[data-mode=dark] .solo pre .c{color:#697383}:root[data-mode=dark] .solo pre .sel{color:#74C0FC}:root[data-mode=dark] .solo pre .at{color:#F783AC}
-.solo :is(pre,.sed textarea){box-sizing:border-box;margin:0;padding:32px;font:300 12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:calc(300 + var(--fw));letter-spacing:0;tab-size:2;white-space:pre-wrap;word-break:break-all}.solo pre{color:var(--tx1)}
+/* 코드 글꼴에는 한글이 없음 → 한글은 Pretendard, 굵기는 영문(Menlo 는 400 한 가지)과 같은 400(은지 2026-12-31 "한글만 폰트 굵기가 달라"). 안드로이드는 이름으로 부를 고정폭 글꼴이 없어 monospace 를 앞에 둠 */
+:root{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,Pretendard,"Apple SD Gothic Neo",monospace}:root.lnx{--mono:monospace,Pretendard}
+.solo :is(pre,.sed textarea){box-sizing:border-box;margin:0;padding:32px;font:400 12px/1.6 var(--mono);letter-spacing:0;tab-size:2;white-space:pre-wrap;word-break:break-all}.solo pre{color:var(--tx1)}
 .ctl{position:absolute;left:15px;right:15px;bottom:15px;z-index:3;display:flex;align-items:center;gap:6px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;--cb:#fff}
 :root[data-mode=dark] .ctl,:root[data-mode=dark] .inf{--cb:#2f3742}
 @media (hover:hover) and (pointer:fine){.card:hover .ctl,.card:focus-within .ctl{opacity:1;visibility:visible}}
@@ -1608,7 +1613,7 @@ body:not(.cb-on) .cbp{transform:translateY(40px)}
   </div>
   <h2 class="solo-t" id="soloT"></h2><p class="solo-c" id="soloI" hidden></p>
   <div class="grid" id="grid"></div>
-  <section class="solo" id="solo" hidden aria-label="JSON 스펙"><h2>JSON</h2><p class="sg">파란 배경의 motion 값만 구현에 쓰고, 나머지는 참고용이에요. <br class="mbr">코드를 누르면 바로 고칠 수 있고, 고친 그대로 복사돼요.</p><div class="sj"><div class="sbt"><button class="scp" id="soloCopy"></button><button class="scp" id="soloJR"></button></div><div class="sed"><pre id="soloJ"></pre><textarea id="soloJE" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div></div><h2 class="sh2">CSS</h2><p class="sg">움직임만 담긴 코드예요. <br class="mbr">클래스 이름을 원하는 요소에 붙여서 쓰세요.</p><div class="sj"><div class="sbt"><button class="scp" id="soloCssCopy"></button><button class="scp" id="soloCR"></button></div><div class="sed"><pre id="soloC"></pre><textarea id="soloCE" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div></div></section>
+  <section class="solo" id="solo" hidden aria-label="JSON 스펙"><h2>JSON</h2><p class="sg">파란 배경의 motion 값만 구현에 쓰고, 나머지는 참고용이에요.</p><div class="sj"><div class="sbt"><button class="scp" id="soloCopy"></button><button class="scp" id="soloJR"></button></div><div class="sed"><pre id="soloJ"></pre><textarea id="soloJE" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div></div><h2 class="sh2">CSS</h2><p class="sg">움직임만 담긴 코드예요. <br class="mbr">클래스 이름을 원하는 요소에 붙여서 쓰세요.</p><div class="sj"><div class="sbt"><button class="scp" id="soloCssCopy"></button><button class="scp" id="soloCR"></button></div><div class="sed"><pre id="soloC"></pre><textarea id="soloCE" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div></div></section>
 </main>
 
 <main class="wrap" id="cmain" aria-label="콘텐츠">
@@ -1645,6 +1650,7 @@ body:not(.cb-on) .cbp{transform:translateY(40px)}
 </footer>
 
 <div class="snack" id="snack" role="status" aria-live="polite"><span id="snackIco"></span><span>복사 완료</span></div>
+<div class="snack err" id="snackE" role="alert"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="erg" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#F32C2C"/><stop offset="1" stop-color="#FF8D8D"/></linearGradient></defs><circle cx="12" cy="12" r="10" fill="url(#erg)"/><path transform="translate(10.75 6.5)" d="M1.25 8.5a1.25 1.25 0 1 1 0 2.5a1.25 1.25 0 1 1 0-2.5ZM1.25 0c.552 0 1 .502 1 1.12v4.76C2.25 6.498 1.802 7 1.25 7s-1-.502-1-1.12V1.12C.25.502.698 0 1.25 0Z" fill="#FBFCFD"/></svg></span><span></span></div>
 
 <script>
 {
@@ -2085,8 +2091,9 @@ grid.querySelectorAll('.card').forEach(c=>c.addEventListener('mouseenter',()=>{c
 
 /* JSON 복사 + TopSnackbar */
 const snack=$('snack');let st;
-const snackTx=snack.lastElementChild;const toast=(t)=>{snackTx.textContent=t||LG('복사 완료','Copied');snack.classList.add('on');clearTimeout(st);st=setTimeout(()=>snack.classList.remove('on'),1800)};
-const copyText=(t,msg)=>{const done=()=>toast(msg);
+const snackTx=snack.lastElementChild;const toast=(t)=>{$('snackE').classList.remove('on');snackTx.textContent=t||LG('복사 완료','Copied');snack.classList.add('on');clearTimeout(st);st=setTimeout(()=>snack.classList.remove('on'),1800)};
+const errToast=t=>{const e=$('snackE');snack.classList.remove('on');e.lastElementChild.textContent=t;e.classList.add('on');clearTimeout(e.t);e.t=setTimeout(()=>e.classList.remove('on'),2400)};
+const copyText=(t,msg,er)=>{const done=()=>er?errToast(msg):toast(msg);
  const fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove();done()};
  try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}};
 $('mail').addEventListener('click',()=>{copyText('keg775design@gmail.com');morph()});
@@ -2720,7 +2727,7 @@ const CD=[['J',jsonOf,hlJson],['C',cssOf,hlCss]].map(([k,of,hl])=>{const pre=$('
   load=()=>{const n=of(I),o=base[I];if(mine[I]!=null&&o!=null&&o!=n)mine[I]=follow(o,n,mine[I]);base[I]=n;if(mine[I]==n)delete mine[I];const v=mine[I]??n;if(ta.value!=v)ta.value=v;draw()},
   /* 범위를 벗어난 크기: 데모는 가장 가까운 크기(12 또는 최대)로 보이고, 입력을 멈추면 알림. 코드에 쓴 숫자는 그대로 둠(은지 2026-12-31). 작은 숫자는 40 을 치는 중의 4 일 수 있어 잠깐 기다림 */
   far=n=>{clearTimeout(tm);const c=CFG[I],i=I,M=SZM(c);if(typeof n!='number'||n>=12&&n<=M){told=null;return}
-   if(n!==told)tm=setTimeout(()=>{if(i!=I)return;told=n;if(n<12){c.size=12;applyCfg(i);base[i]=of(i)}toast(LG('크기는 12부터 '+M+'까지 적용돼요','Size works from 12 to '+M))},700)},
+   if(n!==told)tm=setTimeout(()=>{if(i!=I)return;told=n;if(n<12){c.size=12;applyCfg(i);base[i]=of(i)}errToast(LG('크기는 12부터 '+M+'까지 적용돼요','Size works from 12 to '+M))},700)},
   live=()=>{clearTimeout(tm);const c=CFG[I];if(!js||!c)return;let P,Q;try{P=JSON.parse(ta.value).props;Q=JSON.parse(base[I]).props}catch(e){return}if(!isO(P))return;far(P.size);
    let ch=false;if(P.size!==Q.size&&P.size>=12){c.size=Math.min(SZM(c),Math.round(P.size));ch=true}
    const q=P.color;if(isO(q)&&JSON.stringify(q)!=JSON.stringify(Q.color)){const n={},put=(k,v,o)=>{const h=typeof v=='string'&&okHex(v);if(h){n[k]=h.h;n[k+'o']=o>=0&&o<1?Math.round(o*100):h.o}return h};
@@ -2760,7 +2767,7 @@ const CD=[['J',jsonOf,hlJson],['C',cssOf,hlCss]].map(([k,of,hl])=>{const pre=$('
   let q=0;ct=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(put)};
   for(const v of['focus','blur','input','keydown','keyup','pointerup','select'])ta.addEventListener(v,ct);document.addEventListener('selectionchange',ct);addEventListener('resize',ct)}
  rs.addEventListener('click',()=>{clearTimeout(tm);told=null;delete mine[I];if(js&&CFG[I]){CFG[I]=def(D[I]);applyCfg(I)}load();toast(LG('초기화 완료','Reset'))});
- return{open:i=>{clearTimeout(tm);told=null;I=i;load();ct()},sync:i=>{if(i==I){load();ct()}},copy:()=>{let m;if(js&&mine[I]!=null)try{JSON.parse(ta.value)}catch(e){m=LG('복사 완료, JSON 형식 확인 필요','Copied. Check the JSON syntax')}copyText(ta.value,m)}}});
+ return{open:i=>{clearTimeout(tm);told=null;I=i;load();ct()},sync:i=>{if(i==I){load();ct()}},copy:()=>{let m;if(js&&mine[I]!=null)try{JSON.parse(ta.value)}catch(e){m=LG('복사 완료, JSON 형식 확인 필요','Copied. Check the JSON syntax')}copyText(ta.value,m,m)}}});
 {let t;cdSync=i=>{if(!document.body.classList.contains('is-solo'))return;clearTimeout(t);t=setTimeout(()=>CD.forEach(k=>k.sync(i)),80)}}
 const route0=()=>{if(PRM.route()||CNT.route()){lang(-1);return}const i=midx();lang(i);
  /* 예전 #/이름 주소는 새 주소로 */
@@ -3300,7 +3307,7 @@ document.querySelectorAll('svg:not([role])').forEach(v=>{v.setAttribute('aria-hi
 
 /* custom 2px caret for text inputs. 마우스를 쓰는 기기에서만: 휴대폰은 키보드가 열린 채 스크롤하면 화면에 고정된 이 커서가 입력칸을 벗어나 위로 올라감(은지 2026-12-25) → 기본 커서 사용 */
 (()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;const C=document.createElement('i');C.id='caret';C.setAttribute('aria-hidden','true');document.body.appendChild(C);
-const cv=document.createElement('canvas').getContext('2d');const sel='#sq,#cbv,.ctl input[type=text],.tfx input';
+const cv=document.createElement('canvas').getContext('2d');const sel='#sq,#cbv,.ctl input[type=text],.tfx input,.pdf input,.cbo input:not([type=email])';
 const mark=()=>document.querySelectorAll(sel).forEach(x=>x.classList.add('fc'));mark();
 let cur=null;
 function draw(){const t=cur;if(!t||document.activeElement!==t){C.style.display='none';return}
@@ -3321,6 +3328,46 @@ document.addEventListener('focusout',()=>{cur=null;setTimeout(upd)});
 ['input','keydown','keyup','pointerup','select','selectionchange'].forEach(ev=>document.addEventListener(ev,()=>{if(cur)upd()}));
 window.addEventListener('scroll',()=>{if(cur)upd()},{passive:true});window.addEventListener('resize',()=>{if(cur)upd()});
 document.addEventListener('transitionend',()=>{if(cur)upd()});
+})();
+
+/* 아이폰식 선택 핸들을 사이트 전체에(은지 2026-12-31 23:35 "웹 서비스 전체에 일괄 적용"): 본문·제목 같은 글자와 입력칸. 마우스 기기에서만(휴대폰은 기기 핸들 사용).
+   JSON·CSS 코드 상자는 CD 안의 핸들을 씀 */
+(()=>{const D=document;if(!matchMedia('(hover:hover) and (pointer:fine)').matches||!D.caretPositionFromPoint&&!D.caretRangeFromPoint)return;
+ const W=D.createElement('div'),mk=k=>{const h=D.createElement('i');h.className='cdh '+k;h.hidden=true;W.append(h);return h},A=mk('a'),B=mk('b'),q=D.createRange();W.className='sels';W.setAttribute('aria-hidden','true');D.body.append(W);
+ const FLD='textarea,input[type=text],input[type=search],input:not([type])';
+ const field=()=>{const t=D.activeElement;return t&&t.matches&&t.matches(FLD)&&!t.closest('.sed')&&t.selectionStart!=null&&t.selectionStart!=t.selectionEnd?t:null};
+ /* 입력칸 안의 글자 자리는 같은 글꼴의 안 보이는 복사본에서 잼 */
+ const mir=(t,f)=>{const c=getComputedStyle(t),r=t.getBoundingClientRect(),d=D.createElement('div'),x=D.createTextNode(t.value+'\u200b'),ml=t.tagName=='TEXTAREA';
+  for(const k of['boxSizing','paddingTop','paddingLeft','paddingRight','paddingBottom','borderLeftWidth','borderTopWidth','borderRightWidth','fontFamily','fontSize','fontWeight','fontStyle','lineHeight','letterSpacing','textTransform','tabSize'])d.style[k]=c[k];
+  d.style.cssText+=';position:fixed;visibility:hidden;pointer-events:none;border-style:solid;overflow-wrap:break-word;margin:0;left:'+(r.left-t.scrollLeft)+'px;top:'+(r.top-t.scrollTop)+'px;'+(ml?'white-space:pre-wrap;width:'+(r.width-(t.offsetWidth-t.clientWidth-parseFloat(c.borderLeftWidth)-parseFloat(c.borderRightWidth)))+'px':'white-space:pre;width:max-content');
+  d.append(x);D.body.append(d);const at=i=>{q.setStart(x,i);q.setEnd(x,i+1);const z=q.getClientRects();return z[z.length-1]||d.getBoundingClientRect()};
+  try{return f({at,ml,r,n:t.value.length,L:Math.max(parseFloat(c.lineHeight)||0,parseFloat(c.fontSize)*1.3)})}finally{d.remove()}};
+ const box=(m,z)=>{const c=m.ml?z.top+z.height/2:m.r.top+m.r.height/2;return[c-m.L/2,c+m.L/2]};
+ /* 글 선택의 처음과 끝 글자 */
+ const edges=r=>{const o=r.commonAncestorContainer,w=D.createTreeWalker(o.nodeType==3?o.parentNode:o,4);
+  const find=(t,back)=>{if(!r.intersectsNode(t))return null;const e=t.parentElement;if(!e||e.closest('.sr'))return null;const a=t==r.startContainer?r.startOffset:0,b=t==r.endContainer?r.endOffset:t.length;if(a>=b||getComputedStyle(e).userSelect=='none')return null;
+   for(let k=0;k<b-a;k++){const i=back?b-1-k:a+k;q.setStart(t,i);q.setEnd(t,i+1);const z=[...q.getClientRects()].filter(v=>v.width);if(z.length)return[z[back?z.length-1:0],e]}return null};
+  let s,e,t;while(!s&&(t=w.nextNode()))s=find(t);w.currentNode=w.root;t=w.lastChild();while(t&&!(e=find(t,1)))t=w.previousNode();return s&&e?[s,e]:null};
+ const line=([z,e])=>{while(e.parentElement&&getComputedStyle(e).display=='inline')e=e.parentElement;const L=Math.max(parseFloat(getComputedStyle(e).lineHeight)||0,z.height),c=z.top+z.height/2;return[c-L/2,c+L/2]};
+ /* 스크롤 영역 밖으로 나간 자리는 숨김 */
+ const seen=(e,x,y)=>{for(;e&&e!=D.body&&e!=D.documentElement;e=e.parentElement){const c=getComputedStyle(e);if(c.overflowX!='visible'||c.overflowY!='visible'){const r=e.getBoundingClientRect();if(x<r.left-2||x>r.right+2||y<r.top||y>r.bottom)return false}}return true};
+ const put=(h,x,[t,b],e)=>{if(!seen(e,x,(t+b)/2)){h.hidden=true;return}const o=W.getBoundingClientRect();t=Math.round(t+scrollY)-scrollY;b=Math.round(b+scrollY)-scrollY;h.style.left=Math.round(x)-o.left+'px';h.style.top=t-o.top+'px';h.style.height=b-t+'px';h.hidden=false};
+ const lay=e=>W.style.zIndex=e.closest('.cbp')?41:e.closest('.nav,#smain .sf')?24:19;
+ let on=false;const draw=()=>{const t=field();on=false;if(t){lay(t);mir(t,m=>{const a=m.at(t.selectionStart),b=m.at(t.selectionEnd-1);put(A,a.left,box(m,a),t);put(B,b.right,box(m,b),t)});on=true;return}
+  const s=getSelection();if(s.rangeCount&&!s.isCollapsed){const r=s.getRangeAt(0),z=edges(r);if(z){lay(z[0][1]);put(A,z[0][0].left,line(z[0]),z[0][1]);put(B,z[1][0].right,line(z[1]),z[1][1]);on=true;return}}A.hidden=B.hidden=true};
+ let f=0;const upd=()=>{cancelAnimationFrame(f);f=requestAnimationFrame(draw)};
+ /* 화면의 점 → 글자 */
+ const hitF=(t,x,y)=>mir(t,m=>{let g=0,G=1e9;for(let i=0;i<=m.n;i++){const z=m.at(i),v=Math.abs(z.left-x)+(m.ml?Math.max(0,Math.abs(z.top+z.height/2-y)-m.L/2)*1e3:0);if(v<G){G=v;g=i}}return g});
+ const hitD=(x,y)=>{let n,o;if(D.caretPositionFromPoint){const c=D.caretPositionFromPoint(x,y);if(c){n=c.offsetNode;o=c.offset}}else{const c=D.caretRangeFromPoint(x,y);if(c){n=c.startContainer;o=c.startOffset}}return n&&n.nodeType==3&&getComputedStyle(n.parentElement).userSelect!='none'?[n,o]:null};
+ for(const h of[A,B]){for(const v of['mousedown','click'])h.addEventListener(v,e=>{e.preventDefault();e.stopPropagation()});
+  h.addEventListener('pointerdown',ev=>{if(ev.button)return;ev.preventDefault();ev.stopPropagation();const t=field(),s=getSelection(),r=!t&&s.rangeCount?s.getRangeAt(0):null;if(!t&&!r)return;
+   const b=h.getBoundingClientRect(),dx=(h==A?b.right:b.left)-ev.clientX,dy=b.top+b.height/2-ev.clientY,fix=t?(h==A?t.selectionEnd:t.selectionStart):h==A?[r.endContainer,r.endOffset]:[r.startContainer,r.startOffset];h.setPointerCapture(ev.pointerId);W.classList.add('dg');
+   const mv=e=>{const x=e.clientX+dx,y=e.clientY+dy;if(t){const n=hitF(t,x,y);if(n!=fix){t.setSelectionRange(Math.min(n,fix),Math.max(n,fix),n<fix?'backward':'forward');upd()}}else{const n=hitD(x,y);if(n&&!(n[0]==fix[0]&&n[1]==fix[1]))s.setBaseAndExtent(fix[0],fix[1],n[0],n[1])}};
+   h.addEventListener('pointermove',mv);h.addEventListener('lostpointercapture',()=>{h.removeEventListener('pointermove',mv);W.classList.remove('dg')},{once:true})})}
+ /* 새로 끄는 동안에는 핸들이 마우스를 가로막지 않게 */
+ addEventListener('pointerdown',e=>{if(!e.target.closest||!e.target.closest('.cdh'))W.classList.add('dg')},true);for(const v of['pointerup','pointercancel','dragend'])addEventListener(v,()=>W.classList.remove('dg'),true);
+ for(const v of['selectionchange','select','input','focusin','focusout'])D.addEventListener(v,upd);
+ addEventListener('scroll',()=>{if(on)upd()},{passive:true,capture:true});addEventListener('resize',()=>{if(on)upd()});D.addEventListener('transitionend',()=>{if(on)upd()});
 })();
 </script>
 </body>
