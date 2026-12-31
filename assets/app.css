@@ -958,7 +958,13 @@ body.is-solo .card.on .pop{left:98px;right:32px;top:52px;width:auto}
 /* 코드 수정(은지 2026-12-31): 색이 입혀진 pre 위에 글자가 투명한 입력칸을 똑같은 크기로 겹침. 글꼴·여백·줄바꿈은 둘이 항상 같아야 커서가 어긋나지 않음 */
 .solo .sj{transition:border-color .3s ease}.solo .sj:has(textarea:focus){border-color:var(--blue)}
 .solo .sed{position:relative}
-.solo .sed textarea{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;border:0;border-radius:0;outline:0;resize:none;overflow:hidden;background:none;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--blue);-webkit-appearance:none;appearance:none}
+.solo .sed textarea{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;border:0;border-radius:0;outline:0;resize:none;overflow:hidden;background:none;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--blue);cursor:text;-webkit-appearance:none;appearance:none}
+/* 마우스 기기: 얇은 기본 커서 대신 다른 입력칸처럼 2px 깜빡이는 커서(은지 2026-12-31 "커서가 안보여서 수정 불가능해보여") */
+.solo .cdc{position:absolute;z-index:2;width:2px;height:17px;margin-left:-1px;border-radius:1px;background:var(--blue);pointer-events:none;animation:cblink 1.06s steps(1) infinite}.solo .cdc[hidden],.solo .cdh[hidden]{display:none}
+/* 아이폰처럼 선택한 곳의 처음(원이 위)과 끝(원이 아래)에 핸들. 끌면 범위가 바뀜(은지 2026-12-31) */
+.solo .cdh{position:absolute;z-index:2;width:2px;height:19px;margin-left:-1px;background:var(--blue);cursor:text;touch-action:none}
+.solo .cdh::before{content:"";position:absolute;left:-3px;width:8px;height:8px;border-radius:50%;background:inherit}.solo .cdh.a::before{bottom:100%;margin-bottom:-2px}.solo .cdh.b::before{top:100%;margin-top:-2px}
+.solo .cdh::after{content:"";position:absolute;inset:-12px -8px;cursor:text}.solo .sed.dg .cdh{pointer-events:none}
 .solo .sed textarea::selection{background:rgba(0,132,255,.22);color:transparent}
 .solo pre .ln:empty::before{content:"\200b"}
 .solo pre .ln{display:block;margin:0 -32px;padding:0 32px}

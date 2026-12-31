@@ -1024,8 +1024,36 @@ const CD=[['J',jsonOf,hlJson],['C',cssOf,hlCss]].map(([k,of,hl])=>{const pre=$('
    if(ch){applyCfg(I);base[I]=of(I)}};
  rs.innerHTML=A.reset+'Reset';rs.setAttribute('aria-label',js?LG('JSON 초기화','Reset JSON'):LG('CSS 초기화','Reset CSS'));ta.setAttribute('aria-label',js?LG('JSON 코드 수정','Edit JSON code'):LG('CSS 코드 수정','Edit CSS code'));
  ta.addEventListener('input',()=>{live();if(ta.value==base[I])delete mine[I];else mine[I]=ta.value;draw()});
+ /* 커서 자리는 겹쳐 있는 pre 의 같은 글자에서 잼 */
+ let ct=()=>{};if(matchMedia('(hover:hover) and (pointer:fine)').matches){const c=document.createElement('i'),W=ta.parentElement;c.className='cdc';c.hidden=true;c.setAttribute('aria-hidden','true');W.append(c);ta.classList.add('fc');
+  const mkh=k=>{const h=document.createElement('i');h.className='cdh '+k;h.hidden=true;h.setAttribute('aria-hidden','true');W.append(h);return h},ha=mkh('a'),hb=mkh('b');
+  /* a번째 글자 자리(상자 기준 x, 줄 가운데 y). aft=앞 글자의 오른쪽에 붙임 */
+  const pos=(a,aft)=>{let e=pre,o=a;if(js){const h=ta.value.slice(0,a).split('\n');e=pre.querySelectorAll('.ln')[h.length-1]||pre;o=h.pop().length}
+   const w=document.createTreeWalker(e,4),r=document.createRange(),at=n=>{let q=n;w.currentNode=e;for(let t;t=w.nextNode();){if(q<t.length){r.setStart(t,q);r.setEnd(t,q+1);const z=[...r.getClientRects()].pop();return z&&t.data[q]!='\n'?z:null}q-=t.length}return null};
+   const f=W.getBoundingClientRect(),nl=!o||!js&&ta.value[a-1]=='\n',P=nl?null:at(o-1),N=at(o);let x,y;
+   if(P&&(aft||!N)){x=P.right;y=P.top+P.height/2}else if(N){x=N.left;y=N.top+N.height/2}
+   else{const m=getComputedStyle(pre),L=parseFloat(m.lineHeight),b=pre.getBoundingClientRect();x=b.left+parseFloat(m.paddingLeft);
+    /* 빈 줄 */if(js){const q=e.getBoundingClientRect();y=q.top+q.height/2}else{let i=a-1,k=0,z=null;while(i>=0&&ta.value[i]=='\n'){k++;i--}z=i<0?null:at(i);y=(z?z.top+z.height/2:b.top+parseFloat(m.paddingTop)-L/2)+k*L}}
+   return[x-f.left+W.scrollLeft,y-f.top+W.scrollTop]};
+  const set=(h,p,d)=>{h.style.left=p[0]+'px';h.style.top=p[1]-d+'px';h.hidden=false};
+  const put=()=>{const a=ta.selectionStart,b=ta.selectionEnd;c.hidden=ha.hidden=hb.hidden=true;if(document.activeElement!=ta)return;
+   if(a!=b){set(ha,pos(a),9.5);set(hb,pos(b,1),9.5);return}
+   set(c,pos(a,1),8.5);c.style.animation='none';void c.offsetWidth;c.style.animation=''};
+  /* 화면의 점 → 글자 번호. 겹쳐 있는 pre 에서 찾음 */
+  const hit=(x,y)=>{const b=pre.getBoundingClientRect(),m=getComputedStyle(pre),pl=parseFloat(m.paddingLeft),pt=parseFloat(m.paddingTop);x=Math.max(b.left+pl+1,Math.min(x,b.right-pl-1));y=Math.max(b.top+pt+2,Math.min(y,b.bottom-pt-2));
+   W.classList.add('dg');ta.style.pointerEvents='none';let n,o;if(document.caretPositionFromPoint){const q=document.caretPositionFromPoint(x,y);if(q){n=q.offsetNode;o=q.offset}}else{const q=document.caretRangeFromPoint(x,y);if(q){n=q.startContainer;o=q.startOffset}}ta.style.pointerEvents='';
+   if(!n||!pre.contains(n))return null;const r=document.createRange();if(!js){r.setStart(pre,0);r.setEnd(n,o);return r.toString().length}
+   const L=[...pre.querySelectorAll('.ln')];if(n==pre)return o<L.length?ta.value.split('\n').slice(0,o).join('\n').length+(o?1:0):ta.value.length;
+   const l=(n.nodeType==1?n:n.parentElement).closest('.ln'),k=L.indexOf(l);if(k<0)return null;r.setStart(l,0);r.setEnd(n,o);return ta.value.split('\n').slice(0,k).join('\n').length+(k?1:0)+r.toString().length};
+  ta.addEventListener('pointerdown',()=>W.classList.add('dg'));for(const v of['pointerup','pointercancel'])addEventListener(v,()=>W.classList.remove('dg'));
+  for(const h of[ha,hb])h.addEventListener('pointerdown',ev=>{if(ev.button)return;ev.preventDefault();h.setPointerCapture(ev.pointerId);const fix=h==ha?ta.selectionEnd:ta.selectionStart,b=h.getBoundingClientRect(),dx=b.left+1-ev.clientX,dy=b.top+9.5-ev.clientY;
+   const mv=e=>{const n=hit(e.clientX+dx,e.clientY+dy);if(n!=null&&n!=fix){ta.setSelectionRange(Math.min(n,fix),Math.max(n,fix),n<fix?'backward':'forward');ct()}},up=()=>{h.removeEventListener('pointermove',mv);W.classList.remove('dg')};
+   h.addEventListener('pointermove',mv);h.addEventListener('lostpointercapture',up,{once:true})});
+  /* mousedown 기본 동작을 막아야 입력칸의 포커스가 풀리지 않음 */for(const h of[ha,hb])h.addEventListener('mousedown',e=>e.preventDefault());
+  let q=0;ct=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(put)};
+  for(const v of['focus','blur','input','keydown','keyup','pointerup','select'])ta.addEventListener(v,ct);document.addEventListener('selectionchange',ct);addEventListener('resize',ct)}
  rs.addEventListener('click',()=>{delete mine[I];if(js&&CFG[I]){CFG[I]=def(D[I]);applyCfg(I)}load();toast(LG('초기화 완료','Reset'))});
- return{open:i=>{I=i;load()},sync:i=>{if(i==I)load()},copy:()=>{let m;if(js&&mine[I]!=null)try{JSON.parse(ta.value)}catch(e){m=LG('복사 완료, JSON 형식 확인 필요','Copied. Check the JSON syntax')}copyText(ta.value,m)}}});
+ return{open:i=>{I=i;load();ct()},sync:i=>{if(i==I){load();ct()}},copy:()=>{let m;if(js&&mine[I]!=null)try{JSON.parse(ta.value)}catch(e){m=LG('복사 완료, JSON 형식 확인 필요','Copied. Check the JSON syntax')}copyText(ta.value,m)}}});
 {let t;cdSync=i=>{if(!document.body.classList.contains('is-solo'))return;clearTimeout(t);t=setTimeout(()=>CD.forEach(k=>k.sync(i)),80)}}
 const route0=()=>{if(CNT.route()){lang(-1);return}const i=midx();lang(i);
  /* 예전 #/이름 주소는 새 주소로 */
