@@ -962,8 +962,8 @@ body.is-solo .card.on .pop{left:98px;right:32px;top:52px;width:auto}
 /* 마우스 기기: 얇은 기본 커서 대신 다른 입력칸처럼 2px 깜빡이는 커서(은지 2026-12-31 "커서가 안보여서 수정 불가능해보여") */
 .solo .cdc{position:absolute;z-index:2;width:2px;height:17px;margin-left:-1px;border-radius:1px;background:var(--blue);pointer-events:none;animation:cblink 1.06s steps(1) infinite}.solo .cdc[hidden],.solo .cdh[hidden]{display:none}
 /* 아이폰처럼 선택한 곳의 처음(원이 위)과 끝(원이 아래)에 핸들. 끌면 범위가 바뀜(은지 2026-12-31) */
-.solo .cdh{position:absolute;z-index:2;width:2px;height:19px;margin-left:-1px;background:var(--blue);cursor:text;touch-action:none}
-.solo .cdh::before{content:"";position:absolute;left:-3px;width:8px;height:8px;border-radius:50%;background:inherit}.solo .cdh.a::before{bottom:100%;margin-bottom:-2px}.solo .cdh.b::before{top:100%;margin-top:-2px}
+.solo .cdh{position:absolute;z-index:2;width:1px;background:var(--blue);cursor:text;touch-action:none}.solo .cdh.a{margin-left:-1px}
+.solo .cdh::before{content:"";position:absolute;left:-3px;width:7px;height:7px;border-radius:50%;background:inherit}.solo .cdh.a::before{bottom:100%;margin-bottom:-1px}.solo .cdh.b::before{top:100%;margin-top:-1px}
 .solo .cdh::after{content:"";position:absolute;inset:-12px -8px;cursor:text}.solo .sed.dg .cdh{pointer-events:none}
 .solo .sed textarea::selection{background:rgba(0,132,255,.22);color:transparent}
 .solo pre .ln:empty::before{content:"\200b"}
