@@ -19,7 +19,7 @@ input,.meta h3{cursor:text}
 :where(.ahd h1,.ahd time,.amt span,.abox h2,.asec h2,.asrc,.ch2,.solo-t,.solo-c,.solo h2){width:fit-content}
 .meta h3{user-select:text;-webkit-user-select:text}
 button,a,label,[role=option],.ac li,#footLogo,#footLogo *{cursor:pointer}
-button *,label *{cursor:pointer}
+button *,label *,a *,:where([role=option]) *{cursor:pointer}/* 안쪽 아이콘·글자도 손가락(은지 2026-12-31 23:24, 모든 페이지) */
 ::selection{background:#e8f4ff}
 :root[data-mode=dark] ::selection{background:rgba(0,132,255,.3)}
 html,body{margin:0}
@@ -915,7 +915,6 @@ body.is-solo .solo-back{display:flex;width:fit-content;height:62px;box-sizing:bo
 /* 전체 보기 줄 아래 선은 화면 너비 전체 */
 @media (min-width:721px){body.is-solo .nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);pointer-events:none}}
 :root[data-mode=dark] body.is-solo .solo-back{color:var(--tx2)}
-@media (hover:hover) and (pointer:fine){body.is-solo .solo-back:hover{color:var(--tx1)}}
 body.is-solo .solo-t{display:block;margin:44px 0 14px;font-size:18px;line-height:26px;font-weight:calc(600 + var(--fw));letter-spacing:-.3px;color:var(--tx1)}
 body.is-solo .grid{display:block;margin:0}
 body.is-solo .card.on{cursor:auto}
@@ -1054,6 +1053,74 @@ body.is-solo .card.on .thumb:has(.alt,.mdl){clip-path:inset(0 round 40px)}
 @media (prefers-reduced-motion:reduce){.tul.r,.tul.l{transition:none}}
 body.is-solo .tabs,body.is-art .tabs{display:none}
 body.is-art .nav .bar{border-bottom:0}
+/* ===== 프롬프트 탭 (460:8494, 은지 2026-12-31 "일단 껍데기만"): 글과 버튼 동작은 아직 자리만 ===== */
+#pmain{display:none}body.is-prm #imain{display:none}body.is-prm #pmain{display:block}
+html[lang=en] #tabP{display:none}
+.plist{max-width:656px}
+/* 프롬프트가 적어도 배너 위치를 콘텐츠 탭과 같게(은지 2026-12-31): 콘텐츠는 인기 콘텐츠 10개 높이 704 가 최소 높이 */
+@media (min-width:1101px){#pmain .plist{min-height:704px}}
+.pitems{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
+.pitem{display:flex;gap:18px;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--card-p);box-shadow:0 4px 12px rgba(0,0,0,.04)}
+.pitem .tx{flex:1;min-width:0;letter-spacing:-.3px;color:var(--tx2);font-weight:calc(300 + var(--fw))}
+.pitem h2{margin:0;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:var(--tx1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pitem .tx p{margin:2px 0 6px;font-size:14px;line-height:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pitem .tx span{display:block;color:var(--tx3);font-size:12px;line-height:16px}
+.pacts{flex:none;display:flex;gap:8px}
+.pacts button{display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:#f6f8fa;color:var(--tx1);transition:background-color .3s ease}
+:root[data-mode=dark] .pacts button{background:#3b4453}
+@media (hover:hover) and (pointer:fine){.pacts button:hover{background:#e6e9ef}:root[data-mode=dark] .pacts button:hover{background:#495363}}
+/* 폴더 그림(472:10730): 카드에 마우스를 올리면 열림. 앞판 뒤 흐림에 backdrop-filter 를 쓰지 말 것(3D 기울임과 같이 쓰면 일부만 흐려짐) */
+.pfd{position:relative;flex:none;display:block;width:72px;height:72px;border-radius:14px;background:color-mix(in srgb,var(--t) var(--ta),transparent);--ta:10%;--close:cubic-bezier(.4,0,.2,1);--open:cubic-bezier(.34,1.45,.5,1)}:root[data-mode=dark] .pfd{--ta:20%}
+.pfd svg{position:absolute;inset:0;width:100%;height:100%}.pfd>svg{clip-path:inset(0 0 22px)}/* 앞판 아래 모서리에 뒤판이 비치지 않게 */
+/* 종이: 아래쪽은 폴더 안에서 잘림 */
+.pfd .ppr{position:absolute;left:12px;top:0;width:47px;height:57px;overflow:hidden;border-radius:0 0 4px 4px}
+.pfd .sheet{position:absolute;left:0;top:7px;width:100%;height:50px;border-radius:4px;background:#fff;overflow:hidden;transform:translateY(14px);transition:transform calc(.3s*var(--k)) var(--close)}
+.pfd .sheet::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(166,176,194,0) 13.5px,#a6b0c2 29.6px);opacity:0;transition:opacity calc(.3s*var(--k)) ease}
+.pfd .sheet i{position:absolute;left:6px;width:35px;height:2px;border-radius:1px;background:#e6e9ef;transform:scaleX(0);transform-origin:left;transition:transform calc(.2s*var(--k)) ease}
+.pfd .sheet i:nth-child(1){top:6px}.pfd .sheet i:nth-child(2){top:10px}.pfd .sheet i:nth-child(3){top:14px;width:17.5px}
+/* 앞판 뒤로 비치는 흐린 속: 같은 뒤판·종이를 흐리게 한 장 더 그리고 앞판 모양으로 자름 */
+.pfd .glass{position:absolute;inset:0;background:color-mix(in srgb,var(--t) var(--ta),var(--card-p));filter:blur(2px);clip-path:polygon(76.39% 33.75%,79.16% 34.11%,81.74% 35.18%,83.95% 36.88%,85.65% 39.10%,86.72% 41.68%,87.08% 44.44%,87.08% 72.22%,86.72% 74.99%,85.65% 77.57%,83.95% 79.78%,81.74% 81.48%,79.16% 82.55%,76.39% 82.92%,23.61% 82.92%,20.84% 82.55%,18.26% 81.48%,16.05% 79.78%,14.35% 77.57%,13.28% 74.99%,12.92% 72.22%,12.92% 44.44%,13.28% 41.68%,14.35% 39.10%,16.05% 36.88%,18.26% 35.18%,20.84% 34.11%,23.61% 33.75%);transition:clip-path calc(.32s*var(--k)) var(--close)}
+/* 앞판: 아래 변을 축으로 앞으로 기울어짐 */
+.pfd .front{position:absolute;left:9px;top:24px;width:54px;height:36px;border-radius:8px;background:linear-gradient(124.1deg,color-mix(in srgb,var(--a) 85%,transparent) 3.8%,color-mix(in srgb,var(--b) 85%,transparent) 53.8%);box-shadow:inset 0 4px 4px rgba(255,255,255,.25);transform-origin:50% 100%;transform:perspective(168px) rotateX(0) scaleX(1);transition:transform calc(.32s*var(--k)) var(--close),border-radius calc(.32s*var(--k)) ease}
+/* 유리 반사: 앞판과 함께 기울지 않고 위로 5 올라감 */
+.pfd .shine{position:absolute;left:12px;top:24px;width:47px;height:33px;border-radius:8px;background:linear-gradient(136.4deg,rgba(255,255,255,0) 68%,#fff);opacity:.4;pointer-events:none;transition:transform calc(.32s*var(--k)) var(--close)}
+.pfd .front b{position:absolute;inset:13px 0 auto;text-align:center;font-weight:600!important;font-size:9px;line-height:10px;letter-spacing:-.3px;color:#fff;-webkit-mask:linear-gradient(#000 50%,transparent) 0 0/100% 200%;mask:linear-gradient(#000 50%,transparent) 0 0/100% 200%;transition:-webkit-mask-position calc(.3s*var(--k)) ease,mask-position calc(.3s*var(--k)) ease,opacity calc(.3s*var(--k)) ease,transform calc(.32s*var(--k)) var(--close)}
+@media (hover:hover) and (pointer:fine){
+.pitem:hover .pfd .glass{clip-path:polygon(81.29% 40.38%,84.51% 40.88%,87.38% 42.34%,89.68% 44.63%,91.26% 47.57%,92.01% 50.91%,91.92% 54.42%,89.41% 71.69%,88.59% 74.71%,87.08% 77.48%,85.00% 79.80%,82.50% 81.56%,79.73% 82.65%,76.87% 83.02%,23.13% 83.02%,20.27% 82.65%,17.50% 81.56%,15.00% 79.80%,12.92% 77.48%,11.41% 74.71%,10.59% 71.69%,8.08% 54.42%,7.99% 50.91%,8.74% 47.57%,10.32% 44.63%,12.62% 42.34%,15.49% 40.88%,18.71% 40.38%);transition:clip-path calc(.5s*var(--k)) var(--open)}
+.pitem:hover .pfd .shine{transform:translateY(-5px);transition:transform calc(.5s*var(--k)) var(--open)}
+.pitem:hover .pfd .front{transform:perspective(168px) rotateX(-42deg) scaleX(1.017);border-radius:8px/10.8px;transition:transform calc(.5s*var(--k)) var(--open),border-radius calc(.5s*var(--k)) ease}
+.pitem:hover .pfd .front b{-webkit-mask-position:0 100%;mask-position:0 100%;opacity:.9;transform:scale(.9,1.17);/* 기울어도 글자는 눌려 보이지 않게 */transition-duration:calc(.5s*var(--k))}
+.pitem:hover .pfd .sheet{transform:none;transition:transform calc(.52s*var(--k)) var(--open) calc(.06s*var(--k))}
+.pitem:hover .pfd .sheet::after{opacity:1}
+.pitem:hover .pfd .sheet i{transform:none;transition:transform calc(.34s*var(--k)) cubic-bezier(.22,1,.36,1) calc((.2s + var(--n)*.07s)*var(--k))}
+}
+@media (prefers-reduced-motion:reduce){.pfd *,.pfd *::after{transition-duration:.01s!important;transition-delay:0s!important}}
+@media (max-width:720px){.plist{max-width:none}.plist .cbar{color:var(--tx1)}.pitems{gap:8px}.pitem{gap:12px;align-items:center;padding:12px;border-radius:16px}.pitem .tx p{margin-bottom:0;white-space:normal;word-break:keep-all}.pitem .tx span,.pacts{display:none}/* 폴더 72 → 50, 모서리는 14 그대로 */.pfd{zoom:.69444;border-radius:20.16px}body.is-prm .foot{margin-top:40px!important}}
+/* 프롬프트 상세 예시(은지 2026-12-31 23:13 섹션 4개, 23:23 세팅 가이드 추가. 디자인은 2027-01-01 에 정하기로 함) */
+.pitem,.pitem *{cursor:pointer}.pitem h2 a{color:inherit;text-decoration:none}
+/* 호버 때 제목은 콘텐츠 목록과 같은 파란색(은지 2026-12-31 23:20) */
+@media (hover:hover) and (pointer:fine){.pitem:hover h2{color:var(--blue)}}
+#pdet,.pback{display:none}body.is-pd #pmain>:not(#pdet){display:none}body.is-pd #pdet{display:block}body.is-pd .tabs{display:none}
+body.is-pd .pback{display:flex;width:fit-content;height:62px;box-sizing:border-box;align-items:center;gap:4px;margin:0 0 0 max(20px,calc(50% - 558px));pointer-events:auto;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:#495363;text-decoration:none}:root[data-mode=dark] body.is-pd .pback{color:var(--tx2)}
+@media (min-width:721px){body.is-pd .nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);pointer-events:none}}
+#pdet{max-width:680px;margin:48px auto 0;color:var(--tx1);font-size:16px;line-height:26px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px}
+.pdh{display:flex;align-items:center;gap:18px}.pdh>div{min-width:0}
+.pdh h1{margin:0;font-size:24px;line-height:34px;font-weight:calc(600 + var(--fw));letter-spacing:-.3px}.pdh p{margin:2px 0 0;font-size:15px;line-height:24px;color:var(--tx2)}
+.pds{margin-top:48px}.pds h2{margin:0 0 14px;font-size:18px;line-height:26px;font-weight:calc(600 + var(--fw));letter-spacing:-.3px}
+.pds p{margin:0 0 12px}.pds>p:last-child{margin:0}.pds ul{margin:0;padding-left:20px}.pds li{margin:0 0 6px}
+.pds .pdn{margin:-8px 0 16px;font-size:14px;line-height:20px;color:var(--tx2)}
+.pdf{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}.pdf label{display:block;min-width:0;font-size:14px;line-height:20px;font-weight:calc(500 + var(--fw))}
+.pdf input{cursor:text;display:block;box-sizing:border-box;width:100%;height:48px;margin-top:6px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--card-p);color:var(--tx1);font:inherit;font-weight:calc(300 + var(--fw));letter-spacing:-.3px;outline:0;text-overflow:ellipsis;transition:border-color .3s ease}.pdf input::placeholder{color:var(--tx3);opacity:1}.pdf input:focus{border-color:var(--blue)}
+.pdx{position:relative;border:1px solid var(--line);border-radius:24px;background:var(--card-p)}
+.pdx pre{margin:0;padding:72px 32px 32px;font:inherit;font-size:14px;line-height:24px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all}
+.pdx mark{padding:1px 4px;border-radius:4px;background:rgba(0,132,255,.1);color:var(--lkh);font-weight:calc(500 + var(--fw))}.pdx mark.f{background:rgba(39,206,114,.14);color:#00804f}:root[data-mode=dark] .pdx mark.f{color:#79e6a8}
+.pdo{display:flex;gap:8px;margin:0 0 24px;padding:16px 18px;border-radius:14px;background:rgba(189,227,255,.2);font-size:15px;line-height:24px}:root[data-mode=dark] .pdo{background:#20272f}.pdo svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--blue)}#pdet .pdo p{margin:0}.pdh+.pdo{margin:28px 0 0}.pdo+.pds{margin-top:40px}.pdo b{display:block;font-weight:calc(600 + var(--fw))}
+.pdg{margin:0;padding:0;list-style:none;counter-reset:g}.pds .pdg li{position:relative;margin:0;padding:0 0 24px 42px;counter-increment:g}.pds .pdg li:last-child{padding-bottom:0}
+.pdg li::before{content:counter(g);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--line2);font-size:14px;line-height:28px;font-weight:calc(600 + var(--fw));text-align:center}.pdg li:not(:last-child)::after{content:"";position:absolute;left:13.5px;top:34px;bottom:6px;width:1px;background:var(--line)}
+.pdg h3{margin:0;font-size:16px;line-height:28px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px}.pds .pdg p{margin:2px 0 0;font-size:15px;line-height:24px;color:var(--tx2)}
+.pdb{position:absolute;top:20px;right:20px;display:flex;gap:6px}.pdb button{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px 0 10px;border:0;border-radius:8px;background:var(--act);color:var(--btn-tx);font:inherit;font-size:13px;font-weight:calc(400 + var(--fw));transition:background-color .3s ease}
+@media (hover:hover) and (pointer:fine){.pdb button:hover{background:var(--act-h)}}
+@media (max-width:720px){body.is-pd .nav .pback{width:auto;height:52px;margin:0;padding:14px 20px 13px;border-bottom:1px solid var(--line)}#pdet{margin-top:28px}.pdh{gap:14px}.pdh h1{font-size:20px;line-height:28px}.pdh p{font-size:14px;line-height:22px}.pds{margin-top:40px}.pdf{grid-template-columns:1fr}.pdf input{font-size:16px}.pdx pre{padding:64px 20px 24px}.pdb{top:16px;right:16px}}
 /* ===== 콘텐츠 목록 (234:7302 / 225:2809) ===== */
 #cmain,#art{display:none}
 body.is-cnt #imain,body.is-art #imain{display:none}
@@ -1321,7 +1388,7 @@ body.is-solo .card.on :is(.snp,.stn){top:46px}body.is-solo .card.on .mdl{inset:5
 /* ===== 검색(피그마 409:15683, 411:19684, 은지 2026-12-29) ===== */
 #smain{display:none}
 body.is-sch #smain{display:block}
-body.is-sch :is(#imain,#cmain,#art,.tabs,.aprog,.aside),body.is-sch .nav :is(.solo-back,.aback){display:none!important}
+body.is-sch :is(#imain,#cmain,#pmain,#art,.tabs,.aprog,.aside),body.is-sch .nav :is(.solo-back,.aback){display:none!important}
 body.is-sch:not(.sch-res) .foot{display:none}
 .sch .x{display:none}body.is-sch:not(.sch-res) .sch .x{display:block}body.is-sch:not(.sch-res) .sch .s{display:none}
 .sf{position:relative;height:58px;z-index:6}
