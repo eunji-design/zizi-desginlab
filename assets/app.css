@@ -951,15 +951,22 @@ body.is-solo .card.on .pop{left:98px;right:32px;top:52px;width:auto}
 .solo .sg{margin:-10px 0 0;font-size:14px;line-height:20px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px;color:var(--tx2)}
 .solo h2{margin:0;font-size:18px;line-height:26px;font-weight:calc(600 + var(--fw));letter-spacing:-.3px;color:var(--tx1)}
 .solo .sj{position:relative;border:1px solid var(--line);border-radius:32px;background:var(--card-p);overflow:hidden}
-.solo .scp{position:absolute;top:32px;right:32px;display:inline-flex;align-items:center;gap:2px;padding:5px 8px 5px 6px;border:0;border-radius:6px;background:var(--act);color:var(--btn-tx);font:inherit;font-size:12px;line-height:16px;font-weight:calc(400 + var(--fw));cursor:pointer;transition:background-color .3s ease}
+.solo .sbt{position:absolute;z-index:2;top:31px;right:31px;display:flex;gap:4px}
+.solo .scp{display:inline-flex;align-items:center;gap:2px;padding:5px 8px 5px 6px;border:0;border-radius:6px;background:var(--act);color:var(--btn-tx);font:inherit;font-size:12px;line-height:16px;font-weight:calc(400 + var(--fw));cursor:pointer;transition:background-color .3s ease}
 .solo .scp svg{width:16px;height:16px;display:block}
 @media (hover:hover) and (pointer:fine){.solo .scp:hover{background:var(--act-h)}}
+/* 코드 수정(은지 2026-12-31): 색이 입혀진 pre 위에 글자가 투명한 입력칸을 똑같은 크기로 겹침. 글꼴·여백·줄바꿈은 둘이 항상 같아야 커서가 어긋나지 않음 */
+.solo .sj{transition:border-color .3s ease}.solo .sj:has(textarea:focus){border-color:var(--blue)}
+.solo .sed{position:relative}
+.solo .sed textarea{position:absolute;inset:0;z-index:1;width:100%;height:100%;margin:0;border:0;border-radius:0;outline:0;resize:none;overflow:hidden;background:none;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--blue);-webkit-appearance:none;appearance:none}
+.solo .sed textarea::selection{background:rgba(0,132,255,.22);color:transparent}
+.solo pre .ln:empty::before{content:"\200b"}
 .solo pre .ln{display:block;margin:0 -32px;padding:0 32px}
 .solo pre .ln.hl{background:rgba(0,132,255,.07);box-shadow:inset 2px 0 0 #0084FF}
 :root[data-mode=dark] .solo pre .ln.hl{background:rgba(86,173,255,.1);box-shadow:inset 2px 0 0 #56ADFF}
 .solo pre .k{color:#3B4453;font-weight:calc(500 + var(--fw))}.solo pre .s{color:#00875A}.solo pre .n{color:#D9480F}.solo pre .p{color:#7048E8}.solo pre .c{color:#949EAD;font-style:italic}.solo pre .sel{color:#0072DB}.solo pre .at{color:#C2255C}
 :root[data-mode=dark] .solo pre .k{color:#F1F3F7}:root[data-mode=dark] .solo pre .s{color:#63E6BE}:root[data-mode=dark] .solo pre .n{color:#FFA94D}:root[data-mode=dark] .solo pre .p{color:#B197FC}:root[data-mode=dark] .solo pre .c{color:#697383}:root[data-mode=dark] .solo pre .sel{color:#74C0FC}:root[data-mode=dark] .solo pre .at{color:#F783AC}
-.solo pre{margin:0;padding:32px;font:300 12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:calc(300 + var(--fw));color:var(--tx1);white-space:pre-wrap;word-break:break-all}
+.solo :is(pre,.sed textarea){box-sizing:border-box;margin:0;padding:32px;font:300 12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:calc(300 + var(--fw));letter-spacing:0;tab-size:2;white-space:pre-wrap;word-break:break-all}.solo pre{color:var(--tx1)}
 .ctl{position:absolute;left:15px;right:15px;bottom:15px;z-index:3;display:flex;align-items:center;gap:6px;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;--cb:#fff}
 :root[data-mode=dark] .ctl,:root[data-mode=dark] .inf{--cb:#2f3742}
 @media (hover:hover) and (pointer:fine){.card:hover .ctl,.card:focus-within .ctl{opacity:1;visibility:visible}}
@@ -1296,9 +1303,9 @@ body.is-solo .card.on .pop{left:0;right:0;top:112px}
 body.is-solo .card.on :is(.aic,.nrm){--z:1.1}
 body.is-solo .card.on :is(.snp,.stn){top:46px}body.is-solo .card.on .mdl{inset:50px 24px 187px}body.is-solo .card.on .swv i{height:calc(240px*var(--s))}
 .solo{margin-top:36px;gap:16px}.solo .sh2{margin-top:20px}.solo .sg{margin-top:-12px;font-size:13px;line-height:18px}
-.solo .sj{border-radius:24px}.solo .scp{top:19px;right:21px}
-.solo pre{max-height:428px;box-sizing:border-box;padding:20px;overflow-y:auto;-webkit-overflow-scrolling:touch}.solo pre .ln{margin:0 -20px;padding:0 20px}
-.solo pre::before{content:"";float:right;width:72px;height:30px}/* 첫 줄이 복사 버튼에 가리지 않게 */
+.solo .sj{border-radius:24px}.solo .sbt{top:19px;right:21px;gap:6px}
+.solo .sed{max-height:428px;overflow-y:auto;-webkit-overflow-scrolling:touch}.solo :is(pre,.sed textarea){padding:56px 20px 20px}.solo pre .ln{margin:0 -20px;padding:0 20px}
+.ios .solo .sed textarea{padding-left:17px;padding-right:17px}/* iOS 는 입력칸 안쪽에 3px 를 더 둠 */
 }
 @media (max-width:349px){:is(.citem,.asec) .mbr{display:none}}
 /* ===== 검색(피그마 409:15683, 411:19684, 은지 2026-12-29) ===== */
@@ -1354,7 +1361,7 @@ body.is-sch:not(.sch-res)::before{content:"";position:absolute;z-index:-1;top:-7
 .spk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px;margin:0;padding:0;list-style:none}
 .spk .citem{--hp:-8px;--hr:16px;gap:16px}.spk .citem p{display:none}.spk .citem .tx{gap:8px;min-width:0}
 .spk .citem .ct{font-size:14px;line-height:20px;font-weight:calc(500 + var(--fw));white-space:normal;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.spk .citem :is(.cth,.sth){order:-1;width:64px;height:64px;border-radius:14px}
+.spk .citem :is(.cth,.sth){order:-1;width:64px;height:64px;border-radius:12px}
 /* 검색 후 바탕: 탭 줄까지는 bgPrimary, 그 아래는 bgQuinary(은지 2026-12-29 20:05) */
 body.sch-res{background:#fbfcfd}:root[data-mode=dark] body.sch-res{background:#070708}
 body.sch-res::before{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:196px;background:var(--bg);transition:background-color .3s}
