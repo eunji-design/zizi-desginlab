@@ -1048,6 +1048,8 @@ body.is-art .nav .bar{border-bottom:0}
 #pmain{display:none}body.is-prm #imain{display:none}body.is-prm #pmain{display:block}
 html[lang=en] #tabP{display:none}
 .plist{max-width:656px}
+/* 프롬프트가 적어도 배너 위치를 콘텐츠 탭과 같게(은지 2026-12-31): 콘텐츠는 인기 콘텐츠 10개 높이 704 가 최소 높이 */
+@media (min-width:1101px){#pmain .plist{min-height:704px}}
 .pitems{display:flex;flex-direction:column;gap:14px;margin:0;padding:0;list-style:none}
 .pitem{display:flex;gap:18px;align-items:flex-start;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--card-p);box-shadow:0 4px 12px rgba(0,0,0,.04)}
 .pitem .tx{flex:1;min-width:0;letter-spacing:-.3px;color:var(--tx2);font-weight:calc(300 + var(--fw))}
