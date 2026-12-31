@@ -25,12 +25,12 @@ const page=(o)=>{let s=src;
  else if(o.head)s=meta(s,'og:type','article');
  s=sub(s,/<script type="application\/ld\+json">.*?<\/script>/,(o.head||'')+'<script type="application/ld+json">'+JSON.stringify(o.ld).replace(/</g,'\\u003c')+'</script>');
  s=sub(s,/<h1 class="sr">(.*?)<\/h1>/,'<p class="sr">'+NAME+'</p>');
- s=sub(s,'id="tabI" href="./"','id="tabI" href="'+BASE+'"');s=sub(s,'id="tabC" href="content/"','id="tabC" href="'+BASE+'content/"');s=sub(s,'<a href="content/" class="aback"','<a href="'+BASE+'content/" class="aback"');
+ s=sub(s,'id="tabI" href="./"','id="tabI" href="'+BASE+'"');s=sub(s,'id="tabC" href="content/"','id="tabC" href="'+BASE+'content/"');s=sub(s,'id="tabP" href="prompt/"','id="tabP" href="'+BASE+'prompt/"');s=sub(s,'<a href="content/" class="aback"','<a href="'+BASE+'content/" class="aback"');
  return s};
 /* 영어 페이지의 화면 문구 */
 const ENHTML=[['aria-label="zizi 메인으로"','aria-label="zizi home"'],['aria-label="라이트·다크 모드 전환"','aria-label="Switch light and dark mode"'],['id="sch" aria-label="검색"','id="sch" aria-label="Search"'],
  ['aria-label="메뉴"','aria-label="Menu"'],['>인터랙션</a>','>Interactions</a>'],['>콘텐츠</a>',' hreflang="ko">Articles (Korean)</a>'],['id="chips" role="group" aria-label="종류"','id="chips" role="group" aria-label="Type"'],
- ['id="smain" aria-label="검색"','id="smain" aria-label="Search"'],
+ ['>프롬프트</a>','>Prompts</a>'],['id="smain" aria-label="검색"','id="smain" aria-label="Search"'],
  [/전체 보기<\/a>\s*(?=<\/header>)/,'View all</a>\n  '],['aria-label="JSON 스펙"','aria-label="JSON spec"'],
  ['파란 배경의 motion 값만 구현에 쓰고, 나머지는 참고용이에요.','Use the motion values on the blue background to build it. The rest is for reference.'],
  ['움직임만 담긴 코드예요. <br class="mbr">클래스 이름을 원하는 요소에 붙여서 쓰세요.','Motion only. Add the class names to your own elements.'],
@@ -51,7 +51,7 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
 (async()=>{
  const srv=http.createServer((q,r)=>{const u=decodeURI(q.url.split('?')[0]).replace(BASE,'/');
   /* 아직 만들지 않은 content/ 주소도 원본 index.html 로 그린다 */
-  const f=/^\/(content\/.*)?$/.test(u)?'index.html':u;fs.readFile(path.join(DIR,f),(e,b)=>{r.writeHead(e?404:200,{'content-type':/\.jpg$/.test(f)?'image/jpeg':/\.png$/.test(f)?'image/png':'text/html'});r.end(b||'')})}).listen(0,'127.0.0.1');
+  const f=/^\/((content|prompt)\/.*)?$/.test(u)?'index.html':u;fs.readFile(path.join(DIR,f),(e,b)=>{r.writeHead(e?404:200,{'content-type':/\.jpg$/.test(f)?'image/jpeg':/\.png$/.test(f)?'image/png':'text/html'});r.end(b||'')})}).listen(0,'127.0.0.1');
  await new Promise(r=>srv.on('listening',r));
  const at='http://127.0.0.1:'+srv.address().port+BASE,b=await chromium.launch(),p=await b.newPage();
  await p.route(u=>!u.href.startsWith(at),r=>r.abort());
@@ -96,7 +96,7 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
  const day=new Date(Date.now()+324e5).toISOString().slice(0,10),u=(l,d)=>'  <url><loc>'+l+'</loc><lastmod>'+(d||day)+'</lastmod></url>\n';
  /* ---------- 인터랙션 페이지와 영어 페이지 ---------- */
  const old={};for(const m of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)/g))old[m[1]]=m[2];
- const before={};for(const d of['motion','en']){const w=x=>{for(const f of fs.existsSync(path.join(DIR,x))?fs.readdirSync(path.join(DIR,x),{withFileTypes:true}):[])f.isDirectory()?w(x+'/'+f.name):before[x+'/'+f.name]=read(x+'/'+f.name)};w(d);fs.rmSync(path.join(DIR,d),{recursive:true,force:true})}
+ const before={};for(const d of['motion','en','prompt']){const w=x=>{for(const f of fs.existsSync(path.join(DIR,x))?fs.readdirSync(path.join(DIR,x),{withFileTypes:true}):[])f.isDirectory()?w(x+'/'+f.name):before[x+'/'+f.name]=read(x+'/'+f.name)};w(d);fs.rmSync(path.join(DIR,d),{recursive:true,force:true})}
  let map='',n=0,A;
  /* 내용이 그대로인 페이지는 사이트맵 날짜도 그대로 둔다 */
  const put=(f,url,t)=>{write(f+'index.html',t);n++;map+=u(url,before[f+'index.html']==t?old[url]:day)};
@@ -122,6 +122,17 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
    s=fill(s,'<div class="grid" id="grid"></div>','<article class="card on"><div class="thumb"><p class="sr">'+esc(en?m.text:m.alt)+'</p></div></article>');
    s=sub(s,'<section class="solo" id="solo" hidden','<section class="solo" id="solo"');s=fill(s,'<pre id="soloJ"></pre>',m.json);s=fill(s,'<pre id="soloC"></pre>',m.css);
    put(f,url,s)}}
+ /* ---------- 프롬프트 목록과 상세(한국어만) ---------- */
+ {await p.goto('about:blank');await p.goto(at+'prompt/',{waitUntil:'load'});const Q=await p.evaluate(()=>zzPrompt()),PL=SITE+'prompt/',MAIN='<main class="wrap" id="pmain"></main>',
+   pick=x=>p.evaluate(x=>{const m=document.getElementById('pmain'),d=document.getElementById('pdet');if(x)return d.outerHTML;d.remove();return m.innerHTML},x);
+  const ds='데이터 확인, 뉴스 모으기, 글 옮기기, AI 챗봇 제작까지 반복되는 일을 AI에게 맡기는 프롬프트를 모았어요. 내 정보만 바꿔서 복사하거나 다운로드해 쓰세요.';
+  let s=slim(page({title:Q.title,desc:ds,url:PL,keywords:['AI 프롬프트','업무 자동화 프롬프트','프롬프트 모음',...Q.all.flatMap(q=>q.kw)].join(', '),
+   ld:{'@context':'https://schema.org','@graph':[{'@type':'CollectionPage',name:'AI 자동화 프롬프트 모음',description:ds,url:PL,inLanguage:'ko-KR',mainEntity:{'@type':'ItemList',numberOfItems:Q.all.length,itemListElement:Q.all.map((q,i)=>({'@type':'ListItem',position:i+1,name:q.t,url:PL+q.f+'/'}))}},crumb([NAME,SITE],['프롬프트',PL])]}}),{other:BASE+'en/'})[0];
+  s=sub(s,'<body>','<body class="is-prm">');put('prompt/',PL,fill(s,MAIN,await pick(0)));
+  for(const q of Q.all){const url=PL+q.f+'/';await p.goto(at+'prompt/'+q.f+'/',{waitUntil:'load'});
+   let s=slim(page({title:q.title,og:q.t,desc:desc(q.a),url,keywords:['AI 프롬프트',...q.kw].join(', '),head:' ',
+    ld:{'@context':'https://schema.org','@graph':[{'@type':'TechArticle',headline:q.t+' - AI 자동화 프롬프트',description:desc(q.a),url,mainEntityOfPage:url,inLanguage:'ko-KR',keywords:q.kw,image:SITE+'og-image.png',author:org,publisher:org},crumb([NAME,SITE],['프롬프트',PL],[q.t,url])]}}),{other:BASE+'en/'})[0];
+   s=sub(s,'<body>','<body class="is-prm is-pd">');put('prompt/'+q.f+'/',url,fill(s,MAIN,await pick(1)))}}
  write('assets/app.css',A[0]);write('assets/app.js',A[1]);
  for(const[f,r]of ICONS)fs.writeFileSync(path.join(DIR,'assets',f),Buffer.from(src.match(r)[0].match(/base64,([^"]*)/)[1],'base64'));
  write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+u(SITE)+u(L)+ART.map(a=>u(L+a.s+'/')).join('')+map+'</urlset>\n');

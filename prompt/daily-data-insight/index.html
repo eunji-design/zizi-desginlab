@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* 아이폰·아이패드: 카드 속 작은 입력칸을 눌러도 화면이 확대되지 않게. 두 손가락 확대는 iOS에서 그대로 됨. 안드로이드는 자동 확대가 없고 이 값이 손가락 확대를 막으므로 빼 둠 */
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1)){document.querySelector('meta[name=viewport]').content+=', maximum-scale=1';document.documentElement.classList.add('ios')}
+if(/Android|Linux|CrOS/.test(navigator.userAgent))document.documentElement.classList.add('lnx');
+if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('aos')</script>
+<title>데이터를 매일 원하는 채널로 발송 - AI 자동화 프롬프트 · zizi Design Lab</title>
+<meta name="description" content="매일 봐야 하는 데이터를 AI가 대신 읽고, 중요한 변화와 인사이트만 정리해서 원하는 채널로 보내주는 프롬프트예요. 연결 확인부터 기준 리포트 읽기, 메시지 형식, 매일 자동 실행까지 한 번에 요청할 수 있어요.">
+<meta name="keywords" content="AI 프롬프트, 데이터 자동화, 지표 리포트 자동화, 데이터 분석 프롬프트, AI 인사이트">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="zizi">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#13171c" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="zizi Design Lab">
+<meta property="og:title" content="데이터를 매일 원하는 채널로 발송">
+<meta property="og:description" content="매일 봐야 하는 데이터를 AI가 대신 읽고, 중요한 변화와 인사이트만 정리해서 원하는 채널로 보내주는 프롬프트예요. 연결 확인부터 기준 리포트 읽기, 메시지 형식, 매일 자동 실행까지 한 번에 요청할 수 있어요.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="데이터를 매일 원하는 채널로 발송">
+<meta name="twitter:description" content="매일 봐야 하는 데이터를 AI가 대신 읽고, 중요한 변화와 인사이트만 정리해서 원하는 채널로 보내주는 프롬프트예요. 연결 확인부터 기준 리포트 읽기, 메시지 형식, 매일 자동 실행까지 한 번에 요청할 수 있어요.">
+<link rel="icon" type="image/svg+xml" href="/zizi-designlab/assets/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/zizi-designlab/assets/icon-32.png">
+<link rel="apple-touch-icon" href="/zizi-designlab/assets/apple-touch-icon.png">
+<link rel="canonical" href="https://eunji-design.github.io/zizi-designlab/prompt/daily-data-insight/">
+<meta property="og:url" content="https://eunji-design.github.io/zizi-designlab/prompt/daily-data-insight/">
+<meta property="og:image" content="https://eunji-design.github.io/zizi-designlab/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="zizi 로고 캐릭터와 zizi 글자">
+<meta name="twitter:image" content="https://eunji-design.github.io/zizi-designlab/og-image.png">
+ <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"데이터를 매일 원하는 채널로 발송 - AI 자동화 프롬프트","description":"매일 봐야 하는 데이터를 AI가 대신 읽고, 중요한 변화와 인사이트만 정리해서 원하는 채널로 보내주는 프롬프트예요. 연결 확인부터 기준 리포트 읽기, 메시지 형식, 매일 자동 실행까지 한 번에 요청할 수 있어요.","url":"https://eunji-design.github.io/zizi-designlab/prompt/daily-data-insight/","mainEntityOfPage":"https://eunji-design.github.io/zizi-designlab/prompt/daily-data-insight/","inLanguage":"ko-KR","keywords":["데이터 자동화","지표 리포트 자동화","데이터 분석 프롬프트","AI 인사이트"],"image":"https://eunji-design.github.io/zizi-designlab/og-image.png","author":{"@type":"Organization","name":"zizi Design Lab","url":"https://eunji-design.github.io/zizi-designlab/","logo":{"@type":"ImageObject","url":"https://eunji-design.github.io/zizi-designlab/og-image.png"}},"publisher":{"@type":"Organization","name":"zizi Design Lab","url":"https://eunji-design.github.io/zizi-designlab/","logo":{"@type":"ImageObject","url":"https://eunji-design.github.io/zizi-designlab/og-image.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"zizi Design Lab","item":"https://eunji-design.github.io/zizi-designlab/"},{"@type":"ListItem","position":2,"name":"프롬프트","item":"https://eunji-design.github.io/zizi-designlab/prompt/"},{"@type":"ListItem","position":3,"name":"데이터를 매일 원하는 채널로 발송","item":"https://eunji-design.github.io/zizi-designlab/prompt/daily-data-insight/"}]}]}</script>
+<meta name="claude:search" content="디자인 애니메이션과 인터랙션 데모를 카드 갤러리로 모아 둔 웹사이트입니다. 종류별 칩 필터와 자동완성 검색으로 찾고, 카드 안의 데모를 직접 만져보며, 호버하면 나오는 JSON 버튼으로 애니메이션 값을 복사합니다. 시스템 설정에 따라 라이트와 다크 모드가 바뀌고 전용 마우스 커서를 씁니다. 인터랙션 레퍼런스, 모션 라이브러리, UI 마이크로 인터랙션 모음.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="/zizi-designlab/assets/app.css?v=5d2d39c9">
+</head>
+<body class="is-prm is-pd">
+<header class="nav" id="nav">
+  <div class="bar"><div class="wrap">
+    <div class="brand"><button class="logo" id="logo" aria-label="zizi 메인으로"></button><i class="sep" aria-hidden="true"></i><span class="lab">Design Lab</span></div>
+    <div class="nr"><button class="mode" id="mode" aria-label="라이트·다크 모드 전환"></button><button class="sch" id="sch" aria-label="검색"></button></div>
+  </div></div>
+  <div class="shade"></div>
+  <nav class="tabs" aria-label="메뉴"><div class="wrap"><a class="tab" id="tabI" href="/zizi-designlab/">인터랙션</a><a class="tab" id="tabC" href="/zizi-designlab/content/">콘텐츠</a><a class="tab" id="tabP" href="/zizi-designlab/prompt/">프롬프트</a><i class="tulw" aria-hidden="true"><i class="tul" id="tul"></i></i></div></nav>
+<a href="/zizi-designlab/" class="solo-back" id="soloBack"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.1728 3.99408C10.4982 4.31951 10.4982 4.84715 10.1728 5.17259L6.17867 9.16667L15.8335 9.16667C16.2937 9.16667 16.6668 9.53976 16.6668 10C16.6668 10.4602 16.2937 10.8333 15.8335 10.8333L6.17867 10.8333L10.1728 14.8274C10.4982 15.1528 10.4982 15.6805 10.1728 16.0059C9.84731 16.3314 9.31968 16.3314 8.99424 16.0059L3.57757 10.5893C3.42129 10.433 3.3335 10.221 3.3335 10C3.3335 9.77899 3.42129 9.56702 3.57757 9.41074L8.99424 3.99408C9.31968 3.66864 9.84732 3.66864 10.1728 3.99408Z" fill="currentColor"/></svg>전체 보기</a>
+</header>
+<div class="aprog" aria-hidden="true"><i id="aprog"></i></div>
+
+<main class="wrap" id="imain">
+  <p class="sr">zizi Design Lab</p>
+  <div class="tools">
+    <div class="chips" id="chips" role="group" aria-label="종류"></div>
+  </div>
+  <h2 class="solo-t" id="soloT"></h2><p class="solo-c" id="soloI" hidden></p>
+  <div class="grid" id="grid"></div>
+  <section class="solo" id="solo" hidden aria-label="JSON 스펙"><h2>JSON</h2><p class="sg">파란 배경의 motion 값만 구현에 쓰고, 나머지는 참고용이에요.</p><div class="sj"><div class="sbt"><button class="scp" id="soloCopy"></button><button class="scp" id="soloJR"></button></div><div class="sed"><pre id="soloJ"></pre><textarea id="soloJE" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div></div><h2 class="sh2">CSS</h2><p class="sg">움직임만 담긴 코드예요. <br class="mbr">클래스 이름을 원하는 요소에 붙여서 쓰세요.</p><div class="sj"><div class="sbt"><button class="scp" id="soloCssCopy"></button><button class="scp" id="soloCR"></button></div><div class="sed"><pre id="soloC"></pre><textarea id="soloCE" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea></div></div></section>
+</main>
+
+<main class="wrap" id="cmain" aria-label="콘텐츠">
+  <div class="ctools">
+    <div class="chips" id="cchips" role="group" aria-label="태그"></div>
+  </div>
+  <div class="cbody">
+    <section class="clist"><section class="crec" id="crec" aria-labelledby="crecT"><p class="ch2" id="crecT">추천 콘텐츠</p><ul class="citems" id="crecL"></ul></section><h1 class="ch2" id="ctit"></h1>
+      <div class="cbar"><span id="ccnt"></span><div class="csort" id="csort"><button type="button" aria-haspopup="listbox" aria-expanded="false"><span>최신 순</span><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3.56809 6.12821C3.16049 5.67826 3.47976 4.95825 4.08687 4.95825H9.91295C10.5201 4.95825 10.8393 5.67826 10.4317 6.12821L7.5187 9.3439C7.24084 9.65062 6.75898 9.65062 6.48112 9.3439L3.56809 6.12821Z" fill="currentColor"/></svg></button><ul role="listbox"><li role="option" data-v="new" aria-selected="true">최신 순</li><li role="option" data-v="pop" aria-selected="false">인기 순</li></ul></div></div>
+      <ul class="citems" id="citems"></ul><nav class="pgn" id="cpgn" aria-label="페이지" hidden></nav></section>
+    <span class="cdiv" aria-hidden="true"></span>
+    <aside class="cpop" aria-labelledby="cpopT"><h2 class="ch2" id="cpopT"></h2><ol id="cpopL"></ol></aside>
+  </div>
+</main>
+<main class="wrap" id="pmain"><article id="pdet"><header class="pdh"><span class="pfd" aria-hidden="true" style="--t:#0184ff;--a:#4a50fe;--b:#0084ff"><svg viewBox="0 0 72 72" aria-hidden="true" focusable="false"><defs><linearGradient id="pfda" gradientUnits="userSpaceOnUse" x1="36" y1="13" x2="36" y2="31.5"><stop stop-color="#54adfe"></stop><stop offset="1" stop-color="#013362"></stop></linearGradient></defs><path d="M9 22C9 17.5817 12.5817 14 17 14H21.099C21.7404 14 22.3776 14.1028 22.9865 14.3046L30.1482 16.678C30.757 16.8798 31.3942 16.9826 32.0356 16.9826H55C59.4183 16.9826 63 20.5643 63 24.9826V52C63 56.4183 59.4183 60 55 60H17C12.5817 60 9 56.4183 9 52Z" fill="url(#pfda)"></path></svg><span class="ppr"><span class="sheet"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></span></span><span class="glass"><svg viewBox="0 0 72 72" aria-hidden="true" focusable="false"><defs><linearGradient id="pfdb" gradientUnits="userSpaceOnUse" x1="36" y1="13" x2="36" y2="31.5"><stop stop-color="#54adfe"></stop><stop offset="1" stop-color="#013362"></stop></linearGradient></defs><path d="M9 22C9 17.5817 12.5817 14 17 14H21.099C21.7404 14 22.3776 14.1028 22.9865 14.3046L30.1482 16.678C30.757 16.8798 31.3942 16.9826 32.0356 16.9826H55C59.4183 16.9826 63 20.5643 63 24.9826V52C63 56.4183 59.4183 60 55 60H17C12.5817 60 9 56.4183 9 52Z" fill="url(#pfdb)"></path></svg><span class="ppr"><span class="sheet"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></span></span></span><span class="front"><b>Data</b></span><span class="shine"></span></span><div><h1>데이터를 매일 원하는 채널로 발송</h1><p>매일 찾아보기 불편했다면, 이제 매일 받아보세요.</p></div></header><div class="pdo"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="7.25" stroke="currentColor" stroke-width="1.5"></circle><path d="M9 8.25v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><circle cx="9" cy="5.6" r=".95" fill="currentColor"></circle></svg><p><b>앱 연결과 예약 실행이 되는 AI에서 사용해 주세요.</b>지원하지 않는 AI에서는 매일 자동으로 실행되지 않아요.</p></div><section class="pds"><h2>자세한 설명</h2><p>매일 봐야 하는 데이터를 AI가 대신 읽고, 중요한 변화와 인사이트만 정리해서 원하는 채널로 보내주는 프롬프트예요.</p><p>연결 확인부터 기준 리포트 읽기, 메시지 형식, 매일 자동 실행까지 한 번에 요청할 수 있어요. 받은 메시지에 답글을 남기면 볼 차트를 바꾸거나, 내 의견을 다음 분석에 반영할 수 있어요.</p></section><section class="pds"><h2>이런 분에게 좋아요</h2><ul><li>매일 분석 서비스에 들어가 숫자를 확인하는 분</li><li>숫자는 보는데, 무엇이 달라졌는지 정리하기 번거로운 분</li><li>팀에 공유할 지표를 매번 손으로 옮겨 적는 분</li></ul></section><section class="pds"><h2>변경 가능한 내용</h2><p class="pdn">적으면 아래 프롬프트에 바로 들어가요. 비워 두어도 괜찮아요.</p><div class="pdf"><label>분석 서비스<input type="text" autocomplete="off" data-v="0" placeholder="예: Amplitude, GA4" value="" class="fc"></label><label>받는 채널<input type="text" autocomplete="off" data-v="1" placeholder="예: 업무용 메신저, 이메일" value="" class="fc"></label><label>기준 차트·리포트<input type="text" autocomplete="off" data-v="2" placeholder="차트나 리포트 주소" value="" class="fc"></label><label>받는 시각<input type="text" autocomplete="off" data-v="3" placeholder="매일 오전 9시(한국 시간)" value="" class="fc"></label></div></section><section class="pds"><h2>프롬프트</h2><div class="pdx"><div class="pdb"><button type="button"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M8.75 8.75V9.91667H2.91667V8.75H8.75ZM8.75 2.91667H2.91667V9.91667L2.79761 9.9104C2.24837 9.85472 1.81195 9.4183 1.75627 8.86906L1.75 8.75V2.91667C1.75 2.27233 2.27233 1.75 2.91667 1.75H8.75C9.39433 1.75 9.91667 2.27233 9.91667 2.91667V8.75C9.91667 9.35413 9.45745 9.85075 8.86906 9.9104L8.75 9.91667V2.91667Z" fill="currentColor"></path><path d="M4.08331 10.5V9.79993H5.24998V10.5C5.24998 10.8222 5.51115 11.0834 5.83331 11.0834H10.5C10.8221 11.0834 11.0833 10.8222 11.0833 10.5V5.83337C11.0833 5.51121 10.8221 5.25004 10.5 5.25004H9.04165V4.08337H10.5C11.4665 4.08337 12.25 4.86688 12.25 5.83337V10.5C12.25 11.4665 11.4665 12.25 10.5 12.25H5.83331C4.86681 12.25 4.08331 11.4665 4.08331 10.5Z" fill="currentColor"></path></svg>복사</button><button type="button"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path transform="translate(2 2)" fill-rule="evenodd" clip-rule="evenodd" d="M 0.667 7.619 C 1.035 7.619 1.333 7.917 1.333 8.286 L 1.333 10.619 L 10.667 10.619 L 10.667 8.286 C 10.667 7.917 10.965 7.619 11.333 7.619 C 11.702 7.619 12 7.917 12 8.286 L 12 11.286 C 12 11.654 11.702 11.952 11.333 11.952 L 0.667 11.952 C 0.298 11.952 0 11.654 0 11.286 L 0 8.286 C 0 7.917 0.298 7.619 0.667 7.619 Z M 6 0 C 5.632 0 5.333 0.298 5.333 0.667 L 5.333 6.676 L 3.471 4.814 C 3.211 4.554 2.789 4.554 2.529 4.814 C 2.268 5.075 2.268 5.497 2.529 5.757 L 5.529 8.757 C 5.654 8.882 5.823 8.952 6 8.952 C 6.177 8.952 6.346 8.882 6.471 8.757 L 9.471 5.757 C 9.732 5.497 9.732 5.075 9.471 4.814 C 9.211 4.554 8.789 4.554 8.529 4.814 L 6.667 6.676 L 6.667 0.667 C 6.667 0.298 6.368 0 6 0 Z" fill="currentColor"></path></svg>다운로드</button></div><pre>매일 분석 지표 인사이트를 내가 원하는 채널로 받고 싶어. 아래 순서대로 진행해줘.
+
+[0단계: 연결 확인과 도움]
+- 분석 서비스, 받는 채널, 기준 차트·리포트가 비어 있으면 먼저 나에게 하나씩 물어봐줘.
+- 분석 서비스: <mark>{분석 서비스}</mark>
+- 받는 채널: <mark>{메시지를 받을 채널, 예: 업무용 메신저, 이메일}</mark>
+- 먼저 <mark>{분석 서비스}</mark>와 <mark>{받는 채널}</mark> 커넥터가 연결돼 있는지 확인해줘.
+- 연결이 안 돼 있으면 연결 카드를 띄워주고, 내가 해야 할 일을 한 줄씩 안내해줘.
+- <mark>{분석 서비스}</mark> 전용 커넥터가 없으면 대안을 추천해줘.
+  (예: GA4는 Windsor.ai·Supermetrics 같은 통합 커넥터, 커넥터가 아예 없으면 CSV 내보내기나 리포트 공유 링크)
+- 연결되면 프로젝트 목록과 최근 이벤트·지표를 읽어서, 데이터가 제대로 들어오는지 알려줘.
+
+[1단계: 기준 리포트]
+- 기준 차트·리포트: <mark>{차트·리포트 URL}</mark>
+- URL을 읽어 지표 이름, 단계(이벤트), 필터, 기간 구성을 파악해줘. 읽을 수 없으면 구성을 나에게 물어봐줘.
+
+[2단계: 매일 실행되는 예약 작업]
+- 발송 시각: <mark>매일 오전 9시(한국 시간)</mark>. 모든 날짜는 한국 시간(Asia/Seoul) 절대 날짜로 조회 (UTC 상대 기간을 쓰면 하루 밀림)
+- 받는 곳: <mark>{받는 채널}</mark>에서 나에게만 (다른 채널·사람에게 절대 보내지 않기)
+- 차트 목록(charts.md)과 인사이트 학습 메모(learnings.md)는 프로젝트 파일에 저장하고, 차트마다 메시지 1개씩, 텍스트만
+- 알림 메시지에 단 답글 처리(다음 날 실행 때, 답글을 읽을 수 없는 채널이면 다른 방법을 알려주기):
+  - `추가 차트URL` → 그 차트 추가
+  - `삭제` → 그 차트 제외
+  - 그 외 답글 → 내 인사이트 메모로 learnings.md에 저장하고 다음 분석에 반영
+  - 처리 결과는 다음 날 첫 메시지 맨 위에 한 줄씩
+- 먼저 실제 데이터로 테스트 메시지를 <mark>{받는 채널}</mark>로 보내줘
+- 예약 작업 프롬프트는 서비스·회사가 바뀌어도 [설정값]만 고치면 되게 만들어줘
+
+[메시지 형식: 아래 그대로, 굵게·이모지·빈 줄 위치 유지, 구분선 금지]
+
+**{지표 이름}** _(M/D까지 최근 30일 누적)_
+
+📊 **전환율 : N%**
+
+- {단계 1 이벤트명} : 100%(N명) [N명 증가/감소]
+- {단계 2 이벤트명} : N%(N명) [N%p 증가/감소]
+- {단계 3 이벤트명} : N%(N명) [N%p 증가/감소]
+
+- 지표 대비는 일주일 전 누적 기준
+
+💡 **Insight : 세 기간을 종합한 총 인사이트 한 문장**
+
+- Daily : N% (전일 N% 대비 ±N%p), 핵심 한 마디
+- Monthly : N% (이전 30일 N% 대비 ±N%p)
+- Weekly : N% (전주 N% 대비 ±N%p)
+
+⚙️ **이벤트 설정** (추가, 삭제를 원하는 경우 답글로 입력)
+
+- 추가 : `추가 차트URL`
+- 삭제 : `삭제`
+- 그 외 답글은 인사이트 메모로 학습해 다음 분석에 반영
+
+[규칙]
+- M/D = 어제 날짜(한국 시간)
+- 맨 위 전환율 = 최근 30일 누적 토탈 전환율(첫 단계 → 마지막 단계)
+- 단계별 = 최근 30일 누적, % 먼저 쓰고 괄호에 인원, %는 바로 앞 단계 대비(첫 단계 100%)
+- [변화] = 일주일 전 누적(8일 전까지의 30일) 대비. 첫 단계는 인원, 나머지는 %p. 변화가 없거나 일주일 전 데이터가 없으면 괄호째 생략
+- "지표 대비는 일주일 전 누적 기준" 줄은 문구 그대로, 덧붙이는 설명 금지
+- Daily/Monthly/Weekly = 각 기간 값. 비교 기간 데이터가 없으면 괄호만 빼고 값만 ("이전 데이터 없음" 문구 금지)
+- 퍼널이 아닌 차트는 "전환율" 자리에 핵심 지표를 쓴다
+  - MAU/DAU: "MAU : N명", 세부 항목은 DAU 평균·신규 사용자 등 2~3개
+  - 리텐션: "리텐션 : N%", 세부 항목은 Day 1 / Day 7 / Day 30
+  - 그 외(설치 수, 세션 수 등): 핵심 지표 1개 + 세부 지표 2~3개, [변화] 규칙 동일
+- 인사이트는 숫자로 확인한 사실만, 추측 금지. learnings.md의 내 메모를 먼저 읽고 반영
+</pre></div></section><section class="pds"><h2>세팅 가이드</h2><p class="pdn">AI가 도와주면서 아래 순서대로 진행해요.</p><div class="pdo"><svg viewBox="0 0 18 18" fill="none" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="7.25" stroke="currentColor" stroke-width="1.5"></circle><path d="M9 8.25v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path><circle cx="9" cy="5.6" r=".95" fill="currentColor"></circle></svg><p><b>앱 연결과 예약 실행이 되는 AI에서 사용해 주세요.</b>지원하지 않는 AI에서는 매일 자동으로 실행되지 않아요.</p></div><ol class="pdg"><li><h3>프롬프트 붙여넣기</h3><p>위 프롬프트를 복사해서 AI 대화창에 붙여넣어요. 비워 둔 내용은 AI가 물어봐요.</p></li><li><h3>분석 서비스와 채널 연결하기</h3><p>AI가 연결 상태를 확인하고 필요한 연결을 안내해요. 로그인과 허용은 직접 눌러 주세요.</p></li><li><h3>기준 리포트 알려주기</h3><p>매일 보고 싶은 차트나 리포트 주소를 전달하면, AI가 지표와 기간을 읽고 정리해요.</p></li><li><h3>테스트 메시지 확인하기</h3><p>AI가 실제 데이터로 메시지를 한 번 보내요. 숫자와 형식이 맞는지 확인해 주세요.</p></li><li><h3>자동 발송 시작하기</h3><p>확인이 끝나면 AI가 예약을 걸어요. 다음부터는 받아보기만 하면 돼요.</p></li></ol></section></article></main>
+<main class="wrap" id="smain" aria-label="검색"></main>
+<div id="art">
+  <header class="ahero"><img class="acv" id="acv" alt="" width="1280" height="853" hidden><span class="wv"></span><div class="wrap">
+    <a href="/zizi-designlab/content/" class="aback" id="aback"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.1728 3.99408C10.4982 4.31951 10.4982 4.84715 10.1728 5.17259L6.17867 9.16667L15.8335 9.16667C16.2937 9.16667 16.6668 9.53976 16.6668 10C16.6668 10.4602 16.2937 10.8333 15.8335 10.8333L6.17867 10.8333L10.1728 14.8274C10.4982 15.1528 10.4982 15.6805 10.1728 16.0059C9.84731 16.3314 9.31968 16.3314 8.99424 16.0059L3.57757 10.5893C3.42129 10.433 3.3335 10.221 3.3335 10C3.3335 9.77899 3.42129 9.56702 3.57757 9.41074L8.99424 3.99408C9.31968 3.66864 9.84732 3.66864 10.1728 3.99408Z" fill="currentColor"/></svg>전체 보기</a>
+    <div class="aacts"><button type="button" class="lk" id="alk" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path class="ho" d="M6.67444 2.91667C6.68151 2.91664 6.68858 2.91663 6.69566 2.91663C8.00901 2.91663 9.17065 3.48606 10.0379 4.29937C10.8753 3.49964 11.9891 2.91663 13.3045 2.91663C16.1214 2.91663 18.3334 5.252 18.3334 8.04422C18.3334 9.19408 17.9612 10.2609 17.3284 11.1204C16.1152 12.7806 14.4384 14.617 11.2394 16.7063C10.4697 17.209 9.46528 17.209 8.69562 16.7063L8.68459 16.6991L8.67378 16.6915C8.6343 16.664 8.59454 16.6361 8.55453 16.6079C5.48438 14.57 3.85496 12.7397 2.67168 11.1203C2.0389 10.2608 1.66675 9.19404 1.66675 8.04422C1.66675 5.26575 3.85697 2.93964 6.65408 2.9168V2.91663C6.66088 2.91663 6.66766 2.91664 6.67444 2.91667ZM6.67417 4.59662C4.8939 4.6086 3.38369 6.10823 3.38369 8.04422C3.38369 8.83666 3.63961 9.56132 4.06556 10.1395L4.06755 10.1422L4.06754 10.1422C4.26434 10.4115 4.47479 10.6879 4.70489 10.9713L4.71338 10.9651C5.73057 12.2921 7.81099 14.0125 9.53816 15.2308C9.59484 15.2684 9.65205 15.306 9.70981 15.3438C9.89247 15.4335 10.1133 15.4219 10.2862 15.3091C13.3052 13.3373 14.8341 11.6457 15.9326 10.1422L15.9346 10.1395C16.3605 9.56132 16.6165 8.83666 16.6165 8.04422C16.6165 6.10044 15.0941 4.59654 13.3045 4.59654C12.335 4.59654 11.4474 5.14418 10.7939 5.99687C10.4049 6.50431 9.63573 6.48266 9.26625 5.98484C8.94703 5.55473 7.99859 4.60614 6.67417 4.59662Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/><path class="hf" d="M10.0379 4.29937C10.8753 3.49964 11.9891 2.91663 13.3045 2.91663C16.1214 2.91663 18.3334 5.252 18.3334 8.04422C18.3334 9.19408 17.9612 10.2609 17.3284 11.1204C16.1152 12.7806 14.4384 14.617 11.2394 16.7063C10.4697 17.209 9.46528 17.209 8.69562 16.7063C5.48438 14.57 3.85496 12.7397 2.67168 11.1203C2.0389 10.2608 1.66675 9.19404 1.66675 8.04422C1.66675 5.26575 3.85697 2.93964 6.69566 2.91663C8.00901 2.91663 9.17065 3.48606 10.0379 4.29937Z" fill="#FF3B3B"/></svg><span id="alkN">0</span></button><button type="button" id="ashr" aria-label="링크 공유"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="s-i" d="M15.3371 7.66291C15.7032 8.02903 16.2968 8.02903 16.6629 7.66291C17.029 7.2968 17.029 6.7032 16.6629 6.33709L12.6629 2.33709C12.2968 1.97097 11.7032 1.97097 11.3371 2.33709L7.33709 6.33709C6.97097 6.7032 6.97097 7.29679 7.33709 7.66291C7.7032 8.02903 8.2968 8.02903 8.66291 7.66291L11 5.32582L11 15C11 15.5523 11.4477 16 12 16C12.5523 16 13 15.5523 13 15L13 5.32583L15.3371 7.66291Z M5 11C5.55228 11 6 11.4477 6 12V19C6 19.5523 6.44772 20 7 20H17C17.5523 20 18 19.5523 18 19V12C18 11.4477 18.4477 11 19 11C19.5523 11 20 11.4477 20 12V19C20 20.6569 18.6569 22 17 22H7C5.34315 22 4 20.6569 4 19V12C4 11.4477 4.44772 11 5 11Z"/><path class="s-a" fill-rule="evenodd" clip-rule="evenodd" d="M16.8833 2C14.8911 2 13.2761 3.64288 13.2761 5.66945C13.2761 6.07694 13.3414 6.46892 13.4619 6.83516L8.81438 9.56471C8.4236 9.11587 7.93841 8.78145 7.40791 8.57482C7.00439 8.41606 6.56577 8.329 6.10716 8.329C4.11497 8.329 2.5 9.97188 2.5 11.9984C2.5 13.7785 3.74599 15.2626 5.39919 15.5972C6.23139 15.7692 7.12629 15.6446 7.91955 15.1787C8.11663 15.063 8.29892 14.9312 8.46573 14.7859L13.3469 17.6527C13.193 18.4844 13.3196 19.3742 13.7683 20.1647C14.7644 21.9198 16.9705 22.5211 18.6958 21.5078C20.4211 20.4945 21.0122 18.2503 20.0161 16.4953C19.02 14.7402 16.8139 14.1389 15.0886 15.1522C14.7417 15.3559 14.4407 15.6094 14.1892 15.8987L9.53652 13.1661C9.73026 12.5768 9.77716 11.9395 9.66082 11.3162L14.5341 8.45412C15.1652 9.00562 15.986 9.33889 16.8833 9.33889C18.8755 9.33889 20.4904 7.69601 20.4904 5.66945C20.4904 3.64288 18.8755 2 16.8833 2ZM15.2259 5.66945C15.2259 4.73829 15.968 3.98347 16.8833 3.98347C17.7986 3.98347 18.5406 4.73829 18.5406 5.66945C18.5406 6.6006 17.7986 7.35542 16.8833 7.35542C15.968 7.35542 15.2259 6.6006 15.2259 5.66945ZM6.63594 10.4001C6.20296 10.2548 5.71324 10.2907 5.2873 10.5409C4.49457 11.0065 4.22298 12.0376 4.68063 12.8439C4.91774 13.2617 5.30409 13.5372 5.73163 13.641C5.85229 13.6694 5.978 13.6844 6.10716 13.6844C7.02247 13.6844 7.7645 12.9296 7.7645 11.9984C7.7645 11.2554 7.29197 10.6246 6.63594 10.4001ZM18.3275 17.487C17.8699 16.6806 16.8563 16.4043 16.0635 16.8699C15.2708 17.3355 14.9992 18.3666 15.4569 19.173C15.9145 19.9793 16.9281 20.2556 17.7209 19.79C18.5136 19.3245 18.7852 18.2933 18.3275 17.487Z"/></svg></button></div>
+    <div class="ahd"><div class="atags" id="atags"></div><div><h1 id="atit"></h1><div class="amt"><span id="aed"></span><time id="adate"></time><i></i><span id="amin"></span></div></div></div>
+  </div></header>
+  <article class="abody" id="abody"></article>
+  <section class="arel" id="arel" aria-labelledby="arelT" hidden><h2 id="arelT">관련 콘텐츠</h2><ul class="citems" id="arelL"></ul></section>
+  <div class="aside" id="aside"><button type="button" class="lk" id="alk2" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path class="ho" d="M6.67444 2.91667C6.68151 2.91664 6.68858 2.91663 6.69566 2.91663C8.00901 2.91663 9.17065 3.48606 10.0379 4.29937C10.8753 3.49964 11.9891 2.91663 13.3045 2.91663C16.1214 2.91663 18.3334 5.252 18.3334 8.04422C18.3334 9.19408 17.9612 10.2609 17.3284 11.1204C16.1152 12.7806 14.4384 14.617 11.2394 16.7063C10.4697 17.209 9.46528 17.209 8.69562 16.7063L8.68459 16.6991L8.67378 16.6915C8.6343 16.664 8.59454 16.6361 8.55453 16.6079C5.48438 14.57 3.85496 12.7397 2.67168 11.1203C2.0389 10.2608 1.66675 9.19404 1.66675 8.04422C1.66675 5.26575 3.85697 2.93964 6.65408 2.9168V2.91663C6.66088 2.91663 6.66766 2.91664 6.67444 2.91667ZM6.67417 4.59662C4.8939 4.6086 3.38369 6.10823 3.38369 8.04422C3.38369 8.83666 3.63961 9.56132 4.06556 10.1395L4.06755 10.1422L4.06754 10.1422C4.26434 10.4115 4.47479 10.6879 4.70489 10.9713L4.71338 10.9651C5.73057 12.2921 7.81099 14.0125 9.53816 15.2308C9.59484 15.2684 9.65205 15.306 9.70981 15.3438C9.89247 15.4335 10.1133 15.4219 10.2862 15.3091C13.3052 13.3373 14.8341 11.6457 15.9326 10.1422L15.9346 10.1395C16.3605 9.56132 16.6165 8.83666 16.6165 8.04422C16.6165 6.10044 15.0941 4.59654 13.3045 4.59654C12.335 4.59654 11.4474 5.14418 10.7939 5.99687C10.4049 6.50431 9.63573 6.48266 9.26625 5.98484C8.94703 5.55473 7.99859 4.60614 6.67417 4.59662Z" fill-rule="evenodd" clip-rule="evenodd" fill="currentColor"/><path class="hf" d="M10.0379 4.29937C10.8753 3.49964 11.9891 2.91663 13.3045 2.91663C16.1214 2.91663 18.3334 5.252 18.3334 8.04422C18.3334 9.19408 17.9612 10.2609 17.3284 11.1204C16.1152 12.7806 14.4384 14.617 11.2394 16.7063C10.4697 17.209 9.46528 17.209 8.69562 16.7063C5.48438 14.57 3.85496 12.7397 2.67168 11.1203C2.0389 10.2608 1.66675 9.19404 1.66675 8.04422C1.66675 5.26575 3.85697 2.93964 6.69566 2.91663C8.00901 2.91663 9.17065 3.48606 10.0379 4.29937Z" fill="#FF3B3B"/></svg><span id="alkN2">0</span></button><button type="button" id="ashr2"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="s-i" d="M15.3371 7.66291C15.7032 8.02903 16.2968 8.02903 16.6629 7.66291C17.029 7.2968 17.029 6.7032 16.6629 6.33709L12.6629 2.33709C12.2968 1.97097 11.7032 1.97097 11.3371 2.33709L7.33709 6.33709C6.97097 6.7032 6.97097 7.29679 7.33709 7.66291C7.7032 8.02903 8.2968 8.02903 8.66291 7.66291L11 5.32582L11 15C11 15.5523 11.4477 16 12 16C12.5523 16 13 15.5523 13 15L13 5.32583L15.3371 7.66291Z M5 11C5.55228 11 6 11.4477 6 12V19C6 19.5523 6.44772 20 7 20H17C17.5523 20 18 19.5523 18 19V12C18 11.4477 18.4477 11 19 11C19.5523 11 20 11.4477 20 12V19C20 20.6569 18.6569 22 17 22H7C5.34315 22 4 20.6569 4 19V12C4 11.4477 4.44772 11 5 11Z"/><path class="s-a" fill-rule="evenodd" clip-rule="evenodd" d="M16.8833 2C14.8911 2 13.2761 3.64288 13.2761 5.66945C13.2761 6.07694 13.3414 6.46892 13.4619 6.83516L8.81438 9.56471C8.4236 9.11587 7.93841 8.78145 7.40791 8.57482C7.00439 8.41606 6.56577 8.329 6.10716 8.329C4.11497 8.329 2.5 9.97188 2.5 11.9984C2.5 13.7785 3.74599 15.2626 5.39919 15.5972C6.23139 15.7692 7.12629 15.6446 7.91955 15.1787C8.11663 15.063 8.29892 14.9312 8.46573 14.7859L13.3469 17.6527C13.193 18.4844 13.3196 19.3742 13.7683 20.1647C14.7644 21.9198 16.9705 22.5211 18.6958 21.5078C20.4211 20.4945 21.0122 18.2503 20.0161 16.4953C19.02 14.7402 16.8139 14.1389 15.0886 15.1522C14.7417 15.3559 14.4407 15.6094 14.1892 15.8987L9.53652 13.1661C9.73026 12.5768 9.77716 11.9395 9.66082 11.3162L14.5341 8.45412C15.1652 9.00562 15.986 9.33889 16.8833 9.33889C18.8755 9.33889 20.4904 7.69601 20.4904 5.66945C20.4904 3.64288 18.8755 2 16.8833 2ZM15.2259 5.66945C15.2259 4.73829 15.968 3.98347 16.8833 3.98347C17.7986 3.98347 18.5406 4.73829 18.5406 5.66945C18.5406 6.6006 17.7986 7.35542 16.8833 7.35542C15.968 7.35542 15.2259 6.6006 15.2259 5.66945ZM6.63594 10.4001C6.20296 10.2548 5.71324 10.2907 5.2873 10.5409C4.49457 11.0065 4.22298 12.0376 4.68063 12.8439C4.91774 13.2617 5.30409 13.5372 5.73163 13.641C5.85229 13.6694 5.978 13.6844 6.10716 13.6844C7.02247 13.6844 7.7645 12.9296 7.7645 11.9984C7.7645 11.2554 7.29197 10.6246 6.63594 10.4001ZM18.3275 17.487C17.8699 16.6806 16.8563 16.4043 16.0635 16.8699C15.2708 17.3355 14.9992 18.3666 15.4569 19.173C15.9145 19.9793 16.9281 20.2556 17.7209 19.79C18.5136 19.3245 18.7852 18.2933 18.3275 17.487Z"/></svg>공유</button></div>
+</div>
+
+<footer class="wrap foot">
+  <div class="in">
+    <div id="footLogo"></div>
+    <p class="t">반복은 줄이고, <br class="mbr">사용자 문제 해결에 집중하기 위한 디자인 실험실</p>
+  </div>
+  <div class="fl"><button class="m" id="mail" aria-label="이메일 주소 복사">keg775design@gmail.com</button></div>
+</footer>
+
+<div class="snack" id="snack" role="status" aria-live="polite"><span id="snackIco"></span><span>복사 완료</span></div>
+<div class="snack err" id="snackE" role="alert"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="erg" x1="12" y1="2" x2="12" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#F32C2C"/><stop offset="1" stop-color="#FF8D8D"/></linearGradient></defs><circle cx="12" cy="12" r="10" fill="url(#erg)"/><path transform="translate(10.75 6.5)" d="M1.25 8.5a1.25 1.25 0 1 1 0 2.5a1.25 1.25 0 1 1 0-2.5ZM1.25 0c.552 0 1 .502 1 1.12v4.76C2.25 6.498 1.802 7 1.25 7s-1-.502-1-1.12V1.12C.25.502.698 0 1.25 0Z" fill="#FBFCFD"/></svg></span><span></span></div>
+
+<script src="/zizi-designlab/assets/app.js?v=cd2bca62"></script>
+</body>
+</html>
