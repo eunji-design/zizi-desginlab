@@ -32,7 +32,7 @@ const ENHTML=[['aria-label="zizi 메인으로"','aria-label="zizi home"'],['aria
  ['aria-label="메뉴"','aria-label="Menu"'],['>인터랙션</a>','>Interactions</a>'],['>콘텐츠</a>',' hreflang="ko">Articles (Korean)</a>'],['id="chips" role="group" aria-label="종류"','id="chips" role="group" aria-label="Type"'],
  ['id="smain" aria-label="검색"','id="smain" aria-label="Search"'],
  [/전체 보기<\/a>\s*(?=<\/header>)/,'View all</a>\n  '],['aria-label="JSON 스펙"','aria-label="JSON spec"'],
- ['파란 배경의 motion 값만 구현에 쓰고, 나머지는 참고용이에요. <br class="mbr">코드를 누르면 바로 고칠 수 있고, 고친 그대로 복사돼요.','Use the motion values on the blue background to build it. The rest is for reference. Click the code to edit it, then copy it as edited.'],
+ ['파란 배경의 motion 값만 구현에 쓰고, 나머지는 참고용이에요.','Use the motion values on the blue background to build it. The rest is for reference.'],
  ['움직임만 담긴 코드예요. <br class="mbr">클래스 이름을 원하는 요소에 붙여서 쓰세요.','Motion only. Add the class names to your own elements.'],
  ['반복은 줄이고, <br class="mbr">사용자 문제 해결에 집중하기 위한 디자인 실험실','Less repetition, <br class="mbr">more focus on solving user problems'],
  ['aria-label="이메일 주소 복사"','aria-label="Copy email address"'],['@gmail.com</button></div>','@gmail.com</button><i aria-hidden="true"></i><a class="m" id="lang" href="./" hreflang="ko" lang="ko">한국어</a></div>'],['<span>복사 완료</span>','<span>Copied</span>']];
