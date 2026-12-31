@@ -761,12 +761,12 @@ const cloc=()=>{const h=location.hash.match(/^#\/content(?:\/([\w-]+))?/);if(h)r
  const c=REAL&&!/^#\/\w/.test(location.hash)&&location.pathname.slice(ROOT.length).match(/^content\/(?:([\w-]+)\/)?/);return c?{id:c[1]}:null};
 if(REAL){let last=location.href;const fire=()=>dispatchEvent(new Event('hashchange'));
  if(/^#\/content/.test(location.hash))history.replaceState('','',curl(artOf(cloc().id)));
- $('tabI').href=$('soloBack').href=HOME;$('tabC').href=$('aback').href=curl();
+ $('tabI').href=$('soloBack').href=HOME;$('tabC').href=$('aback').href=curl();$('tabP').href=HOME+'#/prompt';
  addEventListener('hashchange',()=>{last=location.href});addEventListener('zzurl',()=>{last=location.href});
  addEventListener('popstate',()=>setTimeout(()=>{if(location.href!=last)fire()}));
- document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#tabI,#tabC,#aback,.cl,.ctag');
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#tabI,#tabC,#tabP,#aback,.cl,.ctag');
   if(!a||EN&&a.id=='tabC'||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(a.href!=location.href){history.pushState('','',a.href);fire()}})}
-else{$('tabI').href='#';$('tabC').href=$('aback').href=(EN?'../index.html':'')+'#/content'}
+else{$('tabI').href='#';$('tabP').href='#/prompt';$('tabC').href=$('aback').href=(EN?'../index.html':'')+'#/content'}
 /* 이벤트에 같이 보내는 콘텐츠 정보: 이름과 타입(대표 태그) */
 const cntP=a=>({content_id:a.id,content_title:a.t,content_type:a.tags[0],content_tags:a.tags});
 /* 상단 탭 밑줄: 탭이 바뀌면 미끄러지고, 첫 진입·글꼴 로딩·탭이 숨었다 나올 때는 바로 제자리 */
@@ -774,7 +774,7 @@ const tabUl=(()=>{const u=$('tul'),W=320;let el=null,k='';
  const f=()=>{const t=document.querySelector('.tab.on'),w=t?t.offsetWidth:0;if(!w){el=null;k='';return}
   const x=t.offsetLeft,n=x+'/'+w;if(n==k&&t==el)return;
   u.className='tul'+(el&&el!=t?(x>el.offsetLeft?' r':' l'):'');u.style.left=x+'px';u.style.right=(W-x-w)+'px';el=t;k=n};
- if(window.ResizeObserver){const o=new ResizeObserver(f);o.observe($('tabI'));o.observe($('tabC'))}else addEventListener('resize',f);return f})();
+ if(window.ResizeObserver){const o=new ResizeObserver(f);o.observe($('tabI'));o.observe($('tabC'));o.observe($('tabP'))}else addEventListener('resize',f);return f})();
 const CNT=(()=>{const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const ttl=(a,cls)=>esc(a.tb||a.t).replace('\n','<br'+(cls?' class="'+cls+'"':'')+'> ');
  const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){return{}}},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
@@ -989,13 +989,39 @@ const SR=(()=>{const esc=CNT.esc,M=$('smain'),B=document.body.classList,MAX=4,SI
  return{mark:mark2,ret,at:()=>!!loc(),back:()=>{const y=bk;bk=null;return y},
   route:()=>{const s=loc(),was=B.contains('is-sch');if(was&&key)sY[key]=scrollY;
    if(!s){if(was){lstop();B.remove('is-sch','sch-res');gridBack();shut();if(bk==null)bk=from&&from.u==location.href?from.y:null;if(bk==null&&!cloc()&&midx()<0)bk=0;$('sch').setAttribute('aria-label',LG('검색','Search'))}key='';fwd=false;return false}
-   B.remove('is-cnt','is-art','is-solo','is-lt');$('aside').classList.remove('on');solo.hidden=true;gr.querySelectorAll('.card.on').forEach(c=>c.classList.remove('on'));
+   B.remove('is-cnt','is-art','is-solo','is-lt','is-prm');$('aside').classList.remove('on');solo.hidden=true;gr.querySelectorAll('.card.on').forEach(c=>c.classList.remove('on'));
    B.add('is-sch');B.toggle('sch-res',!!s.q);if(!was||!st||st.q!=s.q)logo();st=s;q.value=s.q;has();shut();home.hidden=!!s.q;res.hidden=!s.q;home.style.display=s.q?'none':'';
    if(s.q){drawRight();draw()}else{gridBack();drawHome()}
    $('sch').setAttribute('aria-label',s.q?LG('검색','Search'):LG('검색 닫기','Close search'));
    document.title=(s.q?LG('‘'+s.q+'’ 검색 결과','Results for “'+s.q+'”'):LG('검색','Search'))+' · zizi Design Lab';
    key=ks();scrollTo(0,fwd?0:sY[key]||0);fwd=false;onS();return true}}})();
 /* 상세 화면: 주소가 motion/이름/ (미리보기는 #/이름)이면 그 카드만 크게 + JSON. 카드 클릭·공유 링크로 들어옴 */
+/* ---------- 프롬프트 탭(은지 2026-12-31 "일단 껍데기만") ----------
+   주소는 #/prompt. PRS 는 자리만 잡은 예시이고, 실제 프롬프트가 정해지면 이름(t)·설명(d)·용량(z)을 바꾸고 내려받기·미리보기를 연결할 것.
+   칩은 폴더 종류와 같음(Claude가 정함). 영어 화면에는 탭이 없음 */
+const PRM=(()=>{const B=document.body.classList,M=$('pmain'),PER=10,FD={Data:['#0184ff','#4a50fe','#0084ff','#54adfe','#013362'],Image:['#6652ff','#3787ff','#6551ff','#998cfd','#3d2fa4'],Work:['#00804f','#61bc00','#00804f','#01a264','#005333'],Source:['#5a626b','#3658a7','#48505b','#5a626b','#141a1f']},
+  K=Object.keys(FD),PRS=[...Array(12).keys()].map(i=>({k:K[i%4],t:'프롬프트 이름',d:'짧은 설명이 들어가요',z:'용량'}));
+ const at=()=>!EN&&/^#\/prompt(?:$|[/?])/.test(location.hash);let tag='전체',pg=1;
+ const bk=(c,id)=>'<svg viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" x1="36" y1="13" x2="36" y2="31.5"><stop stop-color="'+c[3]+'"/><stop offset="1" stop-color="'+c[4]+'"/></linearGradient></defs><path d="M9 22C9 17.5817 12.5817 14 17 14H21.099C21.7404 14 22.3776 14.1028 22.9865 14.3046L30.1482 16.678C30.757 16.8798 31.3942 16.9826 32.0356 16.9826H55C59.4183 16.9826 63 20.5643 63 24.9826V52C63 56.4183 59.4183 60 55 60H17C12.5817 60 9 56.4183 9 52Z" fill="url(#'+id+')"/></svg><span class="slot"><span class="sheet"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></span></span>',
+  fd=(k,i)=>{const c=FD[k];return '<span class="pfd" aria-hidden="true" style="--t:'+c[0]+';--a:'+c[1]+';--b:'+c[2]+'">'+bk(c,'pf'+i+'a')+'<span class="glass">'+bk(c,'pf'+i+'b')+'</span><span class="front"><b>'+k+'</b></span><span class="shine"></span></span>'},
+  ic=(l,x,y,d)=>'<button type="button" aria-label="'+l+'"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path transform="translate('+x+' '+y+')" fill-rule="evenodd" clip-rule="evenodd" d="'+d+'" fill="currentColor"/></svg></button>',
+  DL='M 0.667 7.619 C 1.035 7.619 1.333 7.917 1.333 8.286 L 1.333 10.619 L 10.667 10.619 L 10.667 8.286 C 10.667 7.917 10.965 7.619 11.333 7.619 C 11.702 7.619 12 7.917 12 8.286 L 12 11.286 C 12 11.654 11.702 11.952 11.333 11.952 L 0.667 11.952 C 0.298 11.952 0 11.654 0 11.286 L 0 8.286 C 0 7.917 0.298 7.619 0.667 7.619 Z M 6 0 C 5.632 0 5.333 0.298 5.333 0.667 L 5.333 6.676 L 3.471 4.814 C 3.211 4.554 2.789 4.554 2.529 4.814 C 2.268 5.075 2.268 5.497 2.529 5.757 L 5.529 8.757 C 5.654 8.882 5.823 8.952 6 8.952 C 6.177 8.952 6.346 8.882 6.471 8.757 L 9.471 5.757 C 9.732 5.497 9.732 5.075 9.471 4.814 C 9.211 4.554 8.789 4.554 8.529 4.814 L 6.667 6.676 L 6.667 0.667 C 6.667 0.298 6.368 0 6 0 Z',ZM='M 9.673 1.659 C 7.461 -0.553 3.871 -0.553 1.659 1.659 C -0.553 3.871 -0.553 7.461 1.659 9.673 C 3.67 11.685 6.822 11.866 9.04 10.219 L 11.491 12.669 C 11.816 12.995 12.344 12.995 12.669 12.669 C 12.995 12.344 12.995 11.816 12.669 11.491 L 10.219 9.04 C 11.866 6.822 11.685 3.67 9.673 1.659 Z M 2.837 2.837 C 4.398 1.276 6.934 1.276 8.494 2.837 C 10.055 4.398 10.055 6.933 8.494 8.494 C 6.933 10.055 4.398 10.055 2.837 8.494 C 1.276 6.934 1.276 4.398 2.837 2.837 Z',
+  item=(x,i)=>'<li class="pitem">'+fd(x.k,i)+'<div class="tx"><h2>'+x.t+'</h2><p>'+x.d+'</p><span>'+x.z+'</span></div><div class="pacts">'+ic('내려받기',2,2,DL)+ic('미리보기',1.33,1.33,ZM)+'</div></li>';
+ M.setAttribute('aria-label','프롬프트');
+ M.innerHTML='<div class="ctools"><div class="chips" id="pchips" role="group" aria-label="종류">'+['전체',...K].map(t=>'<button class="chip" data-t="'+t+'" aria-pressed="'+(t=='전체')+'">'+t+'</button>').join('')+'</div></div><div class="cbody"><section class="plist clist"><h1 class="ch2" id="ptit"></h1><div class="cbar"><span id="pcnt"></span>'+$('csort').outerHTML.replace('id="csort"','id="psort"')+'</div><ul class="pitems" id="pitems"></ul><nav class="pgn" id="ppgn" aria-label="프롬프트 페이지" hidden></nav></section></div>';
+ const list=()=>{const L=PRS.filter(x=>tag=='전체'||x.k==tag),n=Math.max(1,Math.ceil(L.length/PER));pg=Math.min(pg,n);
+  $('ptit').textContent=(tag=='전체'?'':tag+' ')+'프롬프트';$('pcnt').textContent='총 '+numK(L.length)+'건';
+  $('pitems').innerHTML=L.slice((pg-1)*PER,pg*PER).map(item).join('');CNT.pgr($('ppgn'),n,pg,()=>'#/prompt')};
+ $('pchips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;tag=b.dataset.t;pg=1;$('pchips').querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c==b));chipTo(b);list()});
+ $('ppgn').addEventListener('click',e=>{const a=e.target.closest('a[data-p]');if(!a)return;e.preventDefault();const y=$('ppgn').getBoundingClientRect().top;pg=+a.dataset.p;list();const f=$('ppgn').querySelector('[aria-current]');if(f){f.classList.toggle('tap',e.detail>0);f.focus({preventScroll:true})}scrollBy({top:$('ppgn').getBoundingClientRect().top-y,behavior:'instant'})});
+ const s=$('psort'),sb=s.querySelector('button');sb.addEventListener('click',()=>sb.setAttribute('aria-expanded',s.classList.toggle('open')));
+ s.querySelector('ul').addEventListener('click',e=>{const l=e.target.closest('li');if(!l)return;sb.firstElementChild.textContent=l.textContent;s.querySelectorAll('li').forEach(x=>x.setAttribute('aria-selected',x==l));s.classList.remove('open');sb.setAttribute('aria-expanded',false)});
+ document.addEventListener('click',e=>{if(!s.contains(e.target)){s.classList.remove('open');sb.setAttribute('aria-expanded',false)}});
+ list();
+ return{at,route:()=>{const was=B.contains('is-prm'),on=at();B.toggle('is-prm',on);$('tabP').classList.toggle('on',on);
+  if(!on){if(was)scrollTo(0,0);return false}
+  B.remove('is-cnt','is-art','is-solo','is-lt');$('aside').classList.remove('on');$('solo').hidden=true;$('grid').querySelectorAll('.card.on').forEach(c=>c.classList.remove('on'));
+  $('tabI').classList.remove('on');$('tabC').classList.remove('on');tabUl();document.title='프롬프트 · zizi Design Lab';if(!was)scrollTo(0,0);onS();return true}}})();
 const solo=$('solo');let soloY=0;
 const BASE_T=LG('마이크로 인터랙션·UI 애니메이션 예제 모음 · zizi Design Lab','UI Animation & Micro-interaction Examples with CSS · zizi Design Lab'),moTitle=d=>{const m=MO[d.n],e=EN&&m&&m[1].toLowerCase().includes(d.label.toLowerCase());return (e?m[1]:d.label+(m?LG(', ',': ')+LG(m[0],m[1]):''))+' · zizi Design Lab'};
 /* 아래 배너의 언어 링크: 같은 인터랙션의 다른 언어 페이지로 */
@@ -1027,7 +1053,7 @@ const CD=[['J',jsonOf,hlJson],['C',cssOf,hlCss]].map(([k,of,hl])=>{const pre=$('
  rs.addEventListener('click',()=>{delete mine[I];if(js&&CFG[I]){CFG[I]=def(D[I]);applyCfg(I)}load();toast(LG('초기화 완료','Reset'))});
  return{open:i=>{I=i;load()},sync:i=>{if(i==I)load()},copy:()=>{let m;if(js&&mine[I]!=null)try{JSON.parse(ta.value)}catch(e){m=LG('복사 완료, JSON 형식 확인 필요','Copied. Check the JSON syntax')}copyText(ta.value,m)}}});
 {let t;cdSync=i=>{if(!document.body.classList.contains('is-solo'))return;clearTimeout(t);t=setTimeout(()=>CD.forEach(k=>k.sync(i)),80)}}
-const route0=()=>{if(CNT.route()){lang(-1);return}const i=midx();lang(i);
+const route0=()=>{if(PRM.route()||CNT.route()){lang(-1);return}const i=midx();lang(i);
  /* 예전 #/이름 주소는 새 주소로 */
  if(REAL&&i>=0&&/^#\/\w/.test(location.hash)){history.replaceState('','',murl(D[i]));dispatchEvent(new Event('zzurl'))}
  const cards=grid.querySelectorAll('.card');cards.forEach(c=>c.classList.remove('on'));
@@ -1319,7 +1345,7 @@ const render=()=>{let n=0;grid.querySelectorAll('.card').forEach(c=>{const d=D[c
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x==b));chipTo(b);render()});
 
 /* 모바일 칩 줄: 끝까지 밀었으면 오른쪽 흐림을 뺌 */
-[$('chips'),$('cchips')].forEach(c=>{const f=()=>c.classList.toggle('end',c.scrollLeft+c.clientWidth>=c.scrollWidth-4);c.addEventListener('scroll',f,{passive:true});if(window.ResizeObserver)new ResizeObserver(f).observe(c);f()});
+[$('chips'),$('cchips'),$('pchips')].forEach(c=>{const f=()=>c.classList.toggle('end',c.scrollLeft+c.clientWidth>=c.scrollWidth-4);c.addEventListener('scroll',f,{passive:true});if(window.ResizeObserver)new ResizeObserver(f).observe(c);f()});
 /* 로고 옆 문구: 세 문구가 돌아가며 바뀜(PC). 움직임 줄이기 설정이면 Design Lab 그대로 */
 {const l=document.querySelector('.brand .lab'),T=LG(['반복을 줄여요','사용자 문제에 집중해요'],['Less repetition','Focus on user problems']).concat('Design Lab');let i=2;
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{if(document.hidden||!l.offsetWidth)return;l.classList.add('x');
@@ -1422,7 +1448,7 @@ if(window.zzStatic)window.zzMotion=()=>D.map((d,i)=>({n:d.n,label:d.label,s:d.s,
   loc=()=>document.body.classList.contains('is-solo')?'detail':'card';
  /* 페이지 진입: 홈 / 상세. 첫 진입이 상세 주소면 공유 링크로 들어온 것으로 봄 */
  const FROM=(document.referrer.match(/^https?:\/\/(?:[\w-]+\.)*(google|naver|daum|bing|yahoo|duckduckgo)\./)||[])[1]||'';
- let first=true;const pv=()=>{if(SR.at())return;const cm=cloc();if(cm){const a=artOf(cm.id);send('ziziWeb_page_view',a?{page_type:'content_detail',...cntP(a),from_share:first&&!FROM,...(first&&FROM?{from_search:FROM}:{})}:{page_type:'content',...(first&&FROM?{from_search:FROM}:{})});first=false;return}const i=midx(),fs=first&&FROM?{from_search:FROM}:{};
+ let first=true;const pv=()=>{if(SR.at())return;if(PRM.at()){send('ziziWeb_page_view',{page_type:'prompt',...(first&&FROM?{from_search:FROM}:{})});first=false;return}const cm=cloc();if(cm){const a=artOf(cm.id);send('ziziWeb_page_view',a?{page_type:'content_detail',...cntP(a),from_share:first&&!FROM,...(first&&FROM?{from_search:FROM}:{})}:{page_type:'content',...(first&&FROM?{from_search:FROM}:{})});first=false;return}const i=midx(),fs=first&&FROM?{from_search:FROM}:{};
   send('ziziWeb_page_view',i<0?{page_type:'home',from_share:false,lang:LG('ko','en'),...fs}:{page_type:'detail',animation_name:D[i].n,animation_type:D[i].c,from_share:first&&!FROM,lang:LG('ko','en'),...fs});first=false};
  pv();addEventListener('hashchange',pv);$('soloBack').addEventListener('click',()=>setTimeout(pv));
  document.addEventListener('click',e=>{const t=e.target;
@@ -1446,10 +1472,10 @@ if(window.zzStatic)window.zzMotion=()=>D.map((d,i)=>({n:d.n,label:d.label,s:d.s,
  /* 인기 콘텐츠 노출: 클릭률의 분모. 목록에 들어와 박스가 보일 때마다 한 번 */
  if(window.IntersectionObserver){let seen=false;new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;if(v&&!seen)send('ziziWeb_popular_view',CNT.ctx());seen=v},{threshold:.3}).observe(document.querySelector('.cpop'))}
  /* 스크롤 깊이 25·50·75·100%: 메인은 방문당 한 번씩, 콘텐츠 상세는 글에 들어올 때마다 새로 */
- const dep={interaction:new Set(),content:new Set()};let dArt=new Set(),dT=0;
+ const dep={interaction:new Set(),content:new Set(),prompt:new Set()};let dArt=new Set(),dT=0;
  addEventListener('hashchange',()=>{dArt=new Set()});
  const depth=()=>{dT=0;const B=document.body.classList;if(B.contains('is-solo')||B.contains('is-sch')||scrollY<=0)return;
-  const a=B.contains('is-art')&&CNT.cur(),k=B.contains('is-cnt')?'content':'interaction',S=a?dArt:dep[k],
+  const a=B.contains('is-art')&&CNT.cur(),k=B.contains('is-cnt')?'content':B.contains('is-prm')?'prompt':'interaction',S=a?dArt:dep[k],
    end=(a?$('abody').getBoundingClientRect().bottom+scrollY:document.documentElement.scrollHeight)-innerHeight,pct=end>0?scrollY/end*100+.5:100;
   [25,50,75,100].forEach(d=>{if(pct<d||S.has(d))return;S.add(d);if(a)send('ziziWeb_content_scroll',{...cntP(a),depth:d});else send('ziziWeb_main_scroll',{page_type:k,depth:d})})};
  addEventListener('scroll',()=>{if(!dT)dT=setTimeout(depth,200)},{passive:true});

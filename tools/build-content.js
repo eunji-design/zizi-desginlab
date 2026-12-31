@@ -25,12 +25,12 @@ const page=(o)=>{let s=src;
  else if(o.head)s=meta(s,'og:type','article');
  s=sub(s,/<script type="application\/ld\+json">.*?<\/script>/,(o.head||'')+'<script type="application/ld+json">'+JSON.stringify(o.ld).replace(/</g,'\\u003c')+'</script>');
  s=sub(s,/<h1 class="sr">(.*?)<\/h1>/,'<p class="sr">'+NAME+'</p>');
- s=sub(s,'id="tabI" href="./"','id="tabI" href="'+BASE+'"');s=sub(s,'id="tabC" href="content/"','id="tabC" href="'+BASE+'content/"');s=sub(s,'<a href="content/" class="aback"','<a href="'+BASE+'content/" class="aback"');
+ s=sub(s,'id="tabI" href="./"','id="tabI" href="'+BASE+'"');s=sub(s,'id="tabC" href="content/"','id="tabC" href="'+BASE+'content/"');s=sub(s,'id="tabP" href="./#/prompt"','id="tabP" href="'+BASE+'#/prompt"');s=sub(s,'<a href="content/" class="aback"','<a href="'+BASE+'content/" class="aback"');
  return s};
 /* 영어 페이지의 화면 문구 */
 const ENHTML=[['aria-label="zizi 메인으로"','aria-label="zizi home"'],['aria-label="라이트·다크 모드 전환"','aria-label="Switch light and dark mode"'],['id="sch" aria-label="검색"','id="sch" aria-label="Search"'],
  ['aria-label="메뉴"','aria-label="Menu"'],['>인터랙션</a>','>Interactions</a>'],['>콘텐츠</a>',' hreflang="ko">Articles (Korean)</a>'],['id="chips" role="group" aria-label="종류"','id="chips" role="group" aria-label="Type"'],
- ['id="smain" aria-label="검색"','id="smain" aria-label="Search"'],
+ ['>프롬프트</a>','>Prompts</a>'],['id="smain" aria-label="검색"','id="smain" aria-label="Search"'],
  [/전체 보기<\/a>\s*(?=<\/header>)/,'View all</a>\n  '],['aria-label="JSON 스펙"','aria-label="JSON spec"'],
  ['파란 배경의 motion 값만 구현에 쓰고, 나머지는 참고용이에요. <br class="mbr">코드를 누르면 바로 고칠 수 있고, 고친 그대로 복사돼요.','Use the motion values on the blue background to build it. The rest is for reference. Click the code to edit it, then copy it as edited.'],
  ['움직임만 담긴 코드예요. <br class="mbr">클래스 이름을 원하는 요소에 붙여서 쓰세요.','Motion only. Add the class names to your own elements.'],

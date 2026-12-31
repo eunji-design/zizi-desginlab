@@ -35,7 +35,7 @@ if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('a
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Accordion Box, 박스가 부드럽게 펼쳐지는 아코디언","description":"흰 아코디언 박스 네 개 중 하나를 누르면 제목이 파랗게 바뀌고 화살표가 위로 돌며 아래로 본문이 부드럽게 펼쳐지는 아코디언 박스 애니메이션. 데모를 직접 만져 보고 CSS와 JSON으로 복사하세요.","url":"https://eunji-design.github.io/zizi-designlab/motion/accordion-box/","mainEntityOfPage":"https://eunji-design.github.io/zizi-designlab/motion/accordion-box/","inLanguage":"ko-KR","image":"https://eunji-design.github.io/zizi-designlab/og-image.png","author":{"@type":"Organization","name":"zizi Design Lab","url":"https://eunji-design.github.io/zizi-designlab/","logo":{"@type":"ImageObject","url":"https://eunji-design.github.io/zizi-designlab/og-image.png"}},"publisher":{"@type":"Organization","name":"zizi Design Lab","url":"https://eunji-design.github.io/zizi-designlab/","logo":{"@type":"ImageObject","url":"https://eunji-design.github.io/zizi-designlab/og-image.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"zizi Design Lab","item":"https://eunji-design.github.io/zizi-designlab/"},{"@type":"ListItem","position":2,"name":"Accordion Box","item":"https://eunji-design.github.io/zizi-designlab/motion/accordion-box/"}]}]}</script>
 <meta name="claude:search" content="디자인 애니메이션과 인터랙션 데모를 카드 갤러리로 모아 둔 웹사이트입니다. 종류별 칩 필터와 자동완성 검색으로 찾고, 카드 안의 데모를 직접 만져보며, 호버하면 나오는 JSON 버튼으로 애니메이션 값을 복사합니다. 시스템 설정에 따라 라이트와 다크 모드가 바뀌고 전용 마우스 커서를 씁니다. 인터랙션 레퍼런스, 모션 라이브러리, UI 마이크로 인터랙션 모음.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="/zizi-designlab/assets/app.css?v=c8001f8e">
+<link rel="stylesheet" href="/zizi-designlab/assets/app.css?v=2e3b4686">
 </head>
 <body class="is-solo">
 <header class="nav" id="nav">
@@ -44,7 +44,7 @@ if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('a
     <div class="nr"><button class="mode" id="mode" aria-label="라이트·다크 모드 전환"></button><button class="sch" id="sch" aria-label="검색"></button></div>
   </div></div>
   <div class="shade"></div>
-  <nav class="tabs" aria-label="메뉴"><div class="wrap"><a class="tab" id="tabI" href="/zizi-designlab/">인터랙션</a><a class="tab" id="tabC" href="/zizi-designlab/content/">콘텐츠</a><i class="tulw" aria-hidden="true"><i class="tul" id="tul"></i></i></div></nav>
+  <nav class="tabs" aria-label="메뉴"><div class="wrap"><a class="tab" id="tabI" href="/zizi-designlab/">인터랙션</a><a class="tab" id="tabC" href="/zizi-designlab/content/">콘텐츠</a><a class="tab" id="tabP" href="/zizi-designlab/#/prompt">프롬프트</a><i class="tulw" aria-hidden="true"><i class="tul" id="tul"></i></i></div></nav>
 <a href="/zizi-designlab/" class="solo-back" id="soloBack"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.1728 3.99408C10.4982 4.31951 10.4982 4.84715 10.1728 5.17259L6.17867 9.16667L15.8335 9.16667C16.2937 9.16667 16.6668 9.53976 16.6668 10C16.6668 10.4602 16.2937 10.8333 15.8335 10.8333L6.17867 10.8333L10.1728 14.8274C10.4982 15.1528 10.4982 15.6805 10.1728 16.0059C9.84731 16.3314 9.31968 16.3314 8.99424 16.0059L3.57757 10.5893C3.42129 10.433 3.3335 10.221 3.3335 10C3.3335 9.77899 3.42129 9.56702 3.57757 9.41074L8.99424 3.99408C9.31968 3.66864 9.84732 3.66864 10.1728 3.99408Z" fill="currentColor"/></svg>전체 보기</a>
 </header>
 <div class="aprog" aria-hidden="true"><i id="aprog"></i></div>
@@ -92,6 +92,7 @@ if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('a
     <aside class="cpop" aria-labelledby="cpopT"><h2 class="ch2" id="cpopT"></h2><ol id="cpopL"></ol></aside>
   </div>
 </main>
+<main class="wrap" id="pmain"></main>
 <main class="wrap" id="smain" aria-label="검색"></main>
 <div id="art">
   <header class="ahero"><img class="acv" id="acv" alt="" width="1280" height="853" hidden><span class="wv"></span><div class="wrap">
@@ -114,6 +115,6 @@ if(/Android/.test(navigator.userAgent))document.documentElement.classList.add('a
 
 <div class="snack" id="snack" role="status" aria-live="polite"><span id="snackIco"></span><span>복사 완료</span></div>
 
-<script src="/zizi-designlab/assets/app.js?v=df1f0e2b"></script>
+<script src="/zizi-designlab/assets/app.js?v=3d360b21"></script>
 </body>
 </html>
