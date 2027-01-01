@@ -144,7 +144,7 @@ a.m{color:inherit}.foot a.m{color:var(--fm);text-decoration-color:transparent}
 /* 공유 아이콘(피그마 373:6108): 안드로이드는 점 세 개를 이은 모양, iOS와 PC 카드는 위쪽 화살표 */
 .s-a,.aos .s-i{display:none}.aos .s-a{display:inline}
 /* PC 글 상세는 시안(359:6036)대로 점 세 개 모양 */
-html:not(.ios) :is(#ashr,#ashr2) .s-i{display:none}html:not(.ios) :is(#ashr,#ashr2) .s-a{display:inline}
+html:not(.ios) :is(#ashr,#ashr2,#pshr) .s-i{display:none}html:not(.ios) :is(#ashr,#ashr2,#pshr) .s-a{display:inline}
 .snack{position:fixed;left:50%;top:140px;z-index:50;display:flex;align-items:center;gap:10px;padding:12px 16px 12px 14px;border-radius:32px;background:var(--snack);color:#fff;font-size:15px;line-height:22px;font-weight:calc(500 + var(--fw));box-shadow:0 4px 12.5px rgba(0,0,0,.25);transform:translate(-50%,-8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .snack.on{opacity:1;transform:translate(-50%,0)}
 /* 에러(피그마 480:11498): 스낵바와 반대로 화면 아래에서 위로 올라옴(은지 2026-12-31) */
@@ -1099,7 +1099,7 @@ html[lang=en] #tabP{display:none}
 .pitem,.pitem *{cursor:pointer}.pitem h2 a{color:inherit;text-decoration:none}
 /* 호버 때 제목은 콘텐츠 목록과 같은 파란색(은지 2026-12-31 23:20) */
 @media (hover:hover) and (pointer:fine){.pitem:hover h2{color:var(--blue)}}
-#pdet,.pback{display:none}body.is-pd #pmain>:not(#pdet){display:none}body.is-pd #pdet{display:block}body.is-pd .tabs{display:none}
+#pdet,.pback{display:none}body.is-pd #pmain>:not(#pdet,#pasd){display:none}body:not(.is-pd) #pasd{display:none}body.is-pd #pdet{display:block}body.is-pd .tabs{display:none}
 body.is-pd .pback{display:flex;width:fit-content;height:62px;box-sizing:border-box;align-items:center;gap:4px;margin:0 0 0 max(20px,calc(50% - 558px));pointer-events:auto;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:#495363;text-decoration:none}:root[data-mode=dark] body.is-pd .pback{color:var(--tx2)}
 #pdet{max-width:680px;margin:48px auto 0;color:var(--tx1);font-size:16px;line-height:26px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px}
 .pdh{display:flex;align-items:center;gap:18px}.pdh>div{min-width:0}
@@ -1121,30 +1121,36 @@ body.is-pd .pback{display:flex;width:fit-content;height:62px;box-sizing:border-b
 @media (max-width:720px){body.is-pd .nav .pback{width:auto;height:52px;margin:0;padding:14px 20px 13px;border-bottom:1px solid var(--line)}#pdet{margin-top:28px}.pdh{gap:14px}.pdh h1{font-size:20px;line-height:28px}.pdh p{font-size:14px;line-height:22px}.pds{margin-top:40px}.pdf{grid-template-columns:1fr}.pdf input{font-size:16px}.pdx pre{padding:64px 20px 24px}.pdb{top:16px;right:16px}}
 /* 안내 박스는 소개 섹션 안에 있고, 모바일은 시안이 나오기 전까지 지금처럼 맨 위에 보임 */
 #pdet .pbk,#pdet .pty,.pdv,.pdr{display:none}#pdet .pdo i{font-style:normal}
-@media (max-width:720px){.pdm{display:flex;flex-direction:column}.pds.pd1{display:contents}.pd1 h2{margin-top:40px}.pd1 .pdo{order:-1;margin:28px 0 0}.pds.pd1>p:last-of-type,.pds ul li:last-child{margin:0}.pd1 .pdo svg+svg{display:none}}
+@media (max-width:720px){#pasd,.pfx{display:none}.pdm{display:flex;flex-direction:column}.pds.pd1{display:contents}.pd1 h2{margin-top:40px}.pd1 .pdo{order:-1;margin:28px 0 0}.pds.pd1>p:last-of-type,.pds ul li:last-child{margin:0}.pd1 .pdo svg+svg{display:none}}
 /* PC 상세(피그마 495:11511, 은지 2027-01-01): 배너 색은 폴더 종류 색. 스크롤은 콘텐츠 글 상세와 같음(배너 고정, 흐려짐, 본문이 덮으며 올라감) */
 @media (min-width:721px){
 body.is-pd #pmain{width:100%}body.is-pd .nav .pback{display:none}
 #pdet{max-width:none;margin:0}
-.pdh{display:block;position:sticky;top:0;z-index:0;box-sizing:border-box;min-height:276px;margin-top:-56px;padding:118px 0 40px;background:linear-gradient(162.33deg,color-mix(in srgb,var(--a) 85%,transparent) 3.76%,color-mix(in srgb,var(--b) 85%,transparent) 53.76%),#fff;color:#FBFCFD}:root[data-mode=dark] .pdh{background-color:var(--bg)}
+.pdh{display:block;position:sticky;top:0;z-index:0;box-sizing:border-box;min-height:276px;margin-top:-56px;padding:124px 0 40px;background:linear-gradient(162.33deg,color-mix(in srgb,var(--a) 85%,transparent) 3.76%,color-mix(in srgb,var(--b) 85%,transparent) 53.76%),#fff;color:#FBFCFD}:root[data-mode=dark] .pdh{background-color:var(--bg)}
 .pdh>.pfd{display:none}.pdh>div{width:min(680px,100% - 40px);margin:0 auto}
 #pdet .pbk{display:flex;align-items:center;gap:4px;position:absolute;left:max(20px,calc(50% - 558px));top:74px;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:inherit;text-decoration:none}
-#pdet .pty{display:block;font-size:13px;line-height:34px;font-weight:calc(500 + var(--fw))}
-.pdh h1{margin:10px 0 0;font-size:30px;line-height:40px;font-weight:calc(700 + var(--fw));letter-spacing:-.4px}.pdh p{margin:12px 0 0;line-height:22px;font-weight:calc(400 + var(--fw));color:inherit}
-.pdm,.pdr{position:relative;z-index:1;background:var(--bg);padding:40px max(20px,calc(50% - 340px)) 60px}
+#pdet .pty{display:block;width:fit-content;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.2);font-size:13px;line-height:18px;font-weight:calc(500 + var(--fw))}
+.pdh h1{margin:12px 0 0;font-size:30px;line-height:40px;font-weight:calc(700 + var(--fw));letter-spacing:-.4px}.pdh p{margin:8px 0 0;line-height:22px;font-weight:calc(400 + var(--fw));color:inherit}
+.pdm,.pdr{position:relative;z-index:1;background:var(--bg);padding:40px max(20px,calc(50% - 340px)) 82px}
 .pds{position:relative;margin-top:80px}.pds.pd1{margin-top:0}.pds:nth-child(2)::before,.pds:nth-child(3)::before{content:"";position:absolute;left:0;right:0;top:-40px;height:1px;background:var(--line)}
-.pd1 .pdo{align-items:center;gap:6px;margin:12px 0 0;padding:14px;background:rgba(255,207,207,.3);line-height:22px;font-weight:calc(400 + var(--fw))}:root[data-mode=dark] .pd1 .pdo{background:rgba(239,88,85,.16)}
-.pd1 .pdo svg:first-child{display:none}.pd1 .pdo svg{width:20px;height:20px;margin:0;color:#EF5855}.pd1 .pdo b{font-weight:inherit}.pdo :is(span,i),.pds:not(.pd1) .pdo{display:none}
+.pd1 .pdo{align-items:center;gap:6px;margin:18px 0 0;padding:14px 12px;background:#f6f8fa;font-size:14px;line-height:20px;font-weight:calc(400 + var(--fw))}:root[data-mode=dark] .pd1 .pdo{background:#20272f}.pds.pd1>p{margin:0}
+.pd1 .pdo svg:first-child{display:none}.pd1 .pdo svg{width:18px;height:18px;margin:0;color:#EF5855}.pd1 .pdo b{font-weight:inherit}.pdo :is(span,i),.pds:not(.pd1) .pdo{display:none}
 .pds ul{padding:0;list-style:none}.pds li{margin:0 0 4px;padding-left:24px}.pds li:last-child{margin:0}
 .pds ul li{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M6.45 11.17 4.09 8.81a1.117 1.117 0 0 0-1.58 1.58l3.145 3.145a1.125 1.125 0 0 0 1.59 0L15.19 5.59a1.117 1.117 0 0 0-1.58-1.58z' fill='%230084FF'/%3E%3C/svg%3E") 0 4px no-repeat}
-.pds .pdn{margin:-12px 0 20px;font-size:13px;line-height:18px}
+.pds .pdn{margin:-12px 0 20px;font-size:13px;line-height:18px}.pds .pdv+.pdn{margin-top:-10px}
 .pdv,.pdb button{display:inline-flex;align-items:center;gap:2px;height:26px;padding:0 8px 0 6px;border:0;border-radius:6px;background:var(--act);color:var(--btn-tx);font:inherit;font-size:12px;line-height:16px;font-weight:calc(400 + var(--fw));letter-spacing:-.3px;transition:background-color .3s ease}.pdv{position:absolute;right:0;top:0}.pdv svg,.pdb svg{display:block;width:16px;height:16px}
 .pdf{gap:20px 40px}.pdf label{font-size:13px;line-height:18px;font-weight:calc(400 + var(--fw));color:var(--tx2)}
-.pdf input{height:48px;margin:0;padding:12px 0;border-width:0 0 1px;border-radius:0;background:none;font-size:16px;line-height:24px;font-weight:calc(400 + var(--fw))}.pdf input::placeholder{color:#949ead}
+.pdf input{height:48px;margin:0;padding:12px 0;border-width:0 0 1px;border-radius:0;background:none;font-size:16px;line-height:24px;font-weight:calc(400 + var(--fw))}.pdf input{padding-right:24px}
+/* 입력칸은 사이트의 Text Field 인터랙션과 같은 동작: 누르면 이름이 파란색으로, 밑줄이 왼쪽에서 오른쪽으로 차오름. 비어 있으면 이름이 칸 안으로 내려옴 */
+.pdf label{position:relative}.pdf label span{display:block;width:fit-content;transform-origin:0 50%;transition:transform .25s cubic-bezier(.2,.8,.2,1),color .25s ease;pointer-events:none}.pdf label:focus-within span{color:var(--blue)}
+.pdf label:has(input:placeholder-shown:not(:focus)) span{transform:translateY(33px) scale(1.2308);color:#949ead}.pdf input::placeholder{color:#949ead;transition:opacity .2s ease}.pdf input:not(:focus)::placeholder{opacity:0}.pdf input:focus{border-color:var(--line)}
+.pdf label::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--blue),#63beff);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s cubic-bezier(.65,0,.35,1)}.pdf label:focus-within::after{transform:none}
+.pfx{position:absolute;right:0;bottom:17px;width:14px;height:14px;padding:0;border:0;background:none;color:var(--tx2);opacity:0;pointer-events:none;transition:opacity .2s ease}.pfx svg{display:block}.pdf label:focus-within input:not(:placeholder-shown)+.pfx{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){.pdf label span,.pdf label::after{transition:none}}
 .pdx{border-radius:32px}.pdb{top:31px;right:31px;gap:4px}
-.pds .pdg li{padding:0 0 14px 28px}.pdg li::before{left:1.67px;top:2.67px;width:16.67px;height:16.67px;font-size:11px;line-height:16.67px}.pdg li:not(:last-child)::after{display:none}.pdg h3{font-size:15px;line-height:22px}.pds .pdg p{font-size:13px;line-height:18px;color:var(--tx1)}
-.pdr{display:block;padding-top:102px;padding-bottom:0}.pdr::before{content:"";position:absolute;left:max(20px,calc(50% - 340px));right:max(20px,calc(50% - 340px));top:0;height:1px;background:var(--line)}.pdr>h2{margin:0 0 24px;font-size:22px;line-height:32px;font-weight:calc(600 + var(--fw));letter-spacing:-.4px}.pdr .pitems{max-width:656px}
-body.is-pd .nav .shade{display:none}body.is-pd .nav:not(.scrolled,.fd) :is(.lab,.sch){color:#FBFCFD}body.is-pd .nav:not(.scrolled,.fd) .sep{background:#FBFCFD}body.is-pd .nav:not(.scrolled,.fd) .logo .wm-d{display:none}body.is-pd .nav:not(.scrolled,.fd) .logo .wm-l{display:block}
+.pds .pdg li{padding:0 0 14px 28px}.pdg li::before{left:1.67px;top:2.67px;width:16.67px;height:16.67px;font-size:11px;line-height:16.67px}.pdg li:not(:last-child)::after{left:9.5px;top:23px;bottom:1px}.pdg h3{font-size:15px;line-height:22px}.pds .pdg p{font-size:13px;line-height:18px;color:var(--tx1)}
+.pdr{display:block;padding-top:62px;padding-bottom:0}.pdr::before{content:"";position:absolute;left:max(20px,calc(50% - 340px));right:max(20px,calc(50% - 340px));top:0;height:1px;background:var(--line)}.pdr>h2{margin:0 0 24px;font-size:22px;line-height:32px;font-weight:calc(600 + var(--fw));letter-spacing:-.4px}.pdr .pitems{max-width:656px}
+body.is-pd .nav .shade{display:none}body.is-pd .nav:not(.scrolled,.fd) :is(.lab,.sch){color:#FBFCFD}body.is-pd .nav:not(.scrolled,.fd) .sep{background:#FBFCFD}body.is-pd .nav:not(.scrolled,.fd) .mode{background:rgba(255,255,255,.4)}body.is-pd .nav:not(.scrolled,.fd) .logo .wm-d{display:none}body.is-pd .nav:not(.scrolled,.fd) .logo .wm-l{display:block}
 body.is-pd .nav.scrolled~.aprog{display:block}
 }
 @media (min-width:721px) and (hover:hover) and (pointer:fine){.pdv:hover{background:var(--act-h)}}
@@ -1172,7 +1178,7 @@ body.is-art #art{display:block}
 .citem .tx{flex:1;display:flex;flex-direction:column;gap:10px}
 .citem :is(h2,.ct){margin:0;font-size:15px;line-height:22px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:var(--tx1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s ease}
 @media (hover:hover) and (pointer:fine){.citem:hover :is(h2,.ct){color:var(--blue)}}
-.citem,.citem *,.cpop .pi,.cpop .pi *,.ctag,.tab,.lk *,#ashr *,#ashr2 *,.aback *,.csort *{cursor:pointer}
+.citem,.citem *,.cpop .pi,.cpop .pi *,.ctag,.tab,.lk *,#ashr *,#ashr2 *,#pshr *,.aback *,.csort *{cursor:pointer}
 .citem p{margin:6px 0 0;font-size:13px;line-height:18px;letter-spacing:-.3px;color:var(--tx2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cmeta{display:flex;align-items:center;gap:10px;font-size:12px;line-height:16px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px;color:var(--tx2)}
 .cmeta i{width:1px;height:12px;background:var(--line)}
