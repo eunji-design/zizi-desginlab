@@ -1126,7 +1126,7 @@ body.is-pd .pback{display:flex;width:fit-content;height:62px;box-sizing:border-b
 @media (min-width:721px){
 body.is-pd #pmain{width:100%}body.is-pd .nav .pback{display:none}
 #pdet{max-width:none;margin:0}
-.pdh{display:block;position:sticky;top:0;z-index:0;box-sizing:border-box;min-height:276px;margin-top:-56px;padding:124px 0 40px;background:linear-gradient(162.33deg,color-mix(in srgb,var(--a) 85%,transparent) 3.76%,color-mix(in srgb,var(--b) 85%,transparent) 53.76%),#fff;color:#FBFCFD}:root[data-mode=dark] .pdh{background-color:var(--bg)}
+.pdh{display:block;position:sticky;top:0;z-index:0;box-sizing:border-box;min-height:276px;margin-top:-56px;padding:124px 0 40px;--wh:rgba(255,255,255,.15);background:linear-gradient(var(--wh),var(--wh)),linear-gradient(162.33deg,var(--a) 3.76%,var(--b) 53.76%);color:#FBFCFD}:root[data-mode=dark] .pdh{--wh:rgba(19,23,28,.15)}/* color-mix 로 섞으면 중간색이 시안과 달라져서, 원래 색 위에 15% 를 덮음 */
 .pdh>.pfd{display:none}.pdh>div{width:min(680px,100% - 40px);margin:0 auto}
 #pdet .pbk{display:flex;align-items:center;gap:4px;position:absolute;left:max(20px,calc(50% - 558px));top:74px;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:inherit;text-decoration:none}
 #pdet .pty{display:block;width:fit-content;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.2);font-size:13px;line-height:18px;font-weight:calc(500 + var(--fw))}
@@ -1137,7 +1137,7 @@ body.is-pd #pmain{width:100%}body.is-pd .nav .pback{display:none}
 .pd1 .pdo svg:first-child{display:none}.pd1 .pdo svg{width:18px;height:18px;margin:0;color:#EF5855}.pd1 .pdo b{font-weight:inherit}.pdo :is(span,i),.pds:not(.pd1) .pdo{display:none}
 .pds ul{padding:0;list-style:none}.pds li{margin:0 0 4px;padding-left:24px}.pds li:last-child{margin:0}
 .pds ul li{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M6.45 11.17 4.09 8.81a1.117 1.117 0 0 0-1.58 1.58l3.145 3.145a1.125 1.125 0 0 0 1.59 0L15.19 5.59a1.117 1.117 0 0 0-1.58-1.58z' fill='%230084FF'/%3E%3C/svg%3E") 0 4px no-repeat}
-.pds .pdn{margin:-12px 0 20px;font-size:13px;line-height:18px}.pds .pdv+.pdn{margin-top:-10px}
+.pds .pdn{margin:-12px 0 20px;font-size:13px;line-height:18px}.pds .pdv+.pdn{margin:-8px 0 26px}
 .pdv,.pdb button{display:inline-flex;align-items:center;gap:2px;height:26px;padding:0 8px 0 6px;border:0;border-radius:6px;background:var(--act);color:var(--btn-tx);font:inherit;font-size:12px;line-height:16px;font-weight:calc(400 + var(--fw));letter-spacing:-.3px;transition:background-color .3s ease}.pdv{position:absolute;right:0;top:0}.pdv svg,.pdb svg{display:block;width:16px;height:16px}
 .pdf{gap:20px 40px}.pdf label{font-size:13px;line-height:18px;font-weight:calc(400 + var(--fw));color:var(--tx2)}
 .pdf input{height:48px;margin:0;padding:12px 0;border-width:0 0 1px;border-radius:0;background:none;font-size:16px;line-height:24px;font-weight:calc(400 + var(--fw))}.pdf input{padding-right:24px}
