@@ -1120,7 +1120,7 @@ body.is-pd .pback{display:flex;width:fit-content;height:62px;box-sizing:border-b
 @media (hover:hover) and (pointer:fine){.pdb button:hover{background:var(--act-h)}}
 @media (max-width:720px){body.is-pd .nav .pback{width:auto;height:52px;margin:0;padding:14px 20px 13px;border-bottom:1px solid var(--line)}#pdet{margin-top:28px}.pdh{gap:14px}.pdh h1{font-size:20px;line-height:28px}.pdh p{font-size:14px;line-height:22px}.pds{margin-top:40px}.pdf{grid-template-columns:1fr}.pdf input{font-size:16px}.pdx pre{padding:64px 20px 24px}.pdb{top:16px;right:16px}}
 /* 안내 박스는 소개 섹션 안에 있고, 모바일은 시안이 나오기 전까지 지금처럼 맨 위에 보임 */
-#pdet .pbk,#pdet .pty,.pdv,.pdr{display:none}#pdet .pdo i{font-style:normal}
+#pdet .pbk,#pdet .pty,.pdv,.pdr{display:none}@media (max-width:720px){.pdb .pdz{display:none}}#pdet .pdo i{font-style:normal}
 @media (max-width:720px){#pasd,.pfx{display:none}.pdm{display:flex;flex-direction:column}.pds.pd1{display:contents}.pd1 h2{margin-top:40px}.pd1 .pdo{order:-1;margin:28px 0 0}.pds.pd1>p:last-of-type,.pds ul li:last-child{margin:0}.pd1 .pdo svg+svg{display:none}}
 /* PC 상세(피그마 495:11511, 은지 2027-01-01): 배너 색은 폴더 종류 색. 스크롤은 콘텐츠 글 상세와 같음(배너 고정, 흐려짐, 본문이 덮으며 올라감) */
 @media (min-width:721px){
@@ -1131,7 +1131,7 @@ body.is-pd #pmain{width:100%}body.is-pd .nav .pback{display:none}
 #pdet .pbk{display:flex;align-items:center;gap:4px;position:absolute;left:max(20px,calc(50% - 558px));top:74px;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:inherit;text-decoration:none}
 #pdet .pty{display:block;width:fit-content;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.2);font-size:13px;line-height:18px;font-weight:calc(500 + var(--fw))}
 .pdh h1{margin:12px 0 0;font-size:30px;line-height:40px;font-weight:calc(700 + var(--fw));letter-spacing:-.4px}.pdh p{margin:8px 0 0;line-height:22px;font-weight:calc(400 + var(--fw));color:inherit}
-.pdm,.pdr{position:relative;z-index:1;background:var(--bg);padding:40px max(20px,calc(50% - 340px)) 82px}
+.pdm,.pdr{position:relative;z-index:1;background:var(--bg);padding:68px max(20px,calc(50% - 340px)) 82px}
 .pds{position:relative;margin-top:80px}.pds.pd1{margin-top:0}.pds:nth-child(2)::before,.pds:nth-child(3)::before{content:"";position:absolute;left:0;right:0;top:-40px;height:1px;background:var(--line)}
 .pd1 .pdo{align-items:center;gap:6px;margin:18px 0 0;padding:14px 12px;background:#f6f8fa;font-size:14px;line-height:20px;font-weight:calc(400 + var(--fw))}:root[data-mode=dark] .pd1 .pdo{background:#20272f}.pds.pd1>p{margin:0}
 .pd1 .pdo svg:first-child{display:none}.pd1 .pdo svg{width:18px;height:18px;margin:0;color:#EF5855}.pd1 .pdo b{font-weight:inherit}.pdo :is(span,i),.pds:not(.pd1) .pdo{display:none}
@@ -1150,7 +1150,7 @@ body.is-pd #pmain{width:100%}body.is-pd .nav .pback{display:none}
 .pdx{border-radius:32px}.pdb{top:31px;right:31px;gap:4px}
 .pds .pdg li{padding:0 0 14px 28px}.pdg li::before{left:1.67px;top:2.67px;width:16.67px;height:16.67px;font-size:11px;line-height:16.67px}.pdg li:not(:last-child)::after{left:9.5px;top:23px;bottom:1px}.pdg h3{font-size:15px;line-height:22px}.pds .pdg p{font-size:13px;line-height:18px;color:var(--tx1)}
 .pdr{display:block;padding-top:62px;padding-bottom:0}.pdr::before{content:"";position:absolute;left:max(20px,calc(50% - 340px));right:max(20px,calc(50% - 340px));top:0;height:1px;background:var(--line)}.pdr>h2{margin:0 0 24px;font-size:22px;line-height:32px;font-weight:calc(600 + var(--fw));letter-spacing:-.4px}.pdr .pitems{max-width:656px}
-body.is-pd .nav .shade{display:none}body.is-pd .nav:not(.scrolled,.fd) :is(.lab,.sch){color:#FBFCFD}body.is-pd .nav:not(.scrolled,.fd) .sep{background:#FBFCFD}body.is-pd .nav:not(.scrolled,.fd) .mode{background:rgba(255,255,255,.4)}body.is-pd .nav:not(.scrolled,.fd) .logo .wm-d{display:none}body.is-pd .nav:not(.scrolled,.fd) .logo .wm-l{display:block}
+body.is-pd .nav .shade{display:none}body.is-pd .nav:not(.scrolled,.fd) :is(.lab,.sch){color:#FBFCFD}body.is-pd .nav:not(.scrolled,.fd) .sep{background:#FBFCFD}body.is-pd .nav:not(.scrolled,.fd) .mode{background:rgba(255,255,255,.4)}:root[data-mode=dark] body:is(.is-pd,.is-art:not(.is-lt)) .nav:not(.scrolled,.fd) .mode .sun path{fill:#FBFCFD}body.is-pd .nav:not(.scrolled,.fd) .logo .wm-d{display:none}body.is-pd .nav:not(.scrolled,.fd) .logo .wm-l{display:block}
 body.is-pd .nav.scrolled~.aprog{display:block}
 }
 @media (min-width:721px) and (hover:hover) and (pointer:fine){.pdv:hover{background:var(--act-h)}}
@@ -1239,7 +1239,7 @@ body.is-art .nav .shade{display:none}
 .aprog{position:fixed;left:0;right:0;top:56px;height:4px;background:var(--line);z-index:21;display:none}
 .aprog i{display:block;height:100%;width:100%;background:var(--tx1);transform-origin:0 50%;transform:scaleX(0)}
 body.is-art .nav.scrolled~.aprog{display:block}
-.aside{position:fixed;top:50%;left:calc(50% - 340px - 92px - 75px);width:75px;transform:translateY(-50%);display:flex;flex-direction:column;gap:20px;padding:18px 10px;background:var(--card-p);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.08);z-index:15;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.aside{position:fixed;bottom:24px;left:calc(50% - 340px - 92px - 75px);width:75px;display:flex;flex-direction:column;gap:20px;padding:18px 10px;background:var(--card-p);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.08);z-index:15;opacity:0;pointer-events:none;transition:opacity .3s ease}
 :root[data-mode=dark] .aside{box-shadow:none}
 .aside.on{opacity:1;pointer-events:auto}
 .aside button{flex-direction:column;gap:4px;width:100%;font-size:13px;line-height:18px;letter-spacing:-.3px;color:var(--tx2)}
@@ -1413,7 +1413,7 @@ body.is-solo .card.on .ctl{left:19px;right:19px;bottom:19px;transform:none;flex-
 body.is-solo .card.on .ctl .bx{width:auto;height:48px;padding:14px 16px;border-radius:12px}
 body.is-solo .card.on .ctl .szb input{flex:1;width:0;font-size:14px}
 body.is-solo .card.on .ctl .rst{display:flex;align-items:center;gap:4px;align-self:center;width:auto;height:36px;white-space:nowrap;margin:0;padding:8px;font-size:14px;line-height:20px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px}
-body.is-solo .card.on .ctl .rst::after{content:"새로고침"}
+body.is-solo .card.on .ctl .rst::after{content:"초기화"}
 html[lang=en] body.is-solo .card.on .ctl .rst::after{content:"Reset"}
 body.is-solo .card.on .pop{left:0;right:0;top:112px}
 body.is-solo .card.on :is(.aic,.nrm){--z:1.1}
