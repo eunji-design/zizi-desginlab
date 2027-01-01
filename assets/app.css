@@ -1131,7 +1131,7 @@ body.is-pd #pmain{width:100%}body.is-pd .nav .pback{display:none}
 #pdet .pbk{display:flex;align-items:center;gap:4px;position:absolute;left:max(20px,calc(50% - 558px));top:74px;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:inherit;text-decoration:none}
 #pdet .pty{display:block;width:fit-content;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.2);font-size:13px;line-height:18px;font-weight:calc(500 + var(--fw))}
 .pdh h1{margin:16px 0 0;font-size:30px;line-height:40px;font-weight:calc(700 + var(--fw));letter-spacing:-.4px}.pdh p{margin:8px 0 0;line-height:22px;font-weight:calc(400 + var(--fw));color:inherit}
-.pdm,.pdr{position:relative;z-index:1;background:var(--bg);padding:68px max(20px,calc(50% - 340px)) 82px}
+.pdm,.pdr{position:relative;z-index:1;background:var(--bg);padding:52px max(20px,calc(50% - 340px)) 82px}
 .pds{position:relative;margin-top:80px}.pds.pd1{margin-top:0}.pds:nth-child(2)::before,.pds:nth-child(3)::before{content:"";position:absolute;left:0;right:0;top:-40px;height:1px;background:var(--line)}
 .pd1 .pdo{align-items:center;gap:6px;margin:18px 0 0;padding:14px 12px;background:#f6f8fa;font-size:14px;line-height:20px;font-weight:calc(400 + var(--fw))}:root[data-mode=dark] .pd1 .pdo{background:#20272f}.pds.pd1>p{margin:0}
 .pd1 .pdo svg:first-child{display:none}.pd1 .pdo svg{width:18px;height:18px;margin:0;color:#EF5855}.pd1 .pdo b{font-weight:inherit}.pdo :is(span,i),.pds:not(.pd1) .pdo{display:none}
@@ -1216,7 +1216,7 @@ body.is-art .nav .shade{display:none}
 .ahd h1{margin:0;font-size:20px;line-height:30px;font-weight:calc(600 + var(--fw));letter-spacing:-.4px}
 .amt{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;line-height:18px;letter-spacing:-.3px}.amt i{width:1px;height:12px;background:#E6E9EF}.amt span{display:flex;align-items:center;gap:2px}.amt #aed{display:contents}.amt .ced{gap:4px}
 .ahd time{display:block;font-size:13px;line-height:18px;letter-spacing:-.3px}
-.abody{width:min(680px,100% - 40px);margin:68px auto 0;color:var(--tx1);font-size:15px;line-height:24px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px}
+.abody{width:min(680px,100% - 40px);margin:52px auto 0;color:var(--tx1);font-size:15px;line-height:24px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px}
 .abox{background:var(--card-t);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .abox h2{margin:0;font-size:13px;line-height:18px;font-weight:calc(400 + var(--fw));color:var(--tx2)}
 .abox div{font-weight:calc(300 + var(--fw))}
@@ -1277,7 +1277,7 @@ body.is-art.is-lt .nav:not(.scrolled,.fd) .logo .wm-d{display:block}body.is-art.
 /* 스크롤하면 사진과 제목은 그 자리에 고정되고 본문(흰 면)이 덮으며 올라감 (은지 2026-12-25). */
 .ahero{position:sticky;top:0;z-index:0}
 .abody,.arel{position:relative;z-index:1}
-body.is-art .abody{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(-68px -100vmax -70px)}
+body.is-art .abody{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(-52px -100vmax -70px)}
 body.is-art .arel{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
 .nav .aback{display:none}
 /* 모바일 상세 시안 (350:7993): 전체 보기 줄은 헤더 안에 붙고(52), 제목 24/36 */
