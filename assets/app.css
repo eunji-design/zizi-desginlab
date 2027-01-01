@@ -1118,13 +1118,8 @@ body.is-pd .pback{display:flex;width:fit-content;height:62px;box-sizing:border-b
 .pdg h3{margin:0;font-size:16px;line-height:28px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px}.pds .pdg p{margin:2px 0 0;font-size:15px;line-height:24px;color:var(--tx2)}
 .pdb{position:absolute;top:20px;right:20px;display:flex;gap:6px}.pdb button{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px 0 10px;border:0;border-radius:8px;background:var(--act);color:var(--btn-tx);font:inherit;font-size:13px;font-weight:calc(400 + var(--fw));transition:background-color .3s ease}
 @media (hover:hover) and (pointer:fine){.pdb button:hover{background:var(--act-h)}}
-@media (max-width:720px){body.is-pd .nav .pback{width:auto;height:52px;margin:0;padding:14px 20px 13px;border-bottom:1px solid var(--line)}#pdet{margin-top:28px}.pdh{gap:14px}.pdh h1{font-size:20px;line-height:28px}.pdh p{font-size:14px;line-height:22px}.pds{margin-top:40px}.pdf{grid-template-columns:1fr}.pdf input{font-size:16px}.pdx pre{padding:64px 20px 24px}.pdb{top:16px;right:16px}}
-/* 안내 박스는 소개 섹션 안에 있고, 모바일은 시안이 나오기 전까지 지금처럼 맨 위에 보임 */
-#pdet .pbk,#pdet .pty,.pdv,.pdr{display:none}@media (max-width:720px){.pdb .pdz{display:none}}#pdet .pdo i{font-style:normal}
-@media (max-width:720px){#pasd,.pfx{display:none}.pdm{display:flex;flex-direction:column}.pds.pd1{display:contents}.pd1 h2{margin-top:40px}.pd1 .pdo{order:-1;margin:28px 0 0}.pds.pd1>p:last-of-type,.pds ul li:last-child{margin:0}.pd1 .pdo svg+svg{display:none}}
-/* PC 상세(피그마 495:11511, 은지 2027-01-01): 배너 색은 폴더 종류 색. 스크롤은 콘텐츠 글 상세와 같음(배너 고정, 흐려짐, 본문이 덮으며 올라감) */
-@media (min-width:721px){
-body.is-pd #pmain{width:100%}body.is-pd .nav .pback{display:none}
+/* 상세(피그마 PC 495:11511, 모바일 495:11546, 은지 2027-01-01): 배너 색은 폴더 종류 색. 스크롤은 콘텐츠 글 상세와 같음(배너 고정, 흐려짐, 본문이 덮으며 올라감) */
+body.is-pd #pmain{width:100%;max-width:none;padding:0}body.is-pd .nav .pback{display:none}
 #pdet{max-width:none;margin:0}
 .pdh{display:block;position:sticky;top:0;z-index:0;box-sizing:border-box;min-height:276px;margin-top:-56px;padding:120px 0 40px;--wh:rgba(255,255,255,.15);background:linear-gradient(var(--wh),var(--wh)),linear-gradient(162.33deg,var(--a) 3.76%,var(--b) 53.76%);color:#FBFCFD}:root[data-mode=dark] .pdh{--wh:rgba(19,23,28,.15)}/* color-mix 로 섞으면 중간색이 시안과 달라져서, 원래 색 위에 15% 를 덮음 */
 .pdh>.pfd{display:none}.pdh>div{width:min(680px,100% - 40px);margin:0 auto}
@@ -1134,10 +1129,10 @@ body.is-pd #pmain{width:100%}body.is-pd .nav .pback{display:none}
 .pdm,.pdr{position:relative;z-index:1;background:var(--bg);padding:52px max(20px,calc(50% - 340px)) 82px}
 .pds{position:relative;margin-top:80px}.pds.pd1{margin-top:0}.pds:nth-child(2)::before,.pds:nth-child(3)::before{content:"";position:absolute;left:0;right:0;top:-40px;height:1px;background:var(--line)}
 .pd1 .pdo{align-items:center;gap:6px;margin:18px 0 0;padding:14px 12px;background:#f6f8fa;font-size:14px;line-height:20px;font-weight:calc(400 + var(--fw))}:root[data-mode=dark] .pd1 .pdo{background:#20272f}.pds.pd1>p{margin:0}
-.pd1 .pdo svg:first-child{display:none}.pd1 .pdo svg{width:18px;height:18px;margin:0;color:var(--tx1)}.pd1 .pdo b{font-weight:inherit}.pdo :is(span,i),.pds:not(.pd1) .pdo{display:none}
+.pd1 .pdo svg{margin:0;color:var(--tx1)}
 .pds ul{padding:0;list-style:none}.pds li{margin:0 0 4px;padding-left:24px}.pds li:last-child{margin:0}
 .pds ul li{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M6.45 11.17 4.09 8.81a1.117 1.117 0 0 0-1.58 1.58l3.145 3.145a1.125 1.125 0 0 0 1.59 0L15.19 5.59a1.117 1.117 0 0 0-1.58-1.58z' fill='%230084FF'/%3E%3C/svg%3E") 0 4px no-repeat}
-.pds .pdn{margin:-12px 0 20px;font-size:13px;line-height:18px}.pds .pdv+.pdn{margin:-8px 0 26px}
+.pds .pdn{margin:-12px 0 20px;font-size:13px;line-height:18px}.pds .pdv+.pdn{margin:-8px 0 26px}.pds .pdn br{display:none}
 .pdv,.pdb button{display:inline-flex;align-items:center;gap:2px;height:26px;padding:0 8px 0 6px;border:0;border-radius:6px;background:var(--act);color:var(--btn-tx);font:inherit;font-size:12px;line-height:16px;font-weight:calc(400 + var(--fw));letter-spacing:-.3px;transition:background-color .3s ease}.pdv{position:absolute;right:0;top:0}.pdv svg,.pdb svg{display:block;width:16px;height:16px}
 .pdf{gap:20px 40px}.pdf label{font-size:13px;line-height:18px;font-weight:calc(400 + var(--fw));color:var(--tx2)}
 .pdf input{height:44px;margin:0;padding:8px 0 12px;border-width:0 0 1px;border-radius:0;background:none;font-size:16px;line-height:24px;font-weight:calc(400 + var(--fw))}.pdf input{padding-right:24px}
@@ -1149,9 +1144,16 @@ body.is-pd #pmain{width:100%}body.is-pd .nav .pback{display:none}
 @media (prefers-reduced-motion:reduce){.pdf label span,.pdf label::after{transition:none}}
 .pdx{border-radius:32px}.pdb{top:31px;right:31px;gap:4px}
 .pds .pdg li{padding:0 0 14px 28px}.pdg li::before{left:1.67px;top:2.67px;width:16.67px;height:16.67px;font-size:11px;line-height:16.67px}.pdg li:not(:last-child)::after{left:9.5px;top:23px;bottom:1px}.pdg h3{font-size:15px;line-height:22px}.pds .pdg p{font-size:13px;line-height:18px;color:var(--tx1)}
-.pdr{display:block;padding-top:62px;padding-bottom:0}.pdr::before{content:"";position:absolute;left:max(20px,calc(50% - 340px));right:max(20px,calc(50% - 340px));top:0;height:1px;background:var(--line)}.pdr>h2{margin:0 0 24px;font-size:22px;line-height:32px;font-weight:calc(600 + var(--fw));letter-spacing:-.4px}.pdr .pitems{max-width:656px}
+.pdr{display:block;padding-top:62px;padding-bottom:0}.pdr::before{content:"";position:absolute;left:max(20px,calc(50% - 340px));right:max(20px,calc(50% - 340px));top:0;height:1px;background:var(--line)}.pdr>h2{margin:0 0 24px;font-size:22px;line-height:32px;font-weight:calc(600 + var(--fw));letter-spacing:-.4px}
 body.is-pd .nav .shade{display:none}body.is-pd .nav:not(.scrolled,.fd) :is(.lab,.sch){color:#FBFCFD}body.is-pd .nav:not(.scrolled,.fd) .sep{background:#FBFCFD}body.is-pd .nav:not(.scrolled,.fd) .mode{background:rgba(255,255,255,.4)}body.is-pd .nav:not(.scrolled,.fd) .logo .wm-d{display:none}body.is-pd .nav:not(.scrolled,.fd) .logo .wm-l{display:block}
 body.is-pd .nav.scrolled~.aprog{display:block}
+/* 모바일 시안(495:11546): 전체 보기 줄은 헤더 안(글 상세와 같음), 배너 264(시안 324에서 상태바 60 제외) */
+@media (max-width:720px){
+#pdet .pbk{display:none}body.is-pd .nav .pback{display:flex;align-self:flex-start;width:auto;height:52px;margin:0;padding:14px 20px;transition:opacity .3s ease,color .3s ease}body.is-pd .nav:not(.scrolled,.fd) .pback{color:#FBFCFD}
+.pdh{min-height:264px;margin-top:-108px;padding:128px 0 32px;background:linear-gradient(var(--wh),var(--wh)),linear-gradient(116.63deg,var(--a) 3.76%,var(--b) 53.76%)}
+.pdh h1{margin-top:10px;font-size:24px;line-height:36px}.pdh p{margin-top:6px;font-size:15px}
+.pdm{padding-top:28px}.pds .pdv+.pdn{padding-right:75px}.pds .pdn br{display:inline}.pdf{grid-template-columns:1fr;gap:18px}.pdx pre{padding:72px 24px 28px}
+.pdr>h2{font-size:20px;line-height:30px}body.is-pd .foot{margin-top:60px!important;margin-bottom:140px!important}body.is-pd .cbf{bottom:calc(64px + env(safe-area-inset-bottom))}#pasd #pshr{font-size:0;gap:0}
 }
 @media (min-width:721px) and (hover:hover) and (pointer:fine){.pdv:hover{background:var(--act-h)}}
 /* ===== 콘텐츠 목록 (234:7302 / 225:2809) ===== */
