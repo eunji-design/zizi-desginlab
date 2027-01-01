@@ -1126,11 +1126,11 @@ body.is-pd .pback{display:flex;width:fit-content;height:62px;box-sizing:border-b
 @media (min-width:721px){
 body.is-pd #pmain{width:100%}body.is-pd .nav .pback{display:none}
 #pdet{max-width:none;margin:0}
-.pdh{display:block;position:sticky;top:0;z-index:0;box-sizing:border-box;min-height:276px;margin-top:-56px;padding:124px 0 40px;--wh:rgba(255,255,255,.15);background:linear-gradient(var(--wh),var(--wh)),linear-gradient(162.33deg,var(--a) 3.76%,var(--b) 53.76%);color:#FBFCFD}:root[data-mode=dark] .pdh{--wh:rgba(19,23,28,.15)}/* color-mix 로 섞으면 중간색이 시안과 달라져서, 원래 색 위에 15% 를 덮음 */
+.pdh{display:block;position:sticky;top:0;z-index:0;box-sizing:border-box;min-height:276px;margin-top:-56px;padding:120px 0 40px;--wh:rgba(255,255,255,.15);background:linear-gradient(var(--wh),var(--wh)),linear-gradient(162.33deg,var(--a) 3.76%,var(--b) 53.76%);color:#FBFCFD}:root[data-mode=dark] .pdh{--wh:rgba(19,23,28,.15)}/* color-mix 로 섞으면 중간색이 시안과 달라져서, 원래 색 위에 15% 를 덮음 */
 .pdh>.pfd{display:none}.pdh>div{width:min(680px,100% - 40px);margin:0 auto}
 #pdet .pbk{display:flex;align-items:center;gap:4px;position:absolute;left:max(20px,calc(50% - 558px));top:74px;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:inherit;text-decoration:none}
 #pdet .pty{display:block;width:fit-content;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.2);font-size:13px;line-height:18px;font-weight:calc(500 + var(--fw))}
-.pdh h1{margin:12px 0 0;font-size:30px;line-height:40px;font-weight:calc(700 + var(--fw));letter-spacing:-.4px}.pdh p{margin:8px 0 0;line-height:22px;font-weight:calc(400 + var(--fw));color:inherit}
+.pdh h1{margin:16px 0 0;font-size:30px;line-height:40px;font-weight:calc(700 + var(--fw));letter-spacing:-.4px}.pdh p{margin:8px 0 0;line-height:22px;font-weight:calc(400 + var(--fw));color:inherit}
 .pdm,.pdr{position:relative;z-index:1;background:var(--bg);padding:68px max(20px,calc(50% - 340px)) 82px}
 .pds{position:relative;margin-top:80px}.pds.pd1{margin-top:0}.pds:nth-child(2)::before,.pds:nth-child(3)::before{content:"";position:absolute;left:0;right:0;top:-40px;height:1px;background:var(--line)}
 .pd1 .pdo{align-items:center;gap:6px;margin:18px 0 0;padding:14px 12px;background:#f6f8fa;font-size:14px;line-height:20px;font-weight:calc(400 + var(--fw))}:root[data-mode=dark] .pd1 .pdo{background:#20272f}.pds.pd1>p{margin:0}
@@ -1150,7 +1150,7 @@ body.is-pd #pmain{width:100%}body.is-pd .nav .pback{display:none}
 .pdx{border-radius:32px}.pdb{top:31px;right:31px;gap:4px}
 .pds .pdg li{padding:0 0 14px 28px}.pdg li::before{left:1.67px;top:2.67px;width:16.67px;height:16.67px;font-size:11px;line-height:16.67px}.pdg li:not(:last-child)::after{left:9.5px;top:23px;bottom:1px}.pdg h3{font-size:15px;line-height:22px}.pds .pdg p{font-size:13px;line-height:18px;color:var(--tx1)}
 .pdr{display:block;padding-top:62px;padding-bottom:0}.pdr::before{content:"";position:absolute;left:max(20px,calc(50% - 340px));right:max(20px,calc(50% - 340px));top:0;height:1px;background:var(--line)}.pdr>h2{margin:0 0 24px;font-size:22px;line-height:32px;font-weight:calc(600 + var(--fw));letter-spacing:-.4px}.pdr .pitems{max-width:656px}
-body.is-pd .nav .shade{display:none}body.is-pd .nav:not(.scrolled,.fd) :is(.lab,.sch){color:#FBFCFD}body.is-pd .nav:not(.scrolled,.fd) .sep{background:#FBFCFD}body.is-pd .nav:not(.scrolled,.fd) .mode{background:rgba(255,255,255,.4)}:root[data-mode=dark] body:is(.is-pd,.is-art:not(.is-lt)) .nav:not(.scrolled,.fd) .mode .sun path{fill:#FBFCFD}body.is-pd .nav:not(.scrolled,.fd) .logo .wm-d{display:none}body.is-pd .nav:not(.scrolled,.fd) .logo .wm-l{display:block}
+body.is-pd .nav .shade{display:none}body.is-pd .nav:not(.scrolled,.fd) :is(.lab,.sch){color:#FBFCFD}body.is-pd .nav:not(.scrolled,.fd) .sep{background:#FBFCFD}body.is-pd .nav:not(.scrolled,.fd) .mode{background:rgba(255,255,255,.4)}body.is-pd .nav:not(.scrolled,.fd) .logo .wm-d{display:none}body.is-pd .nav:not(.scrolled,.fd) .logo .wm-l{display:block}
 body.is-pd .nav.scrolled~.aprog{display:block}
 }
 @media (min-width:721px) and (hover:hover) and (pointer:fine){.pdv:hover{background:var(--act-h)}}
@@ -1197,7 +1197,7 @@ body.is-art #art{display:block}
 /* ===== 콘텐츠 상세 (225:3292, 스크롤 231:4119) ===== */
 body.is-art .nav:not(.scrolled,.fd) :is(.lab,.sch){color:#FBFCFD}body.is-art .nav:not(.scrolled,.fd) .sep{background:#FBFCFD}body.is-art .nav:not(.scrolled,.fd) .mode{background:rgba(255,255,255,.4)}
 /* 흰 바탕 사진(BRUNCH의 lt)에서는 사진 위 글자를 진한 색으로. 라이트·다크 모두 같음 */
-body.is-lt .ahero{color:#3B4453}body.is-art.is-lt .nav:not(.scrolled,.fd) :is(.lab,.sch){color:#3B4453}body.is-art.is-lt .nav:not(.scrolled,.fd) .sep{background:#D7DCE4}body.is-art.is-lt .nav:not(.scrolled,.fd) .mode{background:#E6E9EF}
+body.is-lt .ahero{color:#3B4453}body.is-art.is-lt .nav:not(.scrolled,.fd) :is(.lab,.sch){color:#3B4453}body.is-art.is-lt .nav:not(.scrolled,.fd) .sep{background:#D7DCE4}body.is-art.is-lt .nav:not(.scrolled,.fd) .mode{background:#E6E9EF}body.is-art.is-lt .nav:not(.scrolled,.fd) .mode .sun path{fill:#3B4453}
 
 body.is-art .nav .shade{display:none}
 .ahero{position:relative;margin-top:-56px;height:340px;background:#0084FF;color:#FBFCFD;overflow:hidden}
