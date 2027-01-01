@@ -1297,7 +1297,6 @@ body.is-art .ahero{margin-top:-108px}
 .ahd{width:100%;gap:16px}.amt{margin-top:12px}.atags{height:18px}.ahd h1{margin-right:0;font-size:min(24px,6.66vw);line-height:1.5}
 .abody{margin-top:28px}body.is-art .abody{clip-path:inset(-28px -100vmax -70px)}
 .abody>.abox:first-of-type{margin-bottom:32px}
-body.is-art .aprog{top:108px}
 }
 /* 하단 안내 (250:9046) */
 /* 관련 콘텐츠 (298:3130): 목록과 같은 항목. 읽기 진행률에 들어가지 않게 본문 밖에 둠 */
@@ -1308,6 +1307,13 @@ body.is-art .aprog{top:108px}
 :root:root body.is-art.is-art:has(#arel){background-image:linear-gradient(var(--bg),var(--bg));background-size:100% 700px;background-repeat:no-repeat}
 .anote{font-size:12px;line-height:18px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px;color:var(--tx3)}.anote p{margin:0}
 .anote a,.asrc a{color:inherit;text-decoration:underline;text-underline-position:from-font;text-decoration-skip-ink:none}.anote a:focus-visible,.asrc a:focus-visible{color:var(--lkh)}@media (hover:hover) and (pointer:fine){.anote a:hover,.asrc a:hover{color:var(--lkh)}}
+/* 읽기 네비(495:14903): 스크롤하면 로고 심볼, 가운데 제목, 아래 진행률 바. 모바일은 모드 버튼과 전체 보기 줄도 숨김(줄 높이는 남겨 화면이 튀지 않게) */
+.nav .ntt{position:absolute;left:50%;top:17px;width:min(793px,100% - 300px);margin:0;transform:translate(-50%,6px);text-align:center;font-size:15px;line-height:22px;font-weight:calc(400 + var(--fw));letter-spacing:-.3px;color:var(--tx1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,transform .3s ease,visibility 0s .3s}
+.nav.rd .ntt{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .3s ease,transform .3s ease}
+.nav .logo>span{transition:opacity .3s ease}.nav .brand .sep{transition:background-color .3s,opacity .3s ease}.nav.rd :is(.logo>span,.sep,.lab){opacity:0}
+.nav .mode,.nav :is(.aback,.pback){transition:opacity .3s ease,color .3s ease,background-color .3s ease}
+@media (max-width:720px){.nav .ntt{width:calc(100% - 122px)}.nav.rd .mode,.nav.rd :is(.aback,.pback){opacity:0;visibility:hidden;pointer-events:none}.nav.rd::before{bottom:52px}.nav.rd .shade{display:none}.nav.rd~.aprog{display:block}}
+@media (prefers-reduced-motion:reduce){.nav .ntt{transition:none}}
 html{word-break:keep-all;overflow-wrap:break-word}
 
 .citem :is(h2,.ct){font-size:16px;line-height:24px}

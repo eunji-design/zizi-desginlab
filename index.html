@@ -1336,7 +1336,6 @@ body.is-art .ahero{margin-top:-108px}
 .ahd{width:100%;gap:16px}.amt{margin-top:12px}.atags{height:18px}.ahd h1{margin-right:0;font-size:min(24px,6.66vw);line-height:1.5}
 .abody{margin-top:28px}body.is-art .abody{clip-path:inset(-28px -100vmax -70px)}
 .abody>.abox:first-of-type{margin-bottom:32px}
-body.is-art .aprog{top:108px}
 }
 /* 하단 안내 (250:9046) */
 /* 관련 콘텐츠 (298:3130): 목록과 같은 항목. 읽기 진행률에 들어가지 않게 본문 밖에 둠 */
@@ -1347,6 +1346,13 @@ body.is-art .aprog{top:108px}
 :root:root body.is-art.is-art:has(#arel){background-image:linear-gradient(var(--bg),var(--bg));background-size:100% 700px;background-repeat:no-repeat}
 .anote{font-size:12px;line-height:18px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px;color:var(--tx3)}.anote p{margin:0}
 .anote a,.asrc a{color:inherit;text-decoration:underline;text-underline-position:from-font;text-decoration-skip-ink:none}.anote a:focus-visible,.asrc a:focus-visible{color:var(--lkh)}@media (hover:hover) and (pointer:fine){.anote a:hover,.asrc a:hover{color:var(--lkh)}}
+/* 읽기 네비(495:14903): 스크롤하면 로고 심볼, 가운데 제목, 아래 진행률 바. 모바일은 모드 버튼과 전체 보기 줄도 숨김(줄 높이는 남겨 화면이 튀지 않게) */
+.nav .ntt{position:absolute;left:50%;top:17px;width:min(793px,100% - 300px);margin:0;transform:translate(-50%,6px);text-align:center;font-size:15px;line-height:22px;font-weight:calc(400 + var(--fw));letter-spacing:-.3px;color:var(--tx1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,transform .3s ease,visibility 0s .3s}
+.nav.rd .ntt{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .3s ease,transform .3s ease}
+.nav .logo>span{transition:opacity .3s ease}.nav .brand .sep{transition:background-color .3s,opacity .3s ease}.nav.rd :is(.logo>span,.sep,.lab){opacity:0}
+.nav .mode,.nav :is(.aback,.pback){transition:opacity .3s ease,color .3s ease,background-color .3s ease}
+@media (max-width:720px){.nav .ntt{width:calc(100% - 122px)}.nav.rd .mode,.nav.rd :is(.aback,.pback){opacity:0;visibility:hidden;pointer-events:none}.nav.rd::before{bottom:52px}.nav.rd .shade{display:none}.nav.rd~.aprog{display:block}}
+@media (prefers-reduced-motion:reduce){.nav .ntt{transition:none}}
 html{word-break:keep-all;overflow-wrap:break-word}
 
 .citem :is(h2,.ct){font-size:16px;line-height:24px}
@@ -1783,7 +1789,10 @@ $('mode').addEventListener('click',()=>{pick=document.documentElement.dataset.mo
 
 /* navigation: 스크롤하면 scrolled=true */
 const nav=$('nav');/* 글 상세는 사진이 고정이라, 본문이 헤더에 닿을 때부터 유리 효과 */
-const onS=()=>{const c=document.body.classList,h=c.contains('is-art')&&document.querySelector('.ahero')||c.contains('is-pd')&&innerWidth>720&&document.querySelector('.pdh');nav.classList.toggle('scrolled',scrollY>(h?Math.max(0,h.offsetHeight-nav.offsetHeight):0))};addEventListener('resize',()=>onS());addEventListener('scroll',onS,{passive:true});onS();
+/* 읽기 네비(피그마 495:14903, 은지 2027-01-01): 글·프롬프트 상세에서 제목이 지나가면 로고 심볼 + 가운데 제목(.rd) */
+const ntt=document.createElement('p');ntt.className='ntt';ntt.setAttribute('aria-hidden','true');nav.querySelector('.bar').append(ntt);
+const onS=()=>{const c=document.body.classList,h=c.contains('is-art')?document.querySelector('.ahero'):c.contains('is-pd')?document.querySelector('.pdh'):null,f=h&&(innerWidth>720||c.contains('is-art')),on=scrollY>(f?Math.max(0,h.offsetHeight-nav.offsetHeight):0),rd=!!h&&on&&!c.contains('is-sch')&&(!!f||h.getBoundingClientRect().bottom<=nav.offsetHeight);nav.classList.toggle('scrolled',on);
+ if(rd&&!nav.classList.contains('rd')){const t=h.querySelector('h1').cloneNode(true);t.querySelectorAll('br').forEach(b=>b.replaceWith(' '));ntt.textContent=t.textContent.replace(/\s+/g,' ').trim()}nav.classList.toggle('rd',rd)};addEventListener('resize',()=>onS());addEventListener('scroll',onS,{passive:true});onS();
 
 /* ---------- 인터랙션 데이터 ---------- */
 const MQI={z:(z=>'<svg viewBox="0 0 42 42" fill="none" aria-hidden="true">'+z.b+z.l+'<g class="ey">'+z.e+'</g><defs>'+z.d+'</defs></svg>')(ZZ('q','scale(1.3125)')),h:'<svg viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M17.8703 15.4321C19.1425 15.4321 20.2721 16.0741 20.9815 17.0666V17.0768L20.9815 17.0666C21.691 16.0741 22.8206 15.4321 24.0928 15.4321C26.2405 15.4321 27.9815 17.2616 27.9815 19.5183C27.9815 20.4441 27.6885 21.298 27.1946 21.9832C27.018 22.2303 26.8301 22.482 26.6268 22.7388L26.6268 22.7388C25.5893 24.0488 24.1475 25.4893 21.7234 27.1075C21.499 27.2573 21.2403 27.3322 20.9815 27.3321C20.7228 27.3322 20.4641 27.2573 20.2397 27.1075C18.3849 25.8694 17.1051 24.7352 16.1416 23.684L16.1417 23.6839C15.5991 23.0919 15.1567 22.5263 14.7685 21.9832C14.2746 21.298 13.9815 20.4441 13.9815 19.5183C13.9815 17.2616 15.7226 15.4321 17.8703 15.4321Z" fill="url(#mqHg)"/><defs><linearGradient id="mqHg" x1="20.98" y1="15.43" x2="20.98" y2="27.33" gradientUnits="userSpaceOnUse"><stop stop-color="#FF9999"/><stop offset="1" stop-color="#FF5252"/></linearGradient></defs></svg>',t:'<svg viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M20.1359 13.4836C20.5216 12.8213 21.4784 12.8213 21.8641 13.4836L23.6878 16.6146C23.8291 16.8572 24.0658 17.0292 24.3402 17.0886L27.8815 17.8555C28.6306 18.0177 28.9262 18.9276 28.4156 19.4991L26.0013 22.201C25.8143 22.4104 25.7238 22.6887 25.7521 22.9681L26.1171 26.573C26.1943 27.3355 25.4203 27.8979 24.719 27.5888L21.4032 26.1277C21.1463 26.0145 20.8537 26.0145 20.5968 26.1277L17.281 27.5888C16.5797 27.8979 15.8057 27.3355 15.8829 26.573L16.2479 22.9681C16.2762 22.6887 16.1857 22.4104 15.9987 22.201L13.5844 19.4991C13.0738 18.9276 13.3694 18.0177 14.1185 17.8555L17.6598 17.0886C17.9342 17.0292 18.1709 16.8572 18.3122 16.6146L20.1359 13.4836Z" fill="url(#mqSg)"/><defs><linearGradient id="mqSg" x1="21" y1="12" x2="21" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0.302885" stop-color="#FFA231"/><stop offset="1" stop-color="#FFC3BA"/></linearGradient></defs></svg>'};
@@ -2733,8 +2742,8 @@ const PRM=(()=>{const B=document.body.classList,M=$('pmain'),PER=10,FD={Data:['#
    +'<section class="pds"><h2>프롬프트</h2><div class="pdx"><div class="pdb"><button type="button">'+A.copy+'복사</button><button type="button">'+'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path transform="translate(2 2)" fill-rule="evenodd" clip-rule="evenodd" d="'+DL+'" fill="currentColor"/></svg>다운로드</button></div><pre></pre></div></section>'
    +'<section class="pds"><h2>세팅 가이드</h2><p class="pdn">AI가 아래 순서대로 도와줘요.</p>'+nt(p)+'<ol class="pdg">'+p.g.map(g=>'<li><h3>'+g[0]+'</h3><p>'+g[1]+'</p></li>').join('')+'</ol></section></div><section class="pdr"><h2>추천 프롬프트</h2><ul class="pitems">'+PRS.filter(x=>x!=p).slice(0,4).map((x,i)=>item(x,'r'+i)).join('')+'</ul></section>';body(p)};
  DT.addEventListener('input',e=>{const i=e.target.dataset.v;if(i==null)return;(VAL[cur.f]=VAL[cur.f]||{})[i]=e.target.value;body(cur)});
- /* PC 스크롤: 콘텐츠 글 상세(fade, onSc)와 같은 계산. 진행률은 세팅 가이드까지 */
- const onP=()=>{if(!B.contains('is-pd')){as.classList.remove('on');return}as.classList.toggle('on',scrollY>260);const h=DT.querySelector('.pdh'),y=Math.max(0,scrollY);if(innerWidth<721){h.style.opacity=h.style.visibility='';nav.classList.remove('fd');return}const o=Math.max(0,1-y/Math.max(1,h.getBoundingClientRect().bottom-h.querySelector('.pty').getBoundingClientRect().top));h.style.opacity=o;h.style.visibility=o?'':'hidden';nav.classList.toggle('fd',o<.6);$('aprog').style.transform='scaleX('+Math.min(1,y/Math.max(1,DT.querySelector('.pdm').getBoundingClientRect().bottom+scrollY-innerHeight))+')'};
+ /* PC 스크롤: 콘텐츠 글 상세(fade, onSc)와 같은 계산. 진행률은 세팅 가이드까지, 모바일은 진행률만 */
+ const onP=()=>{if(!B.contains('is-pd')){as.classList.remove('on');return}as.classList.toggle('on',scrollY>260);const h=DT.querySelector('.pdh'),y=Math.max(0,scrollY);$('aprog').style.transform='scaleX('+Math.min(1,y/Math.max(1,DT.querySelector('.pdm').getBoundingClientRect().bottom+scrollY-innerHeight))+')';if(innerWidth<721){h.style.opacity=h.style.visibility='';nav.classList.remove('fd');return}const o=Math.max(0,1-y/Math.max(1,h.getBoundingClientRect().bottom-h.querySelector('.pty').getBoundingClientRect().top));h.style.opacity=o;h.style.visibility=o?'':'hidden';nav.classList.toggle('fd',o<.6)};
  /* 좋아요·공유 플로팅: 콘텐츠 글과 같은 모양·자리·나타나는 때(은지 2027-01-01). 좋아요는 이 브라우저에만 저장 */
  const as=$('aside').cloneNode(true),[lb,sb2]=as.querySelectorAll('button');as.id='pasd';lb.id='plk';sb2.id='pshr';lb.querySelector('span').removeAttribute('id');M.append(as);
  let LK={};try{LK=JSON.parse(localStorage.getItem('zzPrmL')||'{}')}catch(e){}
