@@ -125,13 +125,13 @@ const write=(f,t)=>{f=path.join(DIR,f);fs.mkdirSync(path.dirname(f),{recursive:t
  /* ---------- 프롬프트 목록과 상세(한국어만) ---------- */
  {await p.goto('about:blank');await p.goto(at+'prompt/',{waitUntil:'load'});const Q=await p.evaluate(()=>zzPrompt()),PL=SITE+'prompt/',MAIN='<main class="wrap" id="pmain"></main>',
    pick=x=>p.evaluate(x=>{const m=document.getElementById('pmain'),d=document.getElementById('pdet');if(x)return d.outerHTML;d.remove();return m.innerHTML},x);
-  const ds='데이터 확인, 뉴스 모으기, 글 옮기기, AI 챗봇 제작까지 반복되는 일을 AI에게 맡기는 프롬프트를 모았어요. 내 정보만 바꿔서 복사하거나 다운로드해 쓰세요.';
+  const ds='데이터 확인, 뉴스 모으기, 글 옮기기, AI 챗봇과 아이콘 제작까지 반복되는 일을 AI에게 맡기는 프롬프트를 모았어요. 내 정보만 바꿔서 복사하거나 다운로드해 쓰세요.';
   let s=slim(page({title:Q.title,desc:ds,url:PL,keywords:['AI 프롬프트','업무 자동화 프롬프트','프롬프트 모음',...Q.all.flatMap(q=>q.kw)].join(', '),
    ld:{'@context':'https://schema.org','@graph':[{'@type':'CollectionPage',name:'AI 자동화 프롬프트 모음',description:ds,url:PL,inLanguage:'ko-KR',mainEntity:{'@type':'ItemList',numberOfItems:Q.all.length,itemListElement:Q.all.map((q,i)=>({'@type':'ListItem',position:i+1,name:q.t,url:PL+q.f+'/'}))}},crumb([NAME,SITE],['프롬프트',PL])]}}),{other:BASE+'en/'})[0];
   s=sub(s,'<body>','<body class="is-prm">');put('prompt/',PL,fill(s,MAIN,await pick(0)));
   for(const q of Q.all){const url=PL+q.f+'/';await p.goto(at+'prompt/'+q.f+'/',{waitUntil:'load'});
-   let s=slim(page({title:q.title,og:q.t,desc:desc(q.a),url,keywords:['AI 프롬프트',...q.kw].join(', '),head:' ',
-    ld:{'@context':'https://schema.org','@graph':[{'@type':'TechArticle',headline:q.t+' - AI 자동화 프롬프트',description:desc(q.a),url,mainEntityOfPage:url,inLanguage:'ko-KR',keywords:q.kw,image:SITE+'og-image.png',author:org,publisher:org},crumb([NAME,SITE],['프롬프트',PL],[q.t,url])]}}),{other:BASE+'en/'})[0];
+   let s=slim(page({title:q.title,og:q.t,desc:desc(q.a),url,keywords:['AI 프롬프트',...q.kw].join(', '),head:' ',img:q.im&&{url:SITE+q.im[0],w:q.im[1],h:q.im[2],alt:q.im[3]},
+    ld:{'@context':'https://schema.org','@graph':[{'@type':'TechArticle',headline:q.t+' - '+q.kd,description:desc(q.a),url,mainEntityOfPage:url,inLanguage:'ko-KR',keywords:q.kw,image:SITE+(q.im?q.im[0]:'og-image.png'),author:org,publisher:org},crumb([NAME,SITE],['프롬프트',PL],[q.t,url])]}}),{other:BASE+'en/'})[0];
    s=sub(s,'<body>','<body class="is-prm is-pd">');put('prompt/'+q.f+'/',url,fill(s,MAIN,await pick(1)))}}
  write('assets/app.css',A[0]);write('assets/app.js',A[1]);
  for(const[f,r]of ICONS)fs.writeFileSync(path.join(DIR,'assets',f),Buffer.from(src.match(r)[0].match(/base64,([^"]*)/)[1],'base64'));

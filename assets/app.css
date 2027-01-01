@@ -144,7 +144,7 @@ a.m{color:inherit}.foot a.m{color:var(--fm);text-decoration-color:transparent}
 /* 공유 아이콘(피그마 373:6108): 안드로이드는 점 세 개를 이은 모양, iOS와 PC 카드는 위쪽 화살표 */
 .s-a,.aos .s-i{display:none}.aos .s-a{display:inline}
 /* PC 글 상세는 시안(359:6036)대로 점 세 개 모양 */
-html:not(.ios) :is(#ashr,#ashr2) .s-i{display:none}html:not(.ios) :is(#ashr,#ashr2) .s-a{display:inline}
+html:not(.ios) :is(#ashr,#ashr2,#pshr) .s-i{display:none}html:not(.ios) :is(#ashr,#ashr2,#pshr) .s-a{display:inline}
 .snack{position:fixed;left:50%;top:140px;z-index:50;display:flex;align-items:center;gap:10px;padding:12px 16px 12px 14px;border-radius:32px;background:var(--snack);color:#fff;font-size:15px;line-height:22px;font-weight:calc(500 + var(--fw));box-shadow:0 4px 12.5px rgba(0,0,0,.25);transform:translate(-50%,-8px);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .snack.on{opacity:1;transform:translate(-50%,0)}
 /* 에러(피그마 480:11498): 스낵바와 반대로 화면 아래에서 위로 올라옴(은지 2026-12-31) */
@@ -1099,9 +1099,8 @@ html[lang=en] #tabP{display:none}
 .pitem,.pitem *{cursor:pointer}.pitem h2 a{color:inherit;text-decoration:none}
 /* 호버 때 제목은 콘텐츠 목록과 같은 파란색(은지 2026-12-31 23:20) */
 @media (hover:hover) and (pointer:fine){.pitem:hover h2{color:var(--blue)}}
-#pdet,.pback{display:none}body.is-pd #pmain>:not(#pdet){display:none}body.is-pd #pdet{display:block}body.is-pd .tabs{display:none}
+#pdet,.pback{display:none}body.is-pd #pmain>:not(#pdet,#pasd){display:none}body:not(.is-pd) #pasd{display:none}body.is-pd #pdet{display:block}body.is-pd .tabs{display:none}
 body.is-pd .pback{display:flex;width:fit-content;height:62px;box-sizing:border-box;align-items:center;gap:4px;margin:0 0 0 max(20px,calc(50% - 558px));pointer-events:auto;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:#495363;text-decoration:none}:root[data-mode=dark] body.is-pd .pback{color:var(--tx2)}
-@media (min-width:721px){body.is-pd .nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--line);pointer-events:none}}
 #pdet{max-width:680px;margin:48px auto 0;color:var(--tx1);font-size:16px;line-height:26px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px}
 .pdh{display:flex;align-items:center;gap:18px}.pdh>div{min-width:0}
 .pdh h1{margin:0;font-size:24px;line-height:34px;font-weight:calc(600 + var(--fw));letter-spacing:-.3px}.pdh p{margin:2px 0 0;font-size:15px;line-height:24px;color:var(--tx2)}
@@ -1111,15 +1110,52 @@ body.is-pd .pback{display:flex;width:fit-content;height:62px;box-sizing:border-b
 .pdf{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}.pdf label{display:block;min-width:0;font-size:14px;line-height:20px;font-weight:calc(500 + var(--fw))}
 .pdf input{cursor:text;display:block;box-sizing:border-box;width:100%;height:48px;margin-top:6px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--card-p);color:var(--tx1);font:inherit;font-weight:calc(300 + var(--fw));letter-spacing:-.3px;outline:0;text-overflow:ellipsis;transition:border-color .3s ease}.pdf input::placeholder{color:var(--tx3);opacity:1}.pdf input:focus{border-color:var(--blue)}
 .pdx{position:relative;border:1px solid var(--line);border-radius:24px;background:var(--card-p)}
-.pdx pre{margin:0;padding:72px 32px 32px;font:inherit;font-size:14px;line-height:24px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all}
-.pdx mark{padding:1px 4px;border-radius:4px;background:rgba(0,132,255,.1);color:var(--lkh);font-weight:calc(500 + var(--fw))}.pdx mark.f{background:rgba(39,206,114,.14);color:#00804f}:root[data-mode=dark] .pdx mark.f{color:#79e6a8}
-.pdo{display:flex;gap:8px;margin:0 0 24px;padding:16px 18px;border-radius:14px;background:rgba(189,227,255,.2);font-size:15px;line-height:24px}:root[data-mode=dark] .pdo{background:#20272f}.pdo svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--blue)}#pdet .pdo p{margin:0}.pdh+.pdo{margin:28px 0 0}.pdo+.pds{margin-top:40px}.pdo b{display:block;font-weight:calc(600 + var(--fw))}
+.pdx pre{margin:0;padding:77px 32px 32px;font:inherit;font-size:14px;line-height:24px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all}
+.pdx mark{padding:1px 4px;border-radius:4px;background:rgba(0,132,255,.1);color:var(--lkh);font-weight:calc(500 + var(--fw))}
+.pdo{display:flex;gap:8px;margin:0 0 24px;padding:16px 18px;border-radius:14px;background:rgba(189,227,255,.2);font-size:15px;line-height:24px}:root[data-mode=dark] .pdo{background:#20272f}.pdo svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--blue)}#pdet .pdo p{margin:0}.pdo b{display:block;font-weight:calc(600 + var(--fw))}
 .pdg{margin:0;padding:0;list-style:none;counter-reset:g}.pds .pdg li{position:relative;margin:0;padding:0 0 24px 42px;counter-increment:g}.pds .pdg li:last-child{padding-bottom:0}
 .pdg li::before{content:counter(g);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--line2);font-size:14px;line-height:28px;font-weight:calc(600 + var(--fw));text-align:center}.pdg li:not(:last-child)::after{content:"";position:absolute;left:13.5px;top:34px;bottom:6px;width:1px;background:var(--line)}
 .pdg h3{margin:0;font-size:16px;line-height:28px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px}.pds .pdg p{margin:2px 0 0;font-size:15px;line-height:24px;color:var(--tx2)}
 .pdb{position:absolute;top:20px;right:20px;display:flex;gap:6px}.pdb button{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 12px 0 10px;border:0;border-radius:8px;background:var(--act);color:var(--btn-tx);font:inherit;font-size:13px;font-weight:calc(400 + var(--fw));transition:background-color .3s ease}
 @media (hover:hover) and (pointer:fine){.pdb button:hover{background:var(--act-h)}}
-@media (max-width:720px){body.is-pd .nav .pback{width:auto;height:52px;margin:0;padding:14px 20px 13px;border-bottom:1px solid var(--line)}#pdet{margin-top:28px}.pdh{gap:14px}.pdh h1{font-size:20px;line-height:28px}.pdh p{font-size:14px;line-height:22px}.pds{margin-top:40px}.pdf{grid-template-columns:1fr}.pdf input{font-size:16px}.pdx pre{padding:64px 20px 24px}.pdb{top:16px;right:16px}}
+/* 상세(피그마 PC 495:11511, 모바일 495:11546, 은지 2027-01-01): 배너 색은 폴더 종류 색. 스크롤은 콘텐츠 글 상세와 같음(배너 고정, 흐려짐, 본문이 덮으며 올라감) */
+body.is-pd #pmain{width:100%;max-width:none;padding:0}body.is-pd .nav .pback{display:none}
+#pdet{max-width:none;margin:0}
+.pdh{display:block;position:sticky;top:0;z-index:0;box-sizing:border-box;min-height:276px;margin-top:-56px;padding:120px 0 40px;--wh:rgba(255,255,255,.15);background:radial-gradient(circle at calc(50% + 747px) 474px,rgba(255,255,255,0.000) 255px,rgba(255,255,255,0.018) 310px,rgba(255,255,255,0.051) 366px,rgba(255,255,255,0.115) 422px,rgba(255,255,255,0.203) 477px,rgba(255,255,255,0.281) 532px,rgba(255,255,255,0.303) 588px,rgba(255,255,255,0.256) 644px,rgba(255,255,255,0.169) 699px,rgba(255,255,255,0.087) 754px,rgba(255,255,255,0.035) 810px,rgba(255,255,255,0.011) 866px,rgba(255,255,255,0.000) 921px),linear-gradient(var(--wh),var(--wh)),linear-gradient(162.33deg,var(--a) 3.76%,var(--b) 53.76%);color:#FBFCFD}:root[data-mode=dark] .pdh{--wh:rgba(19,23,28,.15)}/* color-mix 로 섞으면 중간색이 시안과 달라져서, 원래 색 위에 15% 를 덮음. 맨 위는 흐린 흰 고리(495:17341, 모바일 495:17346)를 계산한 값 */
+.pdh>.pfd{display:none}.pdh>div{width:min(680px,100% - 40px);margin:0 auto}
+#pdet .pbk{display:flex;align-items:center;gap:4px;position:absolute;left:max(20px,calc(50% - 558px));top:74px;font-size:16px;line-height:24px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:inherit;text-decoration:none}
+#pdet .pty{display:block;width:fit-content;padding:6px 8px;border-radius:8px;background:rgba(0,0,0,.2);font-size:13px;line-height:18px;font-weight:calc(500 + var(--fw))}
+.pdh h1{margin:16px 0 0;font-size:30px;line-height:40px;font-weight:calc(700 + var(--fw));letter-spacing:-.4px}.pdh p{margin:8px 0 0;line-height:22px;font-weight:calc(400 + var(--fw));color:inherit}
+.pdm,.pdr{position:relative;z-index:1;background:var(--bg);padding:52px max(20px,calc(50% - 340px)) 82px}
+.pds{position:relative;margin-top:80px}.pds.pd1{margin-top:0}.pds:nth-child(2)::before,.pds:nth-child(3)::before{content:"";position:absolute;left:0;right:0;top:-40px;height:1px;background:var(--line)}
+.pd1 .pdo{align-items:center;gap:6px;margin:18px 0 0;padding:14px 12px;background:#f6f8fa;font-size:14px;line-height:20px;font-weight:calc(400 + var(--fw))}:root[data-mode=dark] .pd1 .pdo{background:#20272f}.pds.pd1>p{margin:0}
+.pd1 .pdo svg{margin:0;color:var(--tx1)}.pdi{display:block;width:100%;height:auto;margin:18px 0 0;border-radius:20px;background:var(--line2)}
+.pds ul{padding:0;list-style:none}.pds li{margin:0 0 4px;padding-left:24px}.pds li:last-child{margin:0}
+.pds ul li{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Cpath d='M6.45 11.17 4.09 8.81a1.117 1.117 0 0 0-1.58 1.58l3.145 3.145a1.125 1.125 0 0 0 1.59 0L15.19 5.59a1.117 1.117 0 0 0-1.58-1.58z' fill='%230084FF'/%3E%3C/svg%3E") 0 4px no-repeat}
+.pds .pdn{margin:-12px 0 20px;font-size:13px;line-height:18px}.pds .pdv+.pdn{margin:-8px 0 26px}.pds .pdn br{display:none}
+.pdv,.pdb button{display:inline-flex;align-items:center;gap:2px;height:26px;padding:0 8px 0 6px;border:0;border-radius:6px;background:var(--act);color:var(--btn-tx);font:inherit;font-size:12px;line-height:16px;font-weight:calc(400 + var(--fw));letter-spacing:-.3px;transition:background-color .3s ease}.pdv{position:absolute;right:0;top:0}.pdv svg,.pdb svg{display:block;width:16px;height:16px}
+.pdf{gap:20px 40px}.pdf label{font-size:13px;line-height:18px;font-weight:calc(400 + var(--fw));color:var(--tx2)}
+.pdf input{height:50px;margin:8px 0 0;padding:12px 44px 12px 14px;font-size:16px;line-height:24px;font-weight:calc(400 + var(--fw))}
+/* 입력칸(495:12845): 이름은 칸 위에 그대로, 누르면 이름과 테두리가 파란색으로 */
+.pdf label{position:relative}.pdf label span{display:block;width:fit-content;transition:color .25s ease}.pdf label:focus-within span{color:var(--blue)}.pdf input::placeholder{color:#949ead}.pdf label:focus-within input{border-color:var(--blue)}
+.pfx,.pft{position:absolute;right:14px;bottom:14px;width:22px;height:22px;padding:0;border:0;background:none;color:var(--tx2)}.pfx svg,.pft svg{display:block;margin:auto}.pfx{opacity:0;pointer-events:none;transition:opacity .2s ease}.pdf label:has(.pft) .pfx{display:none}.pdf label:focus-within input:not(:placeholder-shown)+.pfx{opacity:1;pointer-events:auto}
+.pft::before{content:"";position:absolute;inset:-14px}.pft svg{transition:transform .3s ease}.pdf label.op .pft svg{transform:rotate(180deg)}.pft:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+.pdf .pfl{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:6;margin:0;padding:6px;list-style:none;max-height:264px;overflow:auto;box-sizing:border-box;background:var(--card-p);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.08)}.pdf .pfl[hidden]{display:none}
+.pds .pdf .pfl li{margin:0;padding:8px 10px;border-radius:8px;background:none;color:var(--tx1);font-size:15px;line-height:22px;cursor:pointer;transition:background-color .2s ease}.pds .pdf .pfl li[aria-selected=true]{font-weight:calc(600 + var(--fw));color:var(--blue)}.pds .pdf .pfl li.at{background:var(--line2)}.pds .pdf .pfl .pfc{color:var(--tx2)}@media (hover:hover) and (pointer:fine){.pds .pdf .pfl li:hover{background:var(--line2)}}
+.pdx{border-radius:32px}.pdb{top:31px;right:31px;gap:4px}
+.pds .pdg li{padding:0 0 14px 28px}.pdg li::before{left:1.67px;top:2.67px;width:16.67px;height:16.67px;font-size:11px;line-height:16.67px;background:#3B4453;color:#FBFCFD}:root[data-mode=dark] .pdg li::before{background:#F1F3F7;color:#3B4453}.pdg li:not(:last-child)::after{left:9.5px;top:23px;bottom:1px}.pdg h3{font-size:15px;line-height:22px}.pds .pdg p{font-size:13px;line-height:18px;color:var(--tx1)}
+.pdr{display:block;padding-top:62px;padding-bottom:0}.pdr::before{content:"";position:absolute;left:max(20px,calc(50% - 340px));right:max(20px,calc(50% - 340px));top:0;height:1px;background:var(--line)}.pdr>h2{margin:0 0 24px;font-size:22px;line-height:32px;font-weight:calc(600 + var(--fw));letter-spacing:-.4px}
+body.is-pd .nav .shade{display:none}body.is-pd .nav:not(.scrolled,.fd) :is(.lab,.sch){color:#FBFCFD}body.is-pd .nav:not(.scrolled,.fd) .sep{background:#FBFCFD}body.is-pd .nav:not(.scrolled,.fd) .mode{background:rgba(255,255,255,.4)}body.is-pd .nav:not(.scrolled,.fd) .logo .wm-d{display:none}body.is-pd .nav:not(.scrolled,.fd) .logo .wm-l{display:block}
+body.is-pd .nav.scrolled~.aprog{display:block}
+/* 모바일 시안(495:11546): 전체 보기 줄은 헤더 안(글 상세와 같음), 배너 264(시안 324에서 상태바 60 제외) */
+@media (max-width:720px){
+#pdet .pbk{display:none}body.is-pd .nav .pback{display:flex;align-self:flex-start;width:auto;height:52px;margin:0;padding:14px 20px;transition:opacity .3s ease,color .3s ease}body.is-pd .nav:not(.scrolled,.fd) .pback{color:#FBFCFD}
+.pdh{min-height:264px;margin-top:-108px;padding:128px 0 32px;background:radial-gradient(circle at calc(50% + 242.5px) 249.5px,rgba(255,255,255,0.000) 41px,rgba(255,255,255,0.013) 70px,rgba(255,255,255,0.042) 98px,rgba(255,255,255,0.099) 126px,rgba(255,255,255,0.175) 154px,rgba(255,255,255,0.237) 182px,rgba(255,255,255,0.255) 210px,rgba(255,255,255,0.221) 239px,rgba(255,255,255,0.151) 267px,rgba(255,255,255,0.077) 295px,rgba(255,255,255,0.028) 323px,rgba(255,255,255,0.007) 352px,rgba(255,255,255,0.000) 380px),linear-gradient(var(--wh),var(--wh)),linear-gradient(116.63deg,var(--a) 3.76%,var(--b) 53.76%)}
+.pdh h1{margin-top:10px;font-size:24px;line-height:36px}.pdh p{margin-top:6px;font-size:15px}
+.pdm{padding-top:28px}.pds .pdv+.pdn{padding-right:75px}.pds .pdn br{display:inline}.pdf{grid-template-columns:1fr;gap:18px}.pdx pre{padding:77px 24px 28px}
+.pdr>h2{font-size:20px;line-height:30px}body.is-pd .foot{margin-top:60px!important;margin-bottom:140px!important}body.is-pd .cbf{bottom:calc(64px + env(safe-area-inset-bottom))}#pasd #pshr{font-size:0;gap:0}
+}
+@media (min-width:721px) and (hover:hover) and (pointer:fine){.pdv:hover{background:var(--act-h)}}
 /* ===== 콘텐츠 목록 (234:7302 / 225:2809) ===== */
 #cmain,#art{display:none}
 body.is-cnt #imain,body.is-art #imain{display:none}
@@ -1144,7 +1180,7 @@ body.is-art #art{display:block}
 .citem .tx{flex:1;display:flex;flex-direction:column;gap:10px}
 .citem :is(h2,.ct){margin:0;font-size:15px;line-height:22px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px;color:var(--tx1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s ease}
 @media (hover:hover) and (pointer:fine){.citem:hover :is(h2,.ct){color:var(--blue)}}
-.citem,.citem *,.cpop .pi,.cpop .pi *,.ctag,.tab,.lk *,#ashr *,#ashr2 *,.aback *,.csort *{cursor:pointer}
+.citem,.citem *,.cpop .pi,.cpop .pi *,.ctag,.tab,.lk *,#ashr *,#ashr2 *,#pshr *,.aback *,.csort *{cursor:pointer}
 .citem p{margin:6px 0 0;font-size:13px;line-height:18px;letter-spacing:-.3px;color:var(--tx2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cmeta{display:flex;align-items:center;gap:10px;font-size:12px;line-height:16px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px;color:var(--tx2)}
 .cmeta i{width:1px;height:12px;background:var(--line)}
@@ -1163,7 +1199,7 @@ body.is-art #art{display:block}
 /* ===== 콘텐츠 상세 (225:3292, 스크롤 231:4119) ===== */
 body.is-art .nav:not(.scrolled,.fd) :is(.lab,.sch){color:#FBFCFD}body.is-art .nav:not(.scrolled,.fd) .sep{background:#FBFCFD}body.is-art .nav:not(.scrolled,.fd) .mode{background:rgba(255,255,255,.4)}
 /* 흰 바탕 사진(BRUNCH의 lt)에서는 사진 위 글자를 진한 색으로. 라이트·다크 모두 같음 */
-body.is-lt .ahero{color:#3B4453}body.is-art.is-lt .nav:not(.scrolled,.fd) :is(.lab,.sch){color:#3B4453}body.is-art.is-lt .nav:not(.scrolled,.fd) .sep{background:#D7DCE4}body.is-art.is-lt .nav:not(.scrolled,.fd) .mode{background:#E6E9EF}
+body.is-lt .ahero{color:#3B4453}body.is-art.is-lt .nav:not(.scrolled,.fd) :is(.lab,.sch){color:#3B4453}body.is-art.is-lt .nav:not(.scrolled,.fd) .sep{background:#D7DCE4}body.is-art.is-lt .nav:not(.scrolled,.fd) .mode{background:#E6E9EF}body.is-art.is-lt .nav:not(.scrolled,.fd) .mode .sun path{fill:#3B4453}
 
 body.is-art .nav .shade{display:none}
 .ahero{position:relative;margin-top:-56px;height:340px;background:#0084FF;color:#FBFCFD;overflow:hidden}
@@ -1182,7 +1218,7 @@ body.is-art .nav .shade{display:none}
 .ahd h1{margin:0;font-size:20px;line-height:30px;font-weight:calc(600 + var(--fw));letter-spacing:-.4px}
 .amt{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;line-height:18px;letter-spacing:-.3px}.amt i{width:1px;height:12px;background:#E6E9EF}.amt span{display:flex;align-items:center;gap:2px}.amt #aed{display:contents}.amt .ced{gap:4px}
 .ahd time{display:block;font-size:13px;line-height:18px;letter-spacing:-.3px}
-.abody{width:min(680px,100% - 40px);margin:68px auto 0;color:var(--tx1);font-size:15px;line-height:24px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px}
+.abody{width:min(680px,100% - 40px);margin:52px auto 0;color:var(--tx1);font-size:15px;line-height:24px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px}
 .abox{background:var(--card-t);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:10px}
 .abox h2{margin:0;font-size:13px;line-height:18px;font-weight:calc(400 + var(--fw));color:var(--tx2)}
 .abox div{font-weight:calc(300 + var(--fw))}
@@ -1205,7 +1241,7 @@ body.is-art .nav .shade{display:none}
 .aprog{position:fixed;left:0;right:0;top:56px;height:4px;background:var(--line);z-index:21;display:none}
 .aprog i{display:block;height:100%;width:100%;background:var(--tx1);transform-origin:0 50%;transform:scaleX(0)}
 body.is-art .nav.scrolled~.aprog{display:block}
-.aside{position:fixed;top:50%;left:calc(50% - 340px - 92px - 75px);width:75px;transform:translateY(-50%);display:flex;flex-direction:column;gap:20px;padding:18px 10px;background:var(--card-p);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.08);z-index:15;opacity:0;pointer-events:none;transition:opacity .3s ease}
+.aside{position:fixed;bottom:24px;left:calc(50% - 340px - 92px - 75px);width:75px;display:flex;flex-direction:column;gap:20px;padding:18px 10px;background:var(--card-p);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 16px rgba(0,0,0,.08);z-index:15;opacity:0;pointer-events:none;transition:opacity .3s ease}
 :root[data-mode=dark] .aside{box-shadow:none}
 .aside.on{opacity:1;pointer-events:auto}
 .aside button{flex-direction:column;gap:4px;width:100%;font-size:13px;line-height:18px;letter-spacing:-.3px;color:var(--tx2)}
@@ -1243,7 +1279,7 @@ body.is-art.is-lt .nav:not(.scrolled,.fd) .logo .wm-d{display:block}body.is-art.
 /* 스크롤하면 사진과 제목은 그 자리에 고정되고 본문(흰 면)이 덮으며 올라감 (은지 2026-12-25). */
 .ahero{position:sticky;top:0;z-index:0}
 .abody,.arel{position:relative;z-index:1}
-body.is-art .abody{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(-68px -100vmax -70px)}
+body.is-art .abody{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(-52px -100vmax -70px)}
 body.is-art .arel{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
 .nav .aback{display:none}
 /* 모바일 상세 시안 (350:7993): 전체 보기 줄은 헤더 안에 붙고(52), 제목 24/36 */
@@ -1263,7 +1299,6 @@ body.is-art .ahero{margin-top:-108px}
 .ahd{width:100%;gap:16px}.amt{margin-top:12px}.atags{height:18px}.ahd h1{margin-right:0;font-size:min(24px,6.66vw);line-height:1.5}
 .abody{margin-top:28px}body.is-art .abody{clip-path:inset(-28px -100vmax -70px)}
 .abody>.abox:first-of-type{margin-bottom:32px}
-body.is-art .aprog{top:108px}
 }
 /* 하단 안내 (250:9046) */
 /* 관련 콘텐츠 (298:3130): 목록과 같은 항목. 읽기 진행률에 들어가지 않게 본문 밖에 둠 */
@@ -1274,6 +1309,13 @@ body.is-art .aprog{top:108px}
 :root:root body.is-art.is-art:has(#arel){background-image:linear-gradient(var(--bg),var(--bg));background-size:100% 700px;background-repeat:no-repeat}
 .anote{font-size:12px;line-height:18px;font-weight:calc(300 + var(--fw));letter-spacing:-.3px;color:var(--tx3)}.anote p{margin:0}
 .anote a,.asrc a{color:inherit;text-decoration:underline;text-underline-position:from-font;text-decoration-skip-ink:none}.anote a:focus-visible,.asrc a:focus-visible{color:var(--lkh)}@media (hover:hover) and (pointer:fine){.anote a:hover,.asrc a:hover{color:var(--lkh)}}
+/* 읽기 네비(495:14903): 스크롤하면 로고 심볼, 가운데 제목, 아래 진행률 바. 모바일은 모드 버튼과 전체 보기 줄도 숨김(줄 높이는 남겨 화면이 튀지 않게) */
+.nav .ntt{position:absolute;left:50%;top:17px;width:min(793px,100% - 300px);margin:0;transform:translate(-50%,6px);text-align:center;font-size:15px;line-height:22px;font-weight:calc(400 + var(--fw));letter-spacing:-.3px;color:var(--tx1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,transform .3s ease,visibility 0s .3s}
+.nav.rd .ntt{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .3s ease,transform .3s ease}
+.nav .logo>span{transition:opacity .3s ease}.nav .brand .sep{transition:background-color .3s,opacity .3s ease}.nav.rd :is(.logo>span,.sep,.lab){opacity:0}
+.nav .mode,.nav :is(.aback,.pback){transition:opacity .3s ease,color .3s ease,background-color .3s ease}
+@media (max-width:720px){.nav .ntt{width:calc(100% - 122px)}.nav.rd .mode,.nav.rd :is(.aback,.pback){opacity:0;visibility:hidden;pointer-events:none}.nav.rd::before{bottom:52px}.nav.rd .shade{display:none}.nav.rd~.aprog{display:block}}
+@media (prefers-reduced-motion:reduce){.nav .ntt{transition:none}}
 html{word-break:keep-all;overflow-wrap:break-word}
 
 .citem :is(h2,.ct){font-size:16px;line-height:24px}
@@ -1373,7 +1415,7 @@ body.is-solo .card.on .ctl{left:19px;right:19px;bottom:19px;transform:none;flex-
 body.is-solo .card.on .ctl .bx{width:auto;height:48px;padding:14px 16px;border-radius:12px}
 body.is-solo .card.on .ctl .szb input{flex:1;width:0;font-size:14px}
 body.is-solo .card.on .ctl .rst{display:flex;align-items:center;gap:4px;align-self:center;width:auto;height:36px;white-space:nowrap;margin:0;padding:8px;font-size:14px;line-height:20px;font-weight:calc(500 + var(--fw));letter-spacing:-.3px}
-body.is-solo .card.on .ctl .rst::after{content:"새로고침"}
+body.is-solo .card.on .ctl .rst::after{content:"초기화"}
 html[lang=en] body.is-solo .card.on .ctl .rst::after{content:"Reset"}
 body.is-solo .card.on .pop{left:0;right:0;top:112px}
 body.is-solo .card.on :is(.aic,.nrm){--z:1.1}
